@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -169,7 +170,6 @@ Here \(\varepsilon\), \(y\) are random vectors (\lec{9}, \lit{Definition~1}: vec
 \textbf{estimator} \(T=g(y)\) of a parameter \(\theta\) is a random variable, \(g\) involving no unknown parameter; it is
 \textbf{unbiased} if \(\expc(T)=\theta\) for all values of the parameters (\lec{9}, \lit{Definition~7}).
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{h-thm-normal}
 Let \(X\in\R^{n\times p}\) and \(y\in\R^n\).
 \begin{enumerate}
@@ -207,7 +207,6 @@ X(\hat\beta+z)&=X\hat\beta+Xz=X\hat\beta\\
 \nopagebreak
 \end{proof}
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{h-thm-ls}
 Let \(X\in\R^{n\times p}\) and \(y\in\R^n\).
 \begin{enumerate}
@@ -258,7 +257,6 @@ Let \(\hat\beta\) be a least-squares estimate, \(\hat y=X\hat\beta\), \(e=y-\hat
 (c) \(\hat y'e=\hat\beta'X'e=0\) by (a).
 \end{proof}
 
-\Needspace{16\baselineskip}
 \begin{example}\label{h-exm-ls}
 Let \(X=[\one_4\ (2,0,2,0)'\ (3,3,1,1)']\in\R^{4\times3}\) (\(k=2\)) and \(y=(9,3,5,3)'\): the \(A\) and \(y\) of
 \lec{8}, \lit{Example~6}, where (with \(H=P\))
@@ -294,7 +292,6 @@ S((1,2,2)')&=4+\lVert X(0,0,-1)'\rVert^2=4+(9+9+1+1)=24
 
 \subsection*{2. Rank-deficient designs and generalized inverses}
 
-\Needspace{18\baselineskip}
 \begin{theorem}\label{h-thm-oneway}
 Let \(n_1,\dots,n_g\geqslant1\), \(n=n_1+\dots+n_g\); \(n\) observations in \(g\) groups (first the \(n_1\) of group
 \(1\), then the \(n_2\) of group \(2\), and so on); the \textbf{indicator} \(d_l\in\R^n\) of group \(l\) has entry \(1\) in
@@ -348,7 +345,6 @@ So the intercept together with all \(g\) indicators (the \textbf{dummy variable 
 groups) gives a design of full column rank with the
 same column space, hence the same fitted values (Theorem~\ref{h-thm-ls}(b)).
 
-\Needspace{20\baselineskip}
 \begin{example}\label{h-exm-oneway}
 Six plants of three types weigh \(5,7,6\) (type \(1\)), \(3,5\) (type \(2\)) and \(2\) (type \(3\)): \(y=(5,7,6,3,5,2)'\),
 the model of Theorem~\ref{h-thm-oneway} with \(g=3\), \((n_1,n_2,n_3)=(3,2,1)\), and (entries
@@ -395,7 +391,6 @@ Let \(A\in\R^{m\times n}\). A matrix \(G\in\R^{n\times m}\) with \(AGA=A\) is a 
 g-inverse: \(AGA=A\) gives \(G=A^{-1}(AGA)A^{-1}=A^{-1}AA^{-1}=A^{-1}\).
 \end{definition}
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{h-thm-submatrix}
 Let \(A\in\R^{m\times n}\), \(\rank A=r\geqslant1\). For rows \(i_1<\dots<i_r\) and columns \(j_1<\dots<j_r\), let the
 submatrix \(A_*\in\R^{r\times r}\) (\((s,t)\) entry \(a_{i_sj_t}\)) be invertible, and let \(G\in\R^{n\times m}\) have
@@ -428,7 +423,6 @@ The case \(A_*=A_{11}\) is \(i_s=j_s=s\) (\(s=1,\dots,r\)). So: pick an invertib
 \(A_*^{-1}\) (not transposed) into rows \(j_1,\dots,j_r\) and columns \(i_1,\dots,i_r\) of the \(n\times m\) zero
 matrix.
 
-\Needspace{11\baselineskip}
 \begin{theorem}\label{h-thm-hat}
 Let \(X\in\R^{n\times p}\), \(r=\rank X\), \(G\) a g-inverse of \(X'X\), and \(H=XGX'=X(X'X)^-X'\), \(M=I_n-H\) (the
 \textbf{hat matrix} and the \textbf{residual maker}).
@@ -486,7 +480,6 @@ subspace \(W\):]
 (\lec{1}, \lit{Theorem~8}), so \(y'My=y'y-\hat\beta'X'y\).
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{example}\label{h-exm-ginverse}
 In Example~\ref{h-exm-oneway}, find a g-inverse \(G\) of \(X'X\) by Theorem~\ref{h-thm-submatrix}, \(\beta^0=GX'y\) and
 SSE.
@@ -504,10 +497,8 @@ e&=y-X\beta^0=(-1,1,0,-1,1,0)',\qquad e'e=4
 Here \(y'y=25+49+36+9+25+4=148\), and \(\beta^0\) is the solution with \(t=0\) in Example~\ref{h-exm-oneway}.
 \end{board}
 
-\Needspace{13\baselineskip}
 \subsection*{3. The Gauss--Markov theorem}
 
-\Needspace{11\baselineskip}
 \begin{theorem}\label{h-thm-unbiased}
 Assume (A4), and let \(\hat\beta=(X'X)^{-1}X'y\).
 \begin{enumerate}
@@ -531,7 +522,6 @@ Assume (A4), and let \(\hat\beta=(X'X)^{-1}X'y\).
 \nopagebreak
 \end{proof}
 
-\Needspace{16\baselineskip}
 \begin{theorem}[Gauss--Markov]\label{h-thm-gm}
 Assume (A1)--(A4), and let \(\hat\beta=(X'X)^{-1}X'y\). Let \(L\in\R^{p\times n}\) be constant, and \(\tilde\beta=Ly\) a
 \textbf{linear unbiased estimator} of \(\beta\): \(\expc(Ly)=\beta\) for every \(\beta\in\R^p\). Then
@@ -556,7 +546,7 @@ X'D'&=(DX)'=0&&\text{(\lec{1}, \lit{Theorem~8})}
 \boardtop
 \begin{align*}
 \var(\tilde\beta)&=L(\sigma^2I_n)L'=\sigma^2LL'\\
-LL'&=(X'X)^{-1}X'X(X'X)^{-1}+(X'X)^{-1}X'D'\\
+LL'&=(X'X)^{-1}X'X(X'X)^{-1}+(X'X)^{-1}X'D'\\*
 &\qquad+DX(X'X)^{-1}+DD'=(X'X)^{-1}+DD'&&\text{(\lec{1}, \lit{Theorems~3}(a), \lit{8})}\\
 \var(\tilde\beta)-\var(\hat\beta)&=\sigma^2DD'=\sigma^2(D')'D'\text{ is PSD}&&\text{(Theorem~\ref{h-thm-unbiased}(b))}\\
 \sigma^2DD'=0&\implies\tr\bigl((D')'D'\bigr)=0\implies D'=0\implies\tilde\beta=\hat\beta&&\text{(\lec{1}, \lit{Theorem~10}(c))}\\
@@ -567,7 +557,6 @@ LL'&=(X'X)^{-1}X'X(X'X)^{-1}+(X'X)^{-1}X'D'\\
 \nopagebreak
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{example}\label{h-exm-blue}
 In Example~\ref{h-exm-ls}, under (A1)--(A4): show that \(c'y=\frac12(y_1-y_2)\) has \(\expc(c'y)=\beta_1\) for every
 \(\beta\), and compare its variance with that of the entry \(\hat\beta_1\) of the BLUE \(\hat\beta\).
@@ -589,7 +578,6 @@ c'&=a'(X'X)^{-1}X'+u',\qquad u'X=c'MX=0\\
 \(\hat\beta_1=2\).
 \end{board}
 
-\Needspace{14\baselineskip}
 \begin{proposition}\label{b13.21}
 Let \(X\in\R^{n\times p}\), \(y\in\R^n\), and \(W\in\R^{n\times n}\) PD (\lec{8}, \lit{Definition~13}: symmetric,
 \(x'Wx>0\) for \(x\ne0\)). The minimizers of \(Q(\beta)=(y-X\beta)'W(y-X\beta)\) (\(\beta\in\R^p\)) are the solutions of
@@ -620,10 +608,8 @@ For \(W=\diag(w_1,\dots,w_n)\), all \(w_i>0\): \(W'=W\), \(x'Wx=\sum_iw_ix_i^2>0
 \(Q(\beta)=\sum_iw_iu_i^2\) for \(u=y-X\beta\) (\lec{1}, \lit{Definition~2}, \lit{Proposition~13}(a)).
 \end{proof}
 
-\Needspace{16\baselineskip}
 \subsection*{4. Estimating \(\sigma^2\); sums of squares}
 
-\Needspace{12\baselineskip}
 \begin{theorem}\label{h-thm-sigma}
 Assume (A2), (A3), and \(\rank X=r<n\); let \(G\) be a g-inverse of \(X'X\) and \(M=I_n-XGX'\) (Theorem~\ref{h-thm-hat}).
 Then \(\expc(\mathrm{SSE})=(n-r)\sigma^2\), so
@@ -655,7 +641,6 @@ of squares} are \(\mathrm{SST}=\sum_i(y_i-\bar y)^2\), \(\mathrm{SSR}=\sum_i(\ha
 \textbf{coefficient of determination} is \(R^2=\mathrm{SSR}/\mathrm{SST}\).
 \end{definition}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{h-thm-anova}
 If \(\one_n\in\mathcal C(X)\): \(\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\), with \(\mathrm{SST}=\lVert C_ny\rVert^2=y'C_ny\)
 and \(\mathrm{SSR}=\lVert C_n\hat y\rVert^2\) (\(C_n=I_n-\frac1n\one\one'\), \lec{1}, \lit{Definition~14}); if
@@ -678,7 +663,6 @@ y'y&=n\bar y^2+\mathrm{SST}=n\bar y^2+\mathrm{SSR}+\mathrm{SSE}&&\text{(\lec{1},
 \nopagebreak
 \end{proof}
 
-\Needspace{9\baselineskip}
 \begin{example}\label{h-exm-anova}
 In Example~\ref{h-exm-ls} (\(\one_4\) is a column of \(X\)), find SST, SSR, SSE, \(R^2\) and the partition of \(y'y\).
 \end{example}

@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -145,10 +146,8 @@
 \textbf{Last time} (\lec{3}): subspaces, spans, linear independence and bases. Here \(A=[a_1\ \cdots\ a_n]\in\R^{m\times
 n}\) has the columns \(a_j\); \(e_j\) is column \(j\) of \(I\); \(\row_i\), \(\col_j\) are row \(i\) and column \(j\).
 
-\Needspace{15\baselineskip}
 \subsection*{1. Bases and dimension of subspaces of \(\R^n\)}
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{b4.1}
 Let \(R\) be an RREF of \(A\in\R^{m\times n}\), with \(r\) nonzero rows. The following are equivalent: (i) the columns
 \(a_1,\dots,a_n\) of \(A\) are linearly independent; (ii) \(Ax=0\) only for \(x=0\); (iii) \(r=n\), that is, every column
@@ -168,7 +167,6 @@ dependent), with \(V=A\); \lec{2}, \lit{Definition~4}(a),(d):]
 \nopagebreak
 \end{proof}
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{b4.3}
 Let \(R\) be an RREF of \(A\in\R^{m\times n}\), with \(r\) nonzero rows, pivot columns \(k_1<\dots<k_r\) and entries
 \(R_{ij}\).
@@ -214,7 +212,6 @@ Last sentence: write the spanning vectors as the columns of a matrix and apply (
 empty list is a basis of \(W\).
 \end{proof}
 
-\Needspace{6\baselineskip}
 \textbf{Pivot columns of \(A\).} Let \(R\) be an RREF of \(A\), with pivot columns \(k_1<\dots<k_r\).
 \begin{itemize}
 \item By Theorem~\ref{b4.3}(a) (take \(x_j=-1\), \(x_l=0\) for \(l>j\)), \(a_j\) is a linear combination of
@@ -245,7 +242,6 @@ above, these are the pivot columns of \(A\), and \(H\) has \(r\) nonzero rows, a
 \end{itemize}
 \end{proof}
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{b4.4}
 Every subspace \(W\) of \(\R^n\) has a basis, and any two bases of \(W\) have the same number of elements, the
 \textbf{dimension} \(\dim W\) of \(W\). \(\dim\R^n=n\) (standard basis), \(\dim\{0\}=0\) (empty list), and \(\dim W=0\)
@@ -275,7 +271,6 @@ basis of \(W\).
 \end{itemize}
 \end{proof}
 
-\Needspace{9\baselineskip}
 \begin{theorem}\label{b4.5}
 Let \(W\) be a subspace of \(\R^n\) with \(\dim W=d\).
 \begin{enumerate}
@@ -330,7 +325,6 @@ Transposition carries a subspace of \(\R^{1\times n}\) onto a subspace of \(\R^n
 hence independence, spanning and bases; so Theorems~\ref{b4.4} and \ref{b4.5} also hold for subspaces of
 \(\R^{1\times n}\).
 
-\Needspace{20\baselineskip}
 \begin{example}\label{b4.6}
 Let \(W=\Span\{u_1,\dots,u_5\}\subseteq\R^4\), where \(u_1=(1,2,1,1)'\), \(u_2=(1,3,2,1)'\),
 \(u_3=(1,1,0,1)'\), \(u_4=(1,2,2,3)'\), \(u_5=(1,3,1,-1)'\). (a) Are \(u_1,\dots,u_5\) linearly independent? (b) Find a basis of \(W\) among \(u_1,\dots,u_5\), and \(\dim W\).
@@ -367,7 +361,6 @@ Let \(W=\Span\{u_1,\dots,u_5\}\subseteq\R^4\), where \(u_1=(1,2,1,1)'\), \(u_2=(
 \end{board}
 Check: \(2(1,2,1,1)'-(1,3,2,1)'=(1,1,0,1)'=u_3\) and \((1,2,1,1)'+(1,3,2,1)'-(1,2,2,3)'=(1,3,1,-1)'=u_5\).
 
-\Needspace{12\baselineskip}
 \subsection*{2. The four subspaces of a matrix}
 
 \begin{definition}\label{b4.7}
@@ -394,7 +387,6 @@ By \lec{2}, \lit{Proposition~7}(b) (all solutions of \(Ax=0\): free unknowns arb
 \]
 where \(\delta_{jl}=1\) if \(j=l\) and \(0\) otherwise.
 
-\Needspace{18\baselineskip}
 \begin{theorem}\label{b4.8}
 Let \(A\in\R^{m\times n}\), and let row operations take \([A\mid I_m]\) to \([R\mid P]\) with \(R\) in RREF (an RREF of
 \(A\)), with nonzero rows \(\rho_1',\dots,\rho_r'\) (\(\rho_i\in\R^n\)), pivot columns \(k_1<\dots<k_r\) and free columns
@@ -453,7 +445,6 @@ its vectors:]
 \nopagebreak
 \end{proof}
 
-\Needspace{15\baselineskip}
 \begin{example}\label{b4.9}
 Find bases of the four subspaces of
 \(A=\left(\begin{smallmatrix}1&2&1&3\\1&3&0&5\\2&5&1&8\end{smallmatrix}\right)\).
@@ -499,7 +490,6 @@ Warning: every column of \(R\) has third entry \(0\), so every vector of \(\math
 entry \(2\). So \(\mathcal C(R)\ne\mathcal C(A)\): row operations keep \(\mathcal R(A)\) and \(\mathcal N(A)\)
 (Theorem~\ref{b4.8}(b); \lec{2}, \lit{Theorem~3}(b)), not \(\mathcal C(A)\), and a basis of \(\mathcal C(A)\) consists of pivot columns of \(A\) itself, not of \(R\).
 
-\Needspace{10\baselineskip}
 \subsection*{3. Rank}
 
 \begin{definition}\label{b4.11}
@@ -509,7 +499,6 @@ form of \(A\). \(A\in\R^{m\times n}\) has \textbf{full column rank} if \(\rank A
 \(\rank A=m\). \(\dim\mathcal N(A)\) is the \textbf{nullity} of \(A\).
 \end{definition}
 
-\Needspace{8\baselineskip}
 \begin{theorem}\label{b4.12}
 For every \(A\in\R^{m\times n}\): \(\rank A+\dim\mathcal N(A)=n\) and \(\rank A+\dim\mathcal N(A')=m\).
 \end{theorem}
@@ -524,7 +513,6 @@ For every \(A\in\R^{m\times n}\): \(\rank A+\dim\mathcal N(A)=n\) and \(\rank A+
 \nopagebreak
 \end{proof}
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{b4.13}
 Let \(A\in\R^{m\times n}\).
 \begin{enumerate}
@@ -566,7 +554,6 @@ A\text{ invertible}\iff(Ax=0\implies x=0)\iff\mathcal N(A)=\{0\}\iff\rank A=n\qq
 \nopagebreak
 \end{proof}
 
-\Needspace{13\baselineskip}
 \begin{corollary}\label{b4.14}
 Let \(A\in\R^{m\times n}\), \(b\in\R^m\), and \([A\mid b]\in\R^{m\times(n+1)}\).
 \begin{enumerate}
@@ -593,7 +580,6 @@ Let \(A\in\R^{m\times n}\), \(b\in\R^m\), and \([A\mid b]\in\R^{m\times(n+1)}\).
 \nopagebreak
 \end{proof}
 
-\Needspace{8\baselineskip}
 \textbf{Equations of \(\mathcal C(A)\).} Let row operations take \([A\mid I_m]\) to \([R\mid P]\) as in
 Theorem~\ref{b4.8}, \(r=\rank A\), and \(b\in\R^m\).
 \begin{board}[The same operations multiply on the left by \(E\) (\lec{2}, \lit{Theorem~14}(c)); \lec{1},
@@ -607,7 +593,6 @@ Theorem~\ref{b4.8}, \(r=\rank A\), and \(b\in\R^m\).
 \end{board}
 No condition if \(r=m\).
 
-\Needspace{8\baselineskip}
 \begin{example}\label{b4.30}
 For \(A\) of Example~\ref{b4.9}, when is \(Ax=(1,t,4)'\) consistent? Find all its solutions then.
 \end{example}
@@ -630,10 +615,8 @@ For \(A\) of Example~\ref{b4.9}, when is \(Ax=(1,t,4)'\) consistent? Find all it
 \end{board}
 Check: \(Ax_p=-3a_1+2a_2=(-3+4,\ -3+6,\ -6+10)'=(1,3,4)'\).
 
-\Needspace{18\baselineskip}
 \subsection*{4. Rank equalities and inequalities}
 
-\Needspace{15\baselineskip}
 \begin{theorem}\label{b4.15}
 Let \(A\in\R^{m\times n}\) and \(B\in\R^{n\times p}\).
 \begin{enumerate}
@@ -676,7 +659,6 @@ Let \(A\in\R^{m\times n}\) and \(B\in\R^{n\times p}\).
 \nopagebreak
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{theorem}\label{b4.18}
 Let \(A\in\R^{m\times n}\).
 \begin{enumerate}
@@ -712,7 +694,6 @@ Let \(A\in\R^{m\times n}\).
 \end{proof}
 So \(A'A\in\R^{n\times n}\) is invertible \(\iff\) \(\rank A=n\) (Theorems~\ref{b4.18}(b), \ref{b4.13}(d)).
 
-\Needspace{14\baselineskip}
 \begin{example}\label{b4.20}
 \(A=\diag(1,1,1,0)\) and \(B=\diag(0,0,1,1)\) in \(\R^{4\times4}\): find \(\rank A\), \(\rank B\), \(\rank(AB)\) and
 \(\rank(A'A)\).

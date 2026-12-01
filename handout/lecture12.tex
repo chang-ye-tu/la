@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -167,7 +168,6 @@ has a linear unbiased estimator. A linear unbiased estimator of \(a'\beta\) with
 is a \textbf{best linear unbiased estimator} (\textbf{BLUE}) of \(a'\beta\).
 \end{definition}
 
-\Needspace{26\baselineskip}
 \begin{theorem}\label{h-thm-estimable}
 Assume (A1), and let \(a\in\R^p\).
 \begin{enumerate}
@@ -217,7 +217,6 @@ a'(\hat\beta+tz)&=a'\hat\beta+t\,a'z\ \text{takes every real value}
 \nopagebreak
 \end{proof}
 
-\Needspace{14\baselineskip}
 \begin{example}\label{h-exm-estimable}
 In \lec{11}, \lit{Example~7}, the one-way model \(y_i=\mu+\alpha_l+\varepsilon_i\) of \lec{11}, \lit{Theorem~6} has
 \(\beta=(\mu,\alpha_1,\alpha_2,\alpha_3)'\), \(y=(5,7,6,3,5,2)'\) in groups of sizes \((n_1,n_2,n_3)=(3,2,1)\),
@@ -246,7 +245,6 @@ X'c&=(1-1,\ 1,\ -1,\ 0)'=(0,1,-1,0)'
 \end{align*}
 \end{board}
 
-\Needspace{17\baselineskip}
 \begin{theorem}\label{h-thm-blue}
 Assume (A1)--(A3) (\lec{11}, \lit{Definition~1}: (A2) \(\expc(\varepsilon)=0\), (A3) \(\var(\varepsilon)=\sigma^2I_n\),
 \(\sigma^2>0\)), with \(X\) of any rank; let \(G\) be a g-inverse of \(X'X\), \(H=XGX'\), \(M=I_n-H\), and let
@@ -273,7 +271,6 @@ So \(\var(c'y)=\var(a'\hat\beta)+\sigma^2\lVert Mc\rVert^2\). Under (A4) \(\rank
 estimable (Theorem~\ref{h-thm-estimable}(a)): Theorem~\ref{h-thm-blue} gives \(\var(a'\tilde\beta)\geqslant\var(a'\hat\beta)\)
 for linear unbiased \(\tilde\beta\) of \(\beta\) (\lec{11}, \lit{Theorem~13}).
 
-\Needspace{15\baselineskip}
 \begin{example}\label{h-exm-solution}
 In Example~\ref{h-exm-estimable}, with the g-inverse \(G=\diag(0,\frac13,\frac12,1)\) of \(X'X\) (\lec{11},
 \lit{Example~11}), under (A1), (A3): find \(\beta^0=GX'y\), \(\expc(\beta^0)\), \(\var(\beta^0)\) and
@@ -317,7 +314,6 @@ of level \(1-\alpha\) for \(\theta\in\R\) is an interval \([L,U]\) computed from
 \ref{f-quantile}.
 \end{definition}
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{h-thm-sampling}
 In the normal linear model let \(\rank X=r<n\), \(G\) a g-inverse of \(X'X\), \(\beta^0=GX'y\), \(H=XGX'\),
 \(M=I_n-H\), and let \(K\in\R^{q\times p}\) be such that every entry of \(K\beta\) is estimable.
@@ -362,7 +358,6 @@ is estimable (Theorem~\ref{h-thm-estimable}(a)), and \(K=I_p\) gives \(\hat\beta
 We write \(s^2=\hat\sigma^2=\mathrm{SSE}/(n-r)\), unbiased for \(\sigma^2\) (\lec{11}, \lit{Theorem~16}:
 \(\expc(\mathrm{SSE})=(n-r)\sigma^2\)), and \(s=\sqrt{s^2}\); by (b), \(s>0\) with probability \(1\).
 
-\Needspace{18\baselineskip}
 \begin{theorem}\label{h-thm-t}
 In the normal linear model let \(\rank X=r<n\), \(G\) a g-inverse of \(X'X\), \(\beta^0=GX'y\), and let \(a\in\R^p\) be
 nonzero with \(a'\beta\) estimable. Then \(a'Ga>0\); let \(\SE(a'\beta^0)=s\sqrt{a'Ga}\), the \textbf{standard error} of
@@ -408,7 +403,6 @@ H_0&\colon a'\beta=m_0\implies T_0=T\\
 \nopagebreak
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{example}\label{h-exm-t}
 In Example~\ref{h-exm-estimable}, assume the normal linear model. Find the confidence interval of level \(1-\alpha\) for
 \(\alpha_1-\alpha_2\), and the test of \(H_0\colon\alpha_1=\alpha_2\) at level \(\alpha\).
@@ -447,7 +441,6 @@ V&=KGK'=TXGX'T'=THT'=THH'T'=TT'&&\text{(\lec{11}, \lit{Theorem~10}(c))}\\
 \(T=T_1H\) and \(V=THT'\) do not depend on \(G\) (\lec{11}, \lit{Theorem~10}(b)). Under (A4), \(H_0\colon K\beta=m\) is testable
 for every \(K\) of rank \(q\) (Theorem~\ref{h-thm-estimable}(a)).
 
-\Needspace{22\baselineskip}
 \begin{theorem}\label{h-thm-f}
 In the normal linear model let \(\rank X=r<n\), \(G\) a g-inverse of \(X'X\), \(\beta^0=GX'y\), and \(H_0\colon K\beta=m\)
 testable, with \(K\in\R^{q\times p}\) and \(V=KGK'\).
@@ -484,7 +477,6 @@ and \(F>F_{1,n-r,1-\alpha}\iff T_0^2>(t^*)^2\iff\lvert T_0\rvert>t^*\) (\lec{10}
 \(t_{\nu,1-\alpha/2}>0\), \(t_{\nu,1-\alpha/2}^2=F_{1,\nu,1-\alpha}\)).
 \end{proof}
 
-\Needspace{19\baselineskip}
 \begin{example}\label{b14.15}
 Eight plots receive a fertilizer at two levels, coded \(x_{i1}=-1,1\), and irrigation at two levels, coded
 \(x_{i2}=-1,1\), two plots for each combination; the yields are
@@ -531,10 +523,8 @@ With \(\bar y=10\): \(\mathrm{SSR}=2(16+4+4+16)=80\), \(\mathrm{SST}=120\) and \
 \(\mathrm{SSR}=\sum_i(\hat y_i-\bar y)^2\), \(\mathrm{SST}=\sum_i(y_i-\bar y)^2\), \(R^2=\mathrm{SSR}/\mathrm{SST}\)); so
 here \((K\hat\beta)'V^{-1}K\hat\beta=80=\mathrm{SSR}\).
 
-\Needspace{13\baselineskip}
 \subsection*{4. One-way analysis of variance}
 
-\Needspace{10\baselineskip}
 \begin{theorem}\label{h-thm-oneway-anova}
 In the one-way design (\lec{11}, \lit{Theorem~6}: \(n\) observations in \(g\) groups of sizes \(n_l\geqslant1\), the
 indicator \(d_l\in\R^n\) of group \(l\), \(X=[\one_n\ d_1\ \cdots\ d_g]\), \(X_1=[d_1\ \cdots\ d_g]\)), let
@@ -569,7 +559,6 @@ X_1\hat\beta_1&=\bar y_1d_1+\dots+\bar y_gd_g=\hat y\quad(\mathcal C(X_1)=\mathc
 \nopagebreak
 \end{proof}
 
-\Needspace{22\baselineskip}
 \begin{corollary}\label{h-cor-oneway-f}
 In the one-way design of \lec{11}, \lit{Theorem~6}, use the design \(X_1=[d_1\ \cdots\ d_g]\) with \(\beta=(\mu_1,\dots,\mu_g)'\)
 (the group means), and assume the normal linear model with \(n>g\geqslant2\). With \(\mathrm{SSR}\), \(\mathrm{SSE}\) of
@@ -607,7 +596,6 @@ F&=\frac{(\mathrm{SSR}/\sigma^2)/(g-1)}{(\mathrm{SSE}/\sigma^2)/(n-g)}\sim F_{g-
 \nopagebreak
 \end{proof}
 
-\Needspace{10\baselineskip}
 The computations of Corollary~\ref{h-cor-oneway-f} are arranged in the \textbf{analysis-of-variance table}: the degrees of
 freedom are those of the \(\chi^2\) distributions in the proof, and \(n-1=(g-1)+(n-g)\) for \(\mathrm{SST}\); the
 \textbf{mean squares} are the sums of squares divided by them, and \(F\) is their ratio:
@@ -620,7 +608,6 @@ freedom are those of the \(\chi^2\) distributions in the proof, and \(n-1=(g-1)+
 \end{array}
 \]
 
-\Needspace{10\baselineskip}
 \begin{example}\label{h-exm-oneway-f}
 In Example~\ref{h-exm-estimable}, assume the normal linear model. Test \(H_0\colon\alpha_1=\alpha_2=\alpha_3\) at level
 \(\alpha\).

@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -167,7 +168,6 @@ An operation computes each column of the new matrix from the same column of the 
 \([A\mid b]\) to \([B\mid z]\) take \(A\) to \(B\), and operations that take \(A\) to \(R\) take \([A\mid0]\) to
 \([R\mid0]\).
 
-\Needspace{11\baselineskip}
 \begin{theorem}\label{b2.3}
 \begin{enumerate}
 \item Each elementary row operation is undone by one of the same type: \(R_r\leftarrow cR_r\) by
@@ -253,7 +253,6 @@ then); this often avoids fractions.
 So every matrix \(M\) has an \textbf{RREF}: a matrix in RREF that is row-equivalent to \(M\).
 \end{definition}
 
-\Needspace{11.5\baselineskip}
 \begin{example}\label{b2.6}
 Solve \(x_1+x_2+x_3-2x_4=0\), \(x_1+x_2+2x_3-3x_4=0\), \(2x_1+x_2+5x_3-4x_4=0\).
 \end{example}
@@ -288,7 +287,6 @@ Entry \((2,2)\) is \(0\) after the first arrow: Step 2 interchanges rows \(2\), 
 \end{board}
 Check: \(-2+3+1-2=0\), \(-2+3+2-3=0\), \(-4+3+5-4=0\).
 
-\Needspace{13.5\baselineskip}
 \begin{proposition}\label{b2.7}
 Let row operations take \([A\mid b]\) (\(A\in\R^{m\times n}\)) to \([R\mid z]\), \(R\) in RREF with nonzero rows
 \(1,\dots,r\) and pivot columns \(k_1<\dots<k_r\); \(x_{k_1},\dots,x_{k_r}\) are the \textbf{pivot unknowns}, the
@@ -323,7 +321,6 @@ x_{k_i}=z_i-\sum_{j\text{ free}}R_{ij}x_j\\
 \nopagebreak
 \end{proof}
 
-\Needspace{15\baselineskip}
 \begin{example}\label{b2.10}
 Let \(A=\left(\begin{smallmatrix}1&2&0&1\\2&3&1&1\\1&1&1&1\\2&2&2&1\end{smallmatrix}\right)\). For which
 \(y=(y_1,y_2,y_3,y_4)'\) is \(Ax=y\) consistent? Solve it for \(y=(4,7,4,7)'\) and for \(y=(1,0,0,0)'\).
@@ -370,7 +367,6 @@ Definition~\ref{b2.2}),
 \end{board}
 Check: \(A(3,0,0,1)'=(4,7,4,7)'\); \(A(-2,1,1,0)'=0\), that is, \(\col_3(A)=2\col_1(A)-\col_2(A)\).
 
-\Needspace{9\baselineskip}
 \begin{theorem}\label{b2.11}
 \begin{enumerate}
 \item If \(A\in\R^{m\times n}\) with \(m<n\), then \(Ax=0\) has a nontrivial solution.
@@ -410,7 +406,6 @@ R=I&\implies Rx=x\implies x=0\text{ is the only solution}\\
 \lit{Proposition~13}(b)).
 \end{definition}
 
-\Needspace{11.5\baselineskip}
 \begin{theorem}\label{b2.13}
 Let \(A,B\in\R^{n\times n}\) be invertible.
 \begin{enumerate}
@@ -445,7 +440,6 @@ A'(A^{-1})'=(A^{-1}A)'=I'=I,\qquad(A^{-1})'A'=(AA^{-1})'=I
 \nopagebreak
 \end{proof}
 
-\Needspace{6\baselineskip}
 \begin{corollary}\label{b2.23}
 If \(A\in\R^{n\times n}\) is symmetric and invertible, then \(A^{-1}\) is symmetric.
 \end{corollary}
@@ -470,7 +464,6 @@ D_3(c)=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&c&0\\0&0&0&1\end{pmatrix}
 \]
 \end{definition}
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{b2.15}
 Let \(\omega\) be an elementary row operation on matrices with \(m\) rows and \(E=\omega(I_m)\).
 \begin{enumerate}
@@ -541,7 +534,6 @@ AB=I&:\ B\text{ invertible},\ B^{-1}=A\ \text{(case just shown)}\implies A^{-1}=
 \nopagebreak
 \end{proof}
 
-\Needspace{10.5\baselineskip}
 \begin{corollary}[Computing \(A^{-1}\)]\label{b2.17}
 Let \(A\in\R^{n\times n}\); row-reduce \([A\mid I_n]\) by Gauss--Jordan elimination.
 \begin{enumerate}
@@ -568,7 +560,6 @@ Let \(A\in\R^{n\times n}\); row-reduce \([A\mid I_n]\) by Gauss--Jordan eliminat
 \nopagebreak
 \end{proof}
 
-\Needspace{18.5\baselineskip}
 \begin{proposition}\label{b2.18}
 Let \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\R^{2\times2}\). Then \(A\) is invertible \(\iff\) \(ad-bc\ne0\), and
 then
@@ -600,7 +591,6 @@ BA&=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}
 \(x=(3,-1)'\ne0\) has \(Bx=(6-6,\ 3-3)'=0\) (Theorem~\ref{b2.16}, (i)\(\Leftrightarrow\)(iii)).
 \end{example}
 
-\Needspace{15.5\baselineskip}
 \begin{example}\label{b2.20}
 Find the inverse of \(A=\left(\begin{smallmatrix}1&-1&1&-1\\-1&1&-2&1\\2&-1&2&-1\\1&-1&1&0\end{smallmatrix}\right)\),
 and write \(A\) and \(A^{-1}\) as products of elementary matrices.
@@ -685,7 +675,6 @@ already found. So it determines \(x_{k_i}\), and \(x\) solves \(Hx=d\), hence \(
 \end{itemize}
 \end{proof}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{b2.27}
 Let \(A\in\R^{m\times n}\) and \(b\in\R^m\).
 \begin{enumerate}
@@ -724,7 +713,6 @@ A\text{ invertible}&\implies A(A^{-1}b)=b;\quad Ax=b\implies x=A^{-1}(Ax)=A^{-1}
 \nopagebreak
 \end{proof}
 
-\Needspace{14.5\baselineskip}
 \begin{example}\label{b2.28}
 Solve \(x_1-x_2+x_3-x_4=1\), \(-x_1+x_2-2x_3+x_4=0\), \(2x_1-x_2+2x_3-x_4=3\), \(x_1-x_2+x_3=3\).
 \end{example}
@@ -754,7 +742,6 @@ unknowns: one solution (Theorem~\ref{b2.27}(b)):]
 \end{align*}
 \end{board}
 
-\Needspace{11.5\baselineskip}
 \begin{example}\label{b2.29}
 Solve \(x_1+x_2+x_3-2x_4=2\), \(x_1+x_2+2x_3-3x_4=3\), \(2x_1+x_2+5x_3-4x_4=7\).
 \end{example}

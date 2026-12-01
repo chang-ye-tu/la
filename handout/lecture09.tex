@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -177,7 +178,6 @@ Its \((i,j)\) entry is \(\cov(u_i,v_j)\). So \(\cov(u,u)=\var(u)\) and
 \(\cov(u,v)=0\).
 \end{definition}
 
-\Needspace{17\baselineskip}
 \begin{theorem}\label{h-thm-linear}
 Let \(z\in\R^n\) be a random vector, \(\expc(z)=\mu\), \(\var(z)=\Sigma\).
 \begin{enumerate}
@@ -209,7 +209,6 @@ all \(x\)).
 \nopagebreak
 \end{proof}
 
-\Needspace{15\baselineskip}
 \begin{theorem}\label{h-thm-cov}
 Let \(u\in\R^p\), \(v\in\R^q\) be random vectors, \(\mu_u=\expc(u)\), \(\mu_v=\expc(v)\).
 \begin{enumerate}
@@ -246,7 +245,6 @@ transposes (\lec{1}, \lit{Theorem~8}):]
 \(\var(u)=\expc(uu')-\mu_u\mu_u'\).
 \end{proof}
 
-\Needspace{18\baselineskip}
 \begin{example}\label{h-exm-cov}
 Let \(z\in\R^4\) be a random vector with
 \[
@@ -277,7 +275,6 @@ So \(\var(z_1+z_2)=4+1=5\), \(\var(z_1-z_2)=4+1=5\), and
 \(\cov(z_1+z_2,z_1-z_2)=(4,1,6,2)(1,-1,0,0)'=4-1=3\).
 \end{board}
 
-\Needspace{11\baselineskip}
 \begin{theorem}\label{h-thm-quadratic}
 Let \(z\in\R^n\) be a random vector, \(\expc(z)=\mu\), \(\var(z)=\Sigma\), and
 \(A\in\R^{n\times n}\) constant. Then \(\expc(z'Az)=\tr(A\Sigma)+\mu'A\mu\); so
@@ -302,7 +299,6 @@ Let observations be modeled as a random vector \(y\) whose distribution depends 
 unknown parameters; \(T\) is \textbf{unbiased} if \(\expc(T)=\theta\) for all values of the parameters.
 \end{definition}
 
-\Needspace{6\baselineskip}
 \begin{example}\label{h-exm-quadratic}
 Let \(y\in\R^n\), \(\expc(y)=\mu\), \(\var(y)=\sigma^2I_n\), and \(P\in\R^{n\times n}\) with
 \(P'=P=P^2\) and \(\rank P=r\). Find \(\expc(y'Py)\), and the expectation of \(s^2=\frac1{n-1}\sum_i(y_i-\bar y)^2\).
@@ -336,7 +332,6 @@ For \(a\in\R^p\), \(Xa=(a'x_1,\dots,a'x_n)'\) holds the values on the \(n\) unit
 variables with coefficient vector \(a\).
 \end{definition}
 
-\Needspace{16\baselineskip}
 \begin{proposition}\label{h-prop-data}
 Let \(X\in\R^{n\times p}\) be a data matrix, with \(\bar x\) and \(S\) as in Definition~\ref{h-def-data}.
 \begin{enumerate}
@@ -369,7 +364,6 @@ Divide by \(n-1\): \(s_{jl}\), \(s_{jj}\). \(S\) is symmetric (\lec{1}, \lit{The
 \nopagebreak
 \end{proof}
 
-\Needspace{18\baselineskip}
 \begin{example}\label{h-exm-data}
 Five units (\(n=5\)) are measured on four variables (\(p=4\)), for instance five students on four tests:
 \[
@@ -394,7 +388,6 @@ sample variance \(10\); the pairs \(\{1,2\}\), \(\{3,4\}\) have the sample covar
 \(\{2,4\}\) have \(5\), and \(\{1,4\}\), \(\{2,3\}\) have \(3\).
 \end{board}
 
-\Needspace{9\baselineskip}
 \begin{theorem}\label{h-thm-sample}
 Let \(x_1,\dots,x_n\in\R^p\) (\(n\geqslant2\)) be random vectors with \(\expc(x_i)=\mu\),
 \(\var(x_i)=\Sigma\) and \(\cov(x_i,x_j)=0\) for \(i\ne j\); \(X\) the random data matrix with
@@ -417,7 +410,6 @@ rows \(x_1',\dots,x_n'\), \(\bar x=\frac1nX'\one\) and \(S=\frac1{n-1}X'C_nX\).
 With the divisor \(n\) in place of \(n-1\), the expectation would be \(\frac{n-1}n\Sigma\), not \(\Sigma\) (if
 \(\Sigma\ne0\)); this is why \(S\) has the divisor \(n-1\).
 
-\Needspace{6\baselineskip}
 \begin{definition}\label{b9.17}
 Let \(X\in\R^{n\times p}\) be a data matrix with every \(s_{jj}>0\); \(\sqrt{s_{jj}}\) is the \textbf{sample standard
 deviation} of variable \(j\). With \(D_s=\diag(s_{11},\dots,s_{pp})\) and
@@ -426,7 +418,6 @@ deviation} of variable \(j\). With \(D_s=\diag(s_{11},\dots,s_{pp})\) and
 \lit{Proposition~13}(a)) is the \textbf{sample correlation matrix}.
 \end{definition}
 
-\Needspace{8\baselineskip}
 \begin{proposition}\label{b9.18}
 In Definition~\ref{b9.17}, \(r_{jj}=1\) and \(\lvert r_{jl}\rvert\leqslant1\).
 \end{proposition}
@@ -444,7 +435,6 @@ r_{jl}\rvert\leqslant1\qquad\text{(\lec{6}, \lit{Theorem~3}: \(\lvert x'y\rvert\
 \(r_{14}=\frac3{10}\).
 \end{board}
 
-\Needspace{19\baselineskip}
 \subsection*{3. The Rayleigh quotient}
 
 \begin{theorem}\label{h-thm-rayleigh}
@@ -483,7 +473,6 @@ Likewise for \(\lambda_n\), from \(x'Ax-\lambda_nx'x=\sum_i(\lambda_i-\lambda_n)
 \nopagebreak
 \end{proof}
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{h-thm-constrained}
 Let \(A\), \(q_1,\dots,q_n\) and \(\lambda_1\geqslant\dots\geqslant\lambda_n\) be as in Theorem~\ref{h-thm-rayleigh},
 and \(1\leqslant k\leqslant n\). Then
@@ -521,7 +510,6 @@ By Proposition~\ref{h-prop-data}(b), \(a'Sa\) is the sample variance of \(Xa\), 
 \(Xv_l\) are uncorrelated: the \(m\)th principal component has the largest sample variance among the combinations with
 a unit coefficient vector that are uncorrelated with the first \(m-1\) principal components.
 
-\Needspace{11\baselineskip}
 \begin{theorem}\label{h-thm-pca}
 Let \(X\in\R^{n\times p}\) be a data matrix with \(S\ne0\), and \(S=V\Lambda V'\) with \(V=[v_1\ \cdots\ v_p]\)
 orthogonal, \(\Lambda=\diag(\lambda_1,\dots,\lambda_p)\), \(\lambda_1\geqslant\dots\geqslant\lambda_p\) (as in
@@ -535,7 +523,6 @@ loading vector, and the maximum in the \(m\)th problem is \(\lambda_m\).
 uncorrelated, and \(z_m\) has the sample variance \(\lambda_m\).
 \end{enumerate}
 \end{theorem}
-\Needspace{4\baselineskip}
 \begin{proof}
 \(SV=V\Lambda V'V=V\Lambda\) (\(V'V=I\), \lec{6}, \lit{Definition~8}), so \(Sv_m=\lambda_mv_m\) (\lec{1}, \lit{Theorem~4}(a),
 \lit{Proposition~13}(a)): \(v_1,\dots,v_p\) are orthonormal eigenvectors of \(S\) as in Theorem~\ref{h-thm-rayleigh}.
@@ -566,7 +553,6 @@ The score vectors have mean \(0\), so \(\frac1{n-1}z_m'z_l\) is their sample cov
 \nopagebreak
 \end{proof}
 
-\Needspace{18\baselineskip}
 \begin{proposition}\label{h-prop-pve}
 In Theorem~\ref{h-thm-pca}, the \textbf{total variance} is \(s_{11}+\dots+s_{pp}=\tr S=\lambda_1+\dots+\lambda_p\),
 and the \textbf{proportion of variance explained} by the \(m\)th principal component is
@@ -592,12 +578,10 @@ where \(\lVert C_nX\rVert_F^2=\tr\bigl((C_nX)'(C_nX)\bigr)\) is the sum of the s
 \nopagebreak
 \end{proof}
 
-\Needspace{5\baselineskip}
 \begin{example}\label{h-exm-pca}
 Find the principal components, the score vectors and the proportions of variance explained for the data of
 Example~\ref{h-exm-data}.
 \end{example}
-\par\Needspace{10\baselineskip}
 \textit{Solution.} \(h_1=\one_4\), \(h_2=(1,1,-1,-1)'\), \(h_3=(1,-1,1,-1)'\), \(h_4=(1,-1,-1,1)'\).
 \begin{board}[\(Sh_m\) row by row (\(S\) of Example~\ref{h-exm-data}); the \(h_m\) are orthogonal, \(\lVert h_m\rVert=2\):]
 \[
@@ -655,7 +639,6 @@ component} is \(a_m'x\), where the unit vector \(a_m\) maximizes \(\var(a'x)\) o
 \(a\) for which \(a'x\) is uncorrelated with each of \(a_1'x,\dots,a_{m-1}'x\).
 \end{definition}
 
-\Needspace{12\baselineskip}
 \begin{theorem}\label{h-thm-pop-pca}
 Let \(x\) and \(\Sigma\) be as in Definition~\ref{h-def-pop-pc}, and \(\Sigma=V\Lambda V'\) with
 \(V=[v_1\ \cdots\ v_p]\) orthogonal, \(\Lambda=\diag(\lambda_1,\dots,\lambda_p)\),
@@ -679,7 +662,6 @@ eigenvectors of \(\Sigma\) as in Theorem~\ref{h-thm-rayleigh}.
 (Theorem~\ref{h-thm-cov}(a) with \(A=a'\), \(B=b'\)).
 \(\Sigma\) is PSD (Theorem~\ref{h-thm-linear}(c)), so \(\lambda_p\geqslant0\) (\lec{8}, \lit{Theorem~14}(a)).
 
-\Needspace{4\baselineskip}
 (b)
 \begin{itemize}
 \item By (a), the first problem maximizes \(a'\Sigma a\) over the unit \(a\); for \(a\ne0\), \(a'\Sigma a/a'a\) is the
@@ -700,7 +682,6 @@ Parts (b) and (c) are Theorem~\ref{h-thm-pca}(c),(d) and Proposition~\ref{h-prop
 In practice \(\Sigma\) is not known: \(n\) observations of \(x\) form the rows of a data matrix, and the principal
 components of the data (Definition~\ref{h-def-pc}), computed from \(S\), take the place of those of \(x\).
 
-\Needspace{14\baselineskip}
 \begin{example}\label{h-exm-equicorrelation}
 Let \(x=(x_1,\dots,x_p)'\) (\(p\geqslant2\)) have \(\var(x_i)=\sigma^2>0\) and
 \(\cov(x_i,x_j)=\rho\sigma^2\) for \(i\ne j\), where \(0<\rho<1\):

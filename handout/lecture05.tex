@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -159,7 +160,6 @@ for addition} if it has the same groups; one of \(B\in\R^{n\times p}\) is \textb
 \(AB\)) if its row groups are \(n_1,\dots,n_s\) (its column groups \(p_1,\dots,p_t\) are free).
 \end{definition}
 
-\Needspace{15\baselineskip}
 \begin{theorem}\label{b5.3}\label{b5.6}
 Let \(A\in\R^{m\times n}\) be partitioned into blocks \(A_{ij}\in\R^{m_i\times n_j}\) (\(1\leqslant i\leqslant r\),
 \(1\leqslant j\leqslant s\)).
@@ -181,7 +181,6 @@ blocks \((AB)_{ik}=A_{i1}B_{1k}+\dots+A_{is}B_{sk}\in\R^{m_i\times p_k}\).
 (A')_{N_{j-1}+y,\,M_{i-1}+x}=a_{M_{i-1}+x,\,N_{j-1}+y}=(A_{ij})_{xy}=(A_{ij}')_{yx}
 \]
 \end{board}
-\Needspace{3\baselineskip}
 (c)
 \begin{itemize}
 \item \(A_{i*}\in\R^{m_i\times n}\): the rows of \(A\) in row group \(i\), \(A_{i*}=[A_{i1}\ \cdots\ A_{is}]\);
@@ -206,7 +205,6 @@ For \(r=s=t=2\):
 
 \subsection*{2. Block elimination and the Schur complement}
 
-\Needspace{12\baselineskip}
 \begin{theorem}\label{b5.9}\label{b5.8}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\) invertible, \(B\in\R^{p\times q}\),
 \(C\in\R^{n\times p}\), \(D\in\R^{n\times q}\), and \(S=D-CA^{-1}B\in\R^{n\times q}\), the \textbf{Schur complement} of
@@ -234,7 +232,6 @@ M\begin{pmatrix}I_p&-A^{-1}B\\0&I_q\end{pmatrix}
 \end{proof}
 When \(D\) is invertible, \(A-BD^{-1}C\) is likewise the \textbf{Schur complement} of \(D\) in \(M\).
 
-\Needspace{14\baselineskip}
 \begin{corollary}\label{b5.10}\label{b5.12}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\), \(D\in\R^{q\times q}\), and let \(A\) and
 \(S=D-CA^{-1}B\) be invertible. Then \(M\) is invertible and
@@ -267,7 +264,6 @@ On \([M\mid I]\) with block rows \(R_1,R_2\), left multiplication by \(K_1\), \(
 operation} \(R_2\leftarrow R_2-CA^{-1}R_1\), then \(R_1\leftarrow A^{-1}R_1\) and \(R_2\leftarrow S^{-1}R_2\), then
 \(R_1\leftarrow R_1-A^{-1}BR_2\) (Theorem~\ref{b5.3}(c)); together they give \([I\mid M^{-1}]\): \textbf{block elimination}.
 
-\Needspace{16\baselineskip}
 \begin{example}\label{b5.11}
 Find the Schur complement \(S\) of \(A\), and \(M^{-1}\), for \(M\in\R^{5\times5}\) with groups \((2,3)\) for rows and
 columns:
@@ -314,7 +310,6 @@ M^{-1}=\left(\begin{array}{cc|ccc}7&-2&-4&3&-2\\-2&3&1&-1&0\\\hline-4&1&3&-2&1\\
 \]
 \end{board}
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{b5.12b}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\), \(D\in\R^{q\times q}\), and let \(D\) and
 \(F=A-BD^{-1}C\) be invertible. Then \(M\) is invertible and
@@ -357,7 +352,6 @@ For \(1\leqslant j\leqslant n\) let \(E_j(A)=a_{1j}c_{1j}+\dots+a_{nj}c_{nj}\) (
 \(n=1\). So \(E_1(A)=\det A\).
 \end{definition}
 
-\Needspace{7\baselineskip}
 \begin{theorem}\label{b5.13}
 Let \(n\geqslant1\), \(1\leqslant j\leqslant n\), \(A\in\R^{n\times n}\), rows \(r\ne s\), and \(c\in\R\).
 \begin{enumerate}
@@ -389,7 +383,6 @@ row \(r\) down to position \(s\)), an odd number. Two equal rows: interchanging 
 \end{itemize}
 \end{proof}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{b5.14}
 Let \(A\in\R^{n\times n}\) and \(1\leqslant j\leqslant n\).
 \begin{enumerate}
@@ -406,7 +399,6 @@ Let \(A\in\R^{n\times n}\) and \(1\leqslant j\leqslant n\).
 E_j(A)=2E_j(A)\implies E_j(A)=0
 \]
 \end{board}
-\Needspace{4\baselineskip}
 (b)
 \begin{itemize}
 \item All \(a_{ii}\ne0\): \(R_i\leftarrow a_{ii}^{-1}R_i\) (all \(i\); \lec{2}, \lit{Definition~2}) gives \(B\), upper triangular with diagonal entries
@@ -427,7 +419,6 @@ subtract a multiple of row \(l\) from row \(i\) to clear entry \((i,l)\) (\(a_{l
 \nopagebreak
 \end{proof}
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{b5.15}
 Let interchanges of two rows and additions of a multiple of one row to another take \(A\in\R^{n\times n}\) to an upper
 triangular \(U\), with \(t\) interchanges. Then \(E_j(A)=(-1)^tu_{11}\cdots u_{nn}\) for every \(j\). Forward elimination
@@ -449,7 +440,6 @@ So \(E_j(A)=(-1)^tu_{11}\cdots u_{nn}=E_1(A)=\det A\) for every \(j\).
 If a row is multiplied by \(c\ne0\) on the way, \(\det\) is multiplied by \(c\) (Theorem~\ref{b5.13}(a)): divide by \(c\) at
 the end.
 
-\Needspace{19\baselineskip}
 \begin{example}\label{b5.16}
 Compute \(\det A\) for
 \[
@@ -473,7 +463,6 @@ t=1:\ \det A=-\bigl(1\cdot2\cdot1\cdot(-2)\bigr)=4
 \]
 \end{board}
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{b5.18}
 Let \(A,B\in\R^{n\times n}\).
 \begin{enumerate}
@@ -511,7 +500,6 @@ A\text{ not invertible}&\iff\rank A<n\implies R\text{ has a zero row}&&\text{(\l
 \nopagebreak
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{theorem}\label{b5.21}\label{b5.22}
 Let \(A\in\R^{n\times n}\).
 \begin{enumerate}
@@ -547,7 +535,6 @@ Theorem~\ref{b5.14}(a) hold for columns, and a lower triangular \(A\) has \(\det
 
 \subsection*{4. The adjugate and Cramer's rule}
 
-\Needspace{12\baselineskip}
 \begin{theorem}\label{b5.24}\label{b5.25}
 Let \(n\geqslant2\) and \(A\in\R^{n\times n}\) with cofactors \(c_{ij}\). The \textbf{adjugate} of \(A\) is
 \(\adj A=(c_{ij})'\), that is, \((\adj A)_{ij}=c_{ji}\). Then \(A\adj A=(\det A)I_n\); if \(\det A\ne0\), then
@@ -571,7 +558,6 @@ A(j|i)=A'(j|i)=A(i|j)'\implies\det A(j|i)=\det A(i|j)\implies c_{ji}=c_{ij}\qqua
 \nopagebreak
 \end{proof}
 
-\Needspace{13\baselineskip}
 \begin{example}\label{b5.26}
 Find \(A^{-1}\) by Theorem~\ref{b5.24} for
 \(A=\left(\begin{smallmatrix}1&1&0&0\\0&1&1&0\\0&0&1&1\\-1&0&0&1\end{smallmatrix}\right)\).
@@ -607,7 +593,6 @@ A^{-1}=\frac12\adj A=\frac12\begin{pmatrix}1&-1&1&-1\\1&1&-1&1\\-1&1&1&-1\\1&-1&
 \]
 \end{board}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{b5.27}
 Let \(A\in\R^{n\times n}\) (\(n\geqslant2\)) with \(\det A\ne0\), \(b\in\R^n\), and \(A_j\) = \(A\) with column \(j\)
 replaced by \(b\). Then \(Ax=b\) has exactly one solution \(x\), and \(x_j=\det A_j/\det A\) (\(1\leqslant j\leqslant n\))
@@ -627,7 +612,6 @@ x_j&=\det A_j/\det A
 \nopagebreak
 \end{proof}
 
-\Needspace{16\baselineskip}
 \begin{example}\label{b5.28}
 For \(A\) of Example~\ref{b5.26} and \(b=(3,1,0,0)'\), find \(x_3\) in \(Ax=b\) by Cramer's rule, and check it against
 \(x=A^{-1}b\).
@@ -648,7 +632,6 @@ x=\tfrac12(\adj A)b=\tfrac12\bigl(3\col_1(\adj A)+\col_2(\adj A)\bigr)=\tfrac12\
 
 \subsection*{5. Determinants of block matrices}
 
-\Needspace{11\baselineskip}
 \begin{theorem}\label{b5.29}
 Let \(A\in\R^{p\times p}\), \(B\in\R^{p\times q}\), \(C\in\R^{q\times p}\), \(D\in\R^{q\times q}\). Then
 \(\det\left(\begin{smallmatrix}A&B\\0&D\end{smallmatrix}\right)=\det A\det D
@@ -670,7 +653,6 @@ matrix (Theorem~\ref{b5.15}: \(\det A=(-1)^{t_1}\cdot\) product of the diagonal 
 \nopagebreak
 \end{proof}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{b5.30}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\), \(B\in\R^{p\times q}\), \(C\in\R^{q\times p}\),
 \(D\in\R^{q\times q}\).
@@ -700,7 +682,6 @@ Theorem~\ref{b5.21}):]
 If \(A\) is invertible, \(\det A\ne0\), so \(M\) is invertible \(\iff\) \(D-CA^{-1}B\) is (by (a) and
 Theorem~\ref{b5.18}(a)).
 
-\Needspace{10\baselineskip}
 \begin{theorem}\label{b5.32}
 Let \(A\in\R^{n\times n}\) and \(T\in\R^{m\times m}\) be invertible, \(U\in\R^{n\times m}\) and \(V\in\R^{m\times n}\).
 \begin{enumerate}

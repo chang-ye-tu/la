@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -173,7 +174,6 @@ For \(A\in\R^{m\times n}\) and \(B\in\R^{n\times p}\), the \textbf{product} \(AB
 \(AB\) is defined only when the number of columns of \(A\) equals the number of rows of \(B\).
 \end{definition}
 
-\Needspace{17\baselineskip}
 \begin{theorem}\label{b1.3}
 Let \(A\in\R^{m\times n}\).
 \begin{enumerate}
@@ -212,7 +212,6 @@ The other rules:
 By (a), a product of several matrices needs no parentheses. \textbf{Powers}: for \(A\in\R^{n\times n}\), \(A^0=I_n\) and
 \(A^{k+1}=A^kA\) (\(k=0,1,2,\dots\)).
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{b1.4}
 Let \(A=[a_1\ \cdots\ a_n]\in\R^{m\times n}\) and \(B=[b_1\ \cdots\ b_p]\in\R^{n\times p}\).
 \begin{enumerate}
@@ -258,7 +257,6 @@ Ae_j&=1\cdot a_j=a_j\qquad(x=e_j:\ x_j=1,\ x_r=0\text{ for }r\ne j)
 \nopagebreak
 \end{proof}
 
-\Needspace{17\baselineskip}
 \begin{example}\label{b1.5}
 Find \(AB\) by entries, by columns, by rows and by outer products, where
 \[
@@ -305,7 +303,6 @@ AB&=\begin{pmatrix}1\\0\\2\end{pmatrix}(1,\ 0)+\begin{pmatrix}2\\1\\0\end{pmatri
 \]
 \end{board}
 
-\Needspace{15\baselineskip}
 \begin{example}\label{b1.6}\label{b1.7}
 Find \(NM\), \(MN\) and \(X^2\), where
 \[
@@ -346,7 +343,6 @@ are the transposed columns of \(A\). Column vectors are written \(x=(x_1,\dots,x
 \textbf{symmetric} if \(A'=A\).
 \end{definition}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{b1.9}
 For \(c\in\R\) and matrices of sizes for which the operations are defined:
 \[
@@ -382,7 +378,6 @@ x'y&=\textstyle\sum_ix_iy_i=\sum_iy_ix_i=y'x\quad(1\times1),\qquad x'x=\sum_ix_i
 The \textbf{trace} of \(A\in\R^{n\times n}\) is \(\tr A=a_{11}+a_{22}+\dots+a_{nn}\).
 \end{definition}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{b1.11}
 \begin{enumerate}
 \item \(\tr(A+B)=\tr A+\tr B\), \(\tr(cA)=c\tr A\), \(\tr(A')=\tr A\) (\(A,B\in\R^{n\times n}\), \(c\in\R\)).
@@ -413,7 +408,6 @@ So \(\tr(A'A)=0\) forces every \(a_{ij}=0\), that is, \(A=0\).
 \nopagebreak
 \end{proof}
 
-\Needspace{14\baselineskip}
 \begin{proposition}\label{b1.18}
 Let \(A,B\in\R^{m\times n}\); \(e_i\) is a unit vector of \(\R^m\) or of \(\R^n\), as the product requires.
 \begin{enumerate}
@@ -448,7 +442,6 @@ other entries \(0\): a \textbf{diagonal} matrix. A square \(A\) is \textbf{upper
 \(i>j\), \textbf{lower triangular} if \(a_{ij}=0\) for \(i<j\).
 \end{definition}
 
-\Needspace{16\baselineskip}
 \begin{proposition}\label{b1.13}\label{b1.19}
 Let \(D=\diag(d_1,\dots,d_n)\) and \(F=\diag(f_1,\dots,f_n)\).
 \begin{enumerate}
@@ -500,7 +493,6 @@ The \textbf{summing vector} \(\one_n\in\R^n\) has all entries \(1\);
 \textbf{idempotent}.
 \end{definition}
 
-\Needspace{11\baselineskip}
 \begin{proposition}\label{b1.15}\label{b1.30}
 Let \(\one=\one_n\), \(J=J_n\), \(\bar J=\bar J_n\), \(C=C_n\), \(I=I_n\). Then \(\one'\one=n\), \(J^2=nJ\);
 \(\bar J\) and \(C\) are symmetric and idempotent: \(\bar J'=\bar J=\bar J^2\), \(C'=C=C^2\); \(C\one=0\), \(\tr\bar J=1\)
@@ -528,7 +520,6 @@ C\one&=\one-\tfrac1n\one(\one'\one)=\one-\tfrac1n\,n\,\one=0&&\text{(Theorem~\re
 \nopagebreak
 \end{proof}
 
-\Needspace{9\baselineskip}
 \begin{example}\label{b1.16}
 Let \(x=(x_1,\dots,x_n)'\in\R^n\), \(\bar x=\frac1n\one'x\) (the \textbf{mean}) and \(C=C_n\). Show that
 \(Cx=x-\bar x\one=(x_1-\bar x,\dots,x_n-\bar x)'\) (the \textbf{deviations} from the mean) and
@@ -553,7 +544,6 @@ x'Cx&=x'x-\tfrac1n(x'\one)(\one'x)=\textstyle\sum_ix_i^2-\tfrac1n(n\bar x)(n\bar
 \end{align*}
 \end{board}
 
-\Needspace{21\baselineskip}
 \begin{example}\label{b1.17}
 Four units (\(n=4\)) are measured on two variables (\(k=2\)):
 \[

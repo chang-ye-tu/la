@@ -56,35 +56,35 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{fact}{Fact}
 \renewcommand{\thefact}{F\arabic{fact}}
-\AddToHook{cmd/subsection/before}{\par\Needspace{9\baselineskip}}
-\AddToHook{env/theorem/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/proposition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/lemma/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/definition/before}{\par\Needspace{4\baselineskip}}
-\AddToHook{env/example/before}{\par\Needspace{4\baselineskip}}
+\interdisplaylinepenalty=150
 \definecolor{saybg}{gray}{0.86}
 \NewDocumentEnvironment{say}{+b}
   {\ifthenelse{\equal{\handoutsay}{true}}{\par\Needspace{2\baselineskip}\noindent\colorbox{saybg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}%
    {\small\sffamily\ding{43}\enspace\textbf{Say.}\enspace#1}}\par}{}}
   {}
 \providecommand{\handoutfill}{false}
+\usepackage{framed}
 \newsavebox{\boardbox}
 \newlength{\boardht}
 \definecolor{boardrule}{gray}{0.55}
 \makeatletter
-\newcommand{\boardstart}{\par\if@inlabel\leavevmode\par\fi}
+\newcommand{\boardstart}{\ifhmode\par\nopagebreak\fi\if@inlabel\leavevmode\par\nopagebreak\fi}
 \makeatother
+\newenvironment{boardbar}
+  {\def\FrameCommand{\hspace{-5.5pt}{\color{boardrule}\vrule width 1.5pt}\hspace{4pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
 \NewDocumentEnvironment{board}{o +b}
-  {\boardstart\IfValueT{#1}{\noindent#1\par\nopagebreak}%
-   \noindent\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
-   \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+  {\boardstart\IfValueT{#1}{\begingroup\interlinepenalty=10000 \noindent#1\par\endgroup\nopagebreak}%
    \ifthenelse{\equal{\handoutfill}{true}}%
-     {\setlength{\boardht}{1.4\boardht}%
-      {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
+     {\begin{lrbox}{\boardbox}\begin{minipage}{\linewidth}#2\end{minipage}\end{lrbox}%
+      \setlength{\boardht}{\dimexpr\ht\boardbox+\dp\boardbox\relax}%
+      \setlength{\boardht}{1.4\boardht}%
+      \noindent{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{boardrule}%
        \framebox[\dimexpr\linewidth-2\fboxrule\relax]{\rule{0pt}{\boardht}}}}%
-     {\ifthenelse{\equal{\handoutsay}{true}}%
-        {\llap{\color{boardrule}\rule[-\dp\boardbox]{1.5pt}{\boardht}\hspace{4pt}}}{}%
-      \usebox{\boardbox}}%
+     {\ifthenelse{\equal{\handoutsay}{true}}{\begin{boardbar}#2\end{boardbar}}%
+       {\vspace{\parskip}\vskip\lineskip\nointerlineskip
+        \begingroup\setlength{\parskip}{0pt}#2\par\removelastskip\endgroup\vskip\lineskip\nointerlineskip}}%
    \par}
   {}
 \newcommand{\blank}[1]{\ifthenelse{\equal{\handoutfill}{true}}{\underline{\phantom{#1}}}{#1}}
@@ -107,12 +107,13 @@
 \seq_new:N \l__lec_num_seq
 \tl_new:N \l__lec_anchor_tl
 \msg_new:nnn { handout } { lit } { \token_to_str:N \lit {#1}:~#2 }
-\cs_new:Npn \__lec_file:n #1 { lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
-\cs_new_protected:Npn \__lec_href:n #1 { \exp_args:NV \href \l__lec_url_str {#1} }
+\cs_new:Npn \__lec_file:n #1 { ./lecture \int_compare:nNnT {#1} < {10} {0} \int_eval:n {#1} .pdf }
+\cs_new_protected:Npn \__lec_href:n #1
+  { \use:e { \exp_not:c { hyper@linkurl } { \exp_not:n {#1} } { \l__lec_url_str } } }
 \NewDocumentCommand \lec { m }
   {
     \tl_gset:Nn \g__lec_cur_tl {#1}
-    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} }
+    \str_set:Ne \l__lec_url_str { \__lec_file:n {#1} \c_hash_str page=1 }
     \__lec_href:n { \lecname {#1} }
   }
 \NewDocumentCommand \lit { m }
@@ -155,7 +156,6 @@ exactly one, \textbf{the} orthogonal projection: \(y=\hat w+(y-\hat w)\) with \(
 for exactly one \(\hat w\) (\lec{6}, \lit{Theorem~5}(c): \(y=w+v\), \(w\in W\), \(v\in W^\perp\), in exactly one way).
 \end{definition}
 
-\Needspace{10\baselineskip}
 \begin{theorem}\label{h-thm-complement}
 Let \(W\) be a subspace of \(\R^n\), \(y\in\R^n\), and \(\hat w\) the orthogonal projection of \(y\) onto \(W\). Then
 \(\lVert y-w\rVert^2=\lVert y-\hat w\rVert^2+\lVert\hat w-w\rVert^2\) (\(w\in W\)). So \(\lVert y-w\rVert>\lVert
@@ -175,7 +175,6 @@ w\ne\hat w&\implies\lVert\hat w-w\rVert^2>0\implies\lVert y-w\rVert^2>\lVert y-\
 \nopagebreak
 \end{proof}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{h-thm-hat}
 Let \(A\in\R^{n\times p}\) with \(\rank A=p\). Then \(A'A\) is invertible. Let \(P=A(A'A)^{-1}A'\in\R^{n\times n}\).
 \begin{enumerate}
@@ -217,7 +216,6 @@ PA&=A(A'A)^{-1}A'A=A,\qquad(I-P)A=A-PA=0&&\text{(\lec{1}, \lit{Theorem~3}(a))}
 \nopagebreak
 \end{proof}
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{h-thm-projection-matrix}
 Let \(W\) be a subspace of \(\R^n\).
 \begin{enumerate}
@@ -276,7 +274,6 @@ by (a).
 \nopagebreak
 \end{proof}
 
-\Needspace{5\baselineskip}
 \begin{example}\label{h-exm-centering}
 Let \(\one=\one_n=(1,\dots,1)'\), \(\bar J_n=\frac1n\one\one'\), \(C_n=I_n-\bar J_n\) (\lec{1}, \lit{Definition~14}) and
 \(W_0=\{x\in\R^n:\one'x=0\}\). Find \(P_{\Span\{\one\}}\), \(P_{W_0}\) and \(\rank P_{W_0}\), and the constant vector
@@ -293,7 +290,6 @@ constant vectors \(\Span\{\one\}\) is \(\bar J_ny=\bar y\one\) (\(\bar y=\frac1n
 For \(y=(9,3,5,3)'\): \(\bar y=5\), \(C_4y=(4,-2,0,-2)'\), \(y=5\,\one_4+(4,-2,0,-2)'\) with
 \(\one_4'(4,-2,0,-2)'=0\).
 
-\Needspace{18\baselineskip}
 \begin{example}\label{h-exm-projection}
 Let \(a_1=\one_4\), \(a_2=(2,0,2,0)'\), \(a_3=(3,3,1,1)'\), \(A=[a_1\ a_2\ a_3]\in\R^{4\times3}\),
 \(W=\mathcal C(A)\) and \(y=(9,3,5,3)'\). Find \((A'A)^{-1}\) by cofactors, \(P=A(A'A)^{-1}A'\), the vector of \(W\)
@@ -341,10 +337,8 @@ The vector of \(W\) closest to \(y\) is \(Py=(8,4,6,2)'\); the distance is
 \(\lVert y-Py\rVert=\sqrt{1+1+1+1}=2\). Check: \(A'(I-P)y=(1-1-1+1,\ 2-2,\ 3-3-1+1)'=0\).
 \end{board}
 
-\Needspace{14\baselineskip}
 \subsection*{2. Symmetric matrices and the spectral theorem}
 
-\Needspace{12.2\baselineskip}
 \begin{theorem}\label{h-thm-sym-real}
 Let \(A\in\R^{n\times n}\) be symmetric (\(A'=A\), \lec{1}, \lit{Definition~7}). Then each eigenvalue \(\lambda\) of \(A\)
 (root of \(p_A\), \lec{7}, \lit{Definition~5}) is real, and \(Ax=\lambda x\) for some \(x\in\R^n\), \(x\ne0\).
@@ -379,7 +373,6 @@ we use are symmetric, so their eigenvalues are real (Theorem~\ref{h-thm-sym-real
 (\(\bar J_n\), \(C_n\)), covariance and correlation matrices. The others, \(A^{-1}B\) (\(A\), \(B\) symmetric, \(x'Ax>0\) for \(x\ne0\)), need not be symmetric
 but have real eigenvalues too (end of Section~3).
 
-\Needspace{7\baselineskip}
 \begin{theorem}\label{h-thm-sym-orth}
 Let \(A\in\R^{n\times n}\) be symmetric, \(Ax=\lambda x\) and \(Ay=\mu y\) (\(x,y\in\R^n\)), \(\lambda\ne\mu\). Then
 \(x'y=0\).
@@ -393,7 +386,6 @@ Let \(A\in\R^{n\times n}\) be symmetric, \(Ax=\lambda x\) and \(Ay=\mu y\) (\(x,
 \nopagebreak
 \end{proof}
 
-\Needspace{25\baselineskip}
 \begin{theorem}[Spectral theorem]\label{h-thm-spectral}
 Let \(A\in\R^{n\times n}\) be symmetric.
 \begin{enumerate}
@@ -492,7 +484,6 @@ Grouping the terms by the value \(c_j\) of \(\lambda_i\): \(A=c_1E_1+\dots+c_kE_
 \nopagebreak
 \end{proof}
 
-\Needspace{15\baselineskip}
 \begin{example}\label{h-exm-spectral}
 Find an orthogonal \(Q\) and a diagonal \(\Lambda\) with \(Q'AQ=\Lambda\), and the matrices \(E_j\) of
 Theorem~\ref{h-thm-spectral}(d), for
@@ -508,7 +499,6 @@ A=\begin{pmatrix}11&2&6&6\\2&11&6&6\\6&6&11&2\\6&6&2&11\end{pmatrix}
 =(t-9)^2\det\begin{pmatrix}1&-1&0&0\\-2&t-11&-6&-6\\0&0&1&-1\\-6&-6&-2&t-11\end{pmatrix}
 \]
 \end{board}
-\Needspace{11\baselineskip}
 \begin{board}[\(p_A\), continued: \(\col_2\leftarrow\col_2+\col_1\), \(\col_4\leftarrow\col_4+\col_3\); expand along rows
 \(1\), \(2\) (\lec{5}, \lit{Theorems~8}(b), \lit{13}):]
 \[
@@ -566,7 +556,6 @@ E_3=q_4q_4'=\tfrac14vv'
 \(\frac{25}4-\frac92+\frac14=2\), \(\frac{25}4-\frac14=6\).
 \end{board}
 
-\Needspace{15\baselineskip}
 \begin{theorem}\label{h-thm-idempotent-eigen}
 Let \(A\in\R^{n\times n}\) be symmetric. Then \(A^2=A\iff\) every eigenvalue of \(A\) is \(0\) or \(1\). In that case
 \(a_A(1)=\rank A=\tr A\).
@@ -608,7 +597,6 @@ A symmetric \(A\in\R^{n\times n}\), and \(q_A\), is \textbf{positive definite} (
 negative values. A PD matrix is PSD.
 \end{definition}
 
-\Needspace{14\baselineskip}
 \begin{theorem}\label{h-thm-eigen-criterion}
 Let \(A\in\R^{n\times n}\) be symmetric, and \(Q\), \(\Lambda=\diag(\lambda_1,\dots,\lambda_n)\) as in
 Theorem~\ref{h-thm-spectral}(b) (\(Q'AQ=\Lambda\); the \(\lambda_i\) are the eigenvalues). For \(x\in\R^n\) and
@@ -644,7 +632,6 @@ not indefinite.
 \nopagebreak
 \end{proof}
 
-\Needspace{12\baselineskip}
 \begin{theorem}\label{h-thm-congruence}
 \begin{enumerate}
 \item Let \(B\in\R^{n\times n}\) be symmetric and \(K\in\R^{n\times k}\). If \(B\) is PSD, then \(K'BK\) is PSD. If \(B\)
@@ -675,7 +662,6 @@ A'A\text{ PD}&\iff\lVert Ax\rVert^2>0\text{ for all }x\ne0\iff\mathcal N(A)=\{0\
 In \lec{7}, \lit{Example~19} (\(A\in\R^{4\times3}\)), \(A'A\) has the eigenvalues \(1,3,4\) and \(AA'\) the eigenvalues
 \(0,1,3,4\): by Theorem~\ref{h-thm-eigen-criterion}(a), \(A'A\) is PD, and \(AA'\) is PSD but not PD.
 
-\Needspace{9\baselineskip}
 \begin{example}\label{h-exm-classify}
 Classify (a) \(q_A\) for \(A\) of Example~\ref{h-exm-spectral}; (b) \(C_n\) (\(n\geqslant2\)); (c) for each \(a\in\R\),
 \[
@@ -717,7 +703,6 @@ Q'AQ&=\Lambda=\diag(1+2a,1,1,1-2a)&&\text{(Theorem~\ref{h-thm-spectral}(b))}
 \end{itemize}
 \end{board}
 
-\Needspace{8\baselineskip}
 \begin{theorem}\label{h-thm-pd-simdiag}
 Let \(A,B\in\R^{n\times n}\) be symmetric, \(A\) PD. Then \(E'AE=I\) and \(E'BE=\Lambda=\diag(\lambda_1,\dots,\lambda_n)\)
 for some invertible \(E=[f_1\ \cdots\ f_n]\in\R^{n\times n}\); and \(A^{-1}BE=E\Lambda\): \(A^{-1}Bf_i=\lambda_if_i\), and
