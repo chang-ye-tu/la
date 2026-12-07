@@ -210,7 +210,7 @@ The other rules:
 \(McN=M(cN)=c(MN)\) by (a).
 \end{proof}
 By (a), a product of several matrices needs no parentheses. \textbf{Powers}: for \(A\in\R^{n\times n}\), \(A^0=I_n\) and
-\(A^{k+1}=A^kA\) (\(k=0,1,2,\dots\)).
+\(A^{k+1}=A^kA\) (\(k=0,1,2,\dots\)); so \(A^1=I_nA=A\) (Theorem~\ref{b1.3}(a)) and \(A^2=A^1A=AA\).
 
 \begin{theorem}\label{b1.4}
 Let \(A=[a_1\ \cdots\ a_n]\in\R^{m\times n}\) and \(B=[b_1\ \cdots\ b_p]\in\R^{n\times p}\).
@@ -473,7 +473,7 @@ survives (Definition~\ref{b1.2}):]
 \((AB)_{ij}=\sum_{k=1}^na_{ik}b_{kj}=\sum_{k=i}^ja_{ik}b_{kj}\) (Definition~\ref{b1.2}).
 \item \(i>j\): no \(k\) with \(i\leqslant k\leqslant j\), so \((AB)_{ij}=0\). \(i=j\): only \(k=i\), so
 \((AB)_{ii}=a_{ii}b_{ii}\).
-\item Lower triangular: only the terms with \(j\leqslant k\leqslant i\) remain; \((AB)_{ij}=0\) for \(i<j\),
+\item Lower triangular: \(a_{ik}=0\) for \(k>i\), \(b_{kj}=0\) for \(k<j\); so only the terms with \(j\leqslant k\leqslant i\) remain; \((AB)_{ij}=0\) for \(i<j\),
 \((AB)_{ii}=a_{ii}b_{ii}\).
 \end{itemize}
 \begin{board}[(d) Induction on \(r\), with the powers after Theorem~\ref{b1.3}:]
@@ -537,7 +537,7 @@ Cx&=(I-\tfrac1n\one\one')x=x-\tfrac1n\one(\one'x)=x-\bar x\one=(x_1-\bar x,\dots
 \boardtop
 \begin{align*}
 x'Cx&=x'x-\tfrac1n(x'\one)(\one'x)=\textstyle\sum_ix_i^2-\tfrac1n(n\bar x)(n\bar x)=\sum_ix_i^2-n\bar x^2
-&&\text{(Theorem~\ref{b1.3})}\\
+&&\text{(Theorems~\ref{b1.3}, \ref{b1.9})}\\
 \textstyle\sum_i(x_i-\bar x)^2&=\textstyle\sum_ix_i^2-2\bar x\sum_ix_i+n\bar x^2=\sum_ix_i^2-2n\bar x^2+n\bar x^2
 =\sum_ix_i^2-n\bar x^2\\
 \textstyle\sum_i(x_i-\bar x)^2&=x'x-n\bar x^2=x'Cx\qquad(x'x=\textstyle\sum_ix_i^2\text{; the two lines above})
@@ -564,7 +564,7 @@ With \(C=C_4\), find the \textbf{mean vector} \(\bar x=(\bar x_1,\bar x_2)'\) of
 CX_0&=\begin{pmatrix}2-1&3-2\\0-1&3-2\\2-1&1-2\\0-1&1-2\end{pmatrix}=\begin{pmatrix}1&1\\-1&1\\1&-1\\-1&-1\end{pmatrix}
 \end{align*}
 \end{board}
-\begin{board}[\(X_0'CX_0\): \(C=C^2=C'C\) (Proposition~\ref{b1.15}):]
+\begin{board}[\(X_0'CX_0\): \(C=C^2=C'C\) (Proposition~\ref{b1.15}); \(\row_j(A')=\col_j(A)'\) (Definition~\ref{b1.8}):]
 \boardtop
 \begin{align*}
 X_0'CX_0&=X_0'C'CX_0=(CX_0)'(CX_0)&&\text{(Theorem~\ref{b1.9})}\\
@@ -572,7 +572,9 @@ X_0'CX_0&=X_0'C'CX_0=(CX_0)'(CX_0)&&\text{(Theorem~\ref{b1.9})}\\
 &=1+1+1+1=4\ (j=l),\qquad1-1-1+1=0\ (j\ne l)\\
 X_0'CX_0&=X_0'X_0-\tfrac1n(X_0'\one)(\one'X_0)=X_0'X_0-\tfrac1n(n\bar x)(n\bar x')=X_0'X_0-n\bar x\bar x'
 &&\text{(Theorem~\ref{b1.3})}\\
-&=\begin{pmatrix}8&8\\8&20\end{pmatrix}-\begin{pmatrix}4&8\\8&16\end{pmatrix}=\begin{pmatrix}4&0\\0&4\end{pmatrix}=4I_2
+X_0'X_0&=\begin{pmatrix}4+0+4+0&6+0+2+0\\6+0+2+0&9+9+1+1\end{pmatrix}&&\text{(Theorem~\ref{b1.4}(d))}\\
+n\bar x\bar x'&=4\begin{pmatrix}1&2\\2&4\end{pmatrix}&&(\bar x=(1,\ 2)')\\
+X_0'CX_0&=\begin{pmatrix}8&8\\8&20\end{pmatrix}-\begin{pmatrix}4&8\\8&16\end{pmatrix}=\begin{pmatrix}4&0\\0&4\end{pmatrix}=4I_2
 \end{align*}
 \end{board}
 \(X_0'CX_0=(CX_0)'(CX_0)\) is symmetric (Theorem~\ref{b1.9}).

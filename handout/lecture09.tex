@@ -236,7 +236,7 @@ transposes (\lec{1}, \lit{Theorem~8}):]
 (\lec{1}, \lit{Theorem~3}(a)); take expectations entry by entry (\ref{f-lin}). Transpose for the second identity
 (Definition~\ref{h-def-cov}).
 
-(c) By (b) in both arguments,
+(c) By (b), applied \(m-1\) times in each argument,
 \(\var(\sum_ix_i)=\cov(\sum_ix_i,\sum_jx_j)=\sum_i\sum_j\cov(x_i,x_j)\); only the
 \(m\) terms with \(i=j\) remain.
 
@@ -309,7 +309,7 @@ Theorem~\ref{h-thm-quadratic} and \lec{1}, \lit{Theorem~10}(a),
 \begin{itemize}
 \item \(P=C_n=I_n-\frac1n\one\one'\) (\(n\geqslant2\); \lec{1}, \lit{Definition~14}): \(C_n'=C_n=C_n^2\), \(C_n\one=0\)
 (\lec{1}, \lit{Proposition~15}), \(\rank C_n=n-1\) (\lec{8}, \lit{Example~5}); \(y'C_ny=\sum_i(y_i-\bar y)^2\) and
-\(\mu'C_n\mu=\sum_i(\mu_i-\bar\mu)^2\) (\(\bar y=\frac1n\one'y\); \lec{1}, \lit{Example~16}). So
+\(\mu'C_n\mu=\sum_i(\mu_i-\bar\mu)^2\) (\(\bar y=\frac1n\one'y\), \(\bar\mu=\frac1n\one'\mu\); \lec{1}, \lit{Example~16}). So
 \(\expc\bigl(\sum_i(y_i-\bar y)^2\bigr)=(n-1)\sigma^2+\sum_i(\mu_i-\bar\mu)^2\).
 \item Common mean, \(\mu=\mu_0\one\): \(C_n\mu=0\), and \(\expc(s^2)=\sigma^2\) for all \(\mu_0\), \(\sigma^2\):
 \(s^2\) is an unbiased estimator of \(\sigma^2\) (Definition~\ref{h-def-estimator}). The estimator
@@ -351,7 +351,7 @@ X'C_nX&=X'X-\tfrac1n(X'\one)(\one'X)=X'X-n\bar x\bar x'&&\text{(\lec{1}, \lit{Th
 \bigl((C_nX)'(C_nX)\bigr)_{jl}&=\textstyle\sum_i(x_{ij}-\bar x_j)(x_{il}-\bar x_l)&&\text{(\lec{1}, \lit{Theorem~4}(d))}
 \end{align*}
 Divide by \(n-1\): \(s_{jl}\), \(s_{jj}\). \(S\) is symmetric (\lec{1}, \lit{Theorem~8}) and PSD (\lec{8}, \lit{Theorem~15}(b):
-\(A'A\) is PSD).
+\(A'A\) is PSD; here \(A=\frac1{\sqrt{n-1}}C_nX\), \(A'A=S\)).
 \end{board}
 \begin{board}[(b) \(\frac1n\one'(Xa)=\bar x'a=a'\bar x\), \(C_n(Xa)=(C_nX)a\): the deviations of \(Xa\) from its mean
 (\lec{1}, \lit{Theorem~8}, \lit{Example~16}):]
@@ -422,7 +422,7 @@ deviation} of variable \(j\). With \(D_s=\diag(s_{11},\dots,s_{pp})\) and
 In Definition~\ref{b9.17}, \(r_{jj}=1\) and \(\lvert r_{jl}\rvert\leqslant1\).
 \end{proposition}
 \begin{proof}
-\begin{board}[\(u_j=\col_j(C_nX)\): \((n-1)s_{jl}=u_j'u_l\) (Proposition~\ref{h-prop-data}(a)), \(\lVert u_j\rVert^2=u_j'u_j\):]
+\begin{board}[\(u_j=\col_j(C_nX)\): \((n-1)s_{jl}=u_j'u_l\) (Proposition~\ref{h-prop-data}(a)), \(\lVert u_j\rVert^2=u_j'u_j=(n-1)s_{jj}\), so \(\sqrt{s_{jj}s_{ll}}=\lVert u_j\rVert\,\lVert u_l\rVert/(n-1)\):]
 \[
 r_{jj}=\frac{s_{jj}}{s_{jj}}=1,\qquad r_{jl}=\frac{u_j'u_l}{\lVert u_j\rVert\,\lVert u_l\rVert},\qquad\lvert
 r_{jl}\rvert\leqslant1\qquad\text{(\lec{6}, \lit{Theorem~3}: \(\lvert x'y\rvert\leqslant\lVert x\rVert\,\lVert y\rVert\))}
@@ -463,8 +463,10 @@ Divide by \(x'x>0\).
 \boardtop
 \begin{align*}
 \lambda_1x'x-x'Ax&=\textstyle\sum_i(\lambda_1-\lambda_i)y_i^2\geqslant0\\
-\lambda_1x'x-x'Ax=0&\iff y_i=0\text{ for }\lambda_i<\lambda_1\implies x=\textstyle\sum_{\lambda_i=\lambda_1}y_iq_i
-\implies Ax=\lambda_1x\\
+\lambda_1x'x-x'Ax=0&\iff(\lambda_1-\lambda_i)y_i^2=0\text{ for all }i&&(\text{each term is }\geqslant0)\\
+&\iff y_i=0\text{ for }\lambda_i<\lambda_1\\
+&\implies x=\textstyle\sum_{\lambda_i=\lambda_1}y_iq_i\\
+&\implies Ax=\textstyle\sum_{\lambda_i=\lambda_1}y_i\lambda_1q_i=\lambda_1x&&(Aq_i=\lambda_iq_i)\\
 Ax=\lambda_1x&\implies x'Ax=\lambda_1x'x
 \end{align*}
 Likewise for \(\lambda_n\), from \(x'Ax-\lambda_nx'x=\sum_i(\lambda_i-\lambda_n)y_i^2\geqslant0\), with \(y_i=0\) for
@@ -532,7 +534,7 @@ uncorrelated, and \(z_m\) has the sample variance \(\lambda_m\).
 \item \(S\) is PSD (Proposition~\ref{h-prop-data}(a)), so \(\lambda_p\geqslant0\) (\lec{8}, \lit{Theorem~14}(a)).
 \item \(r=\rank(C_nX)\leqslant\rank C_n=n-1\) (\lec{4}, \lit{Theorem~15}(a); \lec{8}, \lit{Example~5}), \(r\leqslant p\) (\lec{4},
 \lit{Theorem~12}(a)).
-\item \(\rank S=\rank\bigl((C_nX)'(C_nX)\bigr)=r\) (\lec{4}, \lit{Theorems~15}(d), \lit{16}(b)) and \(\rank S=\#\{m:\lambda_m\ne0\}\)
+\item \(\rank S=\rank\bigl((C_nX)'(C_nX)\bigr)=r\) (\(S=\frac1{n-1}I_p\,(C_nX)'(C_nX)\), \(\frac1{n-1}I_p\) invertible; \lec{4}, \lit{Theorems~15}(d), \lit{16}(b)) and \(\rank S=\#\{m:\lambda_m\ne0\}\)
 (\lec{8}, \lit{Theorem~9}(b)). As \(\lambda_1\geqslant\dots\geqslant\lambda_p\geqslant0\), exactly \(\lambda_1,\dots,\lambda_r\) are
 positive.
 \end{itemize}
@@ -572,8 +574,13 @@ where \(\lVert C_nX\rVert_F^2=\tr\bigl((C_nX)'(C_nX)\bigr)\) is the sum of the s
 \tr S&=\tr(V\Lambda V')=\tr(\Lambda V'V)=\tr\Lambda=\lambda_1+\dots+\lambda_p&&\text{(\lec{1}, \lit{Theorem~10}(b))}\\
 \lVert C_nX\rVert_F^2&=\tr\bigl((C_nX)'(C_nX)\bigr)=(n-1)\tr S,\qquad\lVert z_m\rVert^2=(n-1)\lambda_m
 \end{align*}
-\(\tr S\geqslant\lambda_1>0\) (Theorem~\ref{h-thm-pca}(a); \(\Lambda\ne0\) as \(S=V\Lambda V'\ne0\)); \(\lambda_m>0\) exactly for
-\(m\leqslant r\), and \(\lambda_m\) decreases: \(\mathrm{PVE}_1+\dots+\mathrm{PVE}_r=(\lambda_1+\dots+\lambda_r)/\tr S=1\).
+\(\tr S\geqslant\lambda_1>0\) (Theorem~\ref{h-thm-pca}(a): \(\lambda_1\geqslant\dots\geqslant\lambda_p\geqslant0\); \(\Lambda\ne0\)
+as \(S=V\Lambda V'\ne0\)), so \(\mathrm{PVE}_m=(n-1)\lambda_m/\bigl((n-1)\tr S\bigr)=\lambda_m/(\lambda_1+\dots+\lambda_p)\).
+\(\lambda_m>0\) exactly for \(m\leqslant r\) (Theorem~\ref{h-thm-pca}(a)), so \(\mathrm{PVE}_m>0\) for \(m\leqslant r\),
+\(\mathrm{PVE}_m=0\) for \(m>r\), and \(\mathrm{PVE}_1+\dots+\mathrm{PVE}_M\) increases with \(M\leqslant r\) and is
+constant for \(M\geqslant r\). \(\lambda_1\geqslant\lambda_2\geqslant\cdots\), so
+\(\mathrm{PVE}_1\geqslant\mathrm{PVE}_2\geqslant\cdots\). \(\tr S=\lambda_1+\dots+\lambda_r\) (\(\lambda_m=0\) for \(m>r\)), so
+\(\mathrm{PVE}_1+\dots+\mathrm{PVE}_r=1\).
 \end{board}
 \nopagebreak
 \end{proof}
@@ -650,8 +657,9 @@ Let \(x\) and \(\Sigma\) be as in Definition~\ref{h-def-pop-pc}, and \(\Sigma=V\
 If \(v_1'x,\dots,v_{m-1}'x\) are the first \(m-1\) principal components, then \(v_m'x\) is an \(m\)th principal
 component, with variance \(\lambda_m\).
 \item \(v_1'x,\dots,v_p'x\) are pairwise uncorrelated, and the \textbf{total variance}
-\(\var(x_1)+\dots+\var(x_p)=\tr\Sigma=\lambda_1+\dots+\lambda_p\) is positive. So the first
-\(M\) principal components account for the proportion \((\lambda_1+\dots+\lambda_M)/\tr\Sigma\) of the total variance.
+\(\var(x_1)+\dots+\var(x_p)=\tr\Sigma=\lambda_1+\dots+\lambda_p\) is positive. So \(v_1'x,\dots,v_M'x\) (by (b), the
+first \(M\) principal components if \(M=1\) or \(\lambda_{M-1}>0\)) account for the proportion
+\((\lambda_1+\dots+\lambda_M)/\tr\Sigma\) of the total variance.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -677,6 +685,8 @@ So the \(m\)th problem maximizes \(a'\Sigma a\) over the unit \(a\perp v_1,\dots
 \(\var(x_j)=\sigma_{jj}\) (Definition~\ref{h-def-random}), so the total variance is
 \(\tr\Sigma=\tr(V\Lambda V')=\tr(\Lambda V'V)=\tr\Lambda\) (\lec{1}, \lit{Theorem~10}(b)), which is positive: every \(\lambda_m\geqslant0\)
 by (a), and \(\Lambda\ne0\), as \(\Sigma=V\Lambda V'\ne0\).
+\(\var(v_m'x)=v_m'\Sigma v_m=\lambda_mv_m'v_m=\lambda_m\) (by (a); \(\Sigma v_m=\lambda_mv_m\), \(v_m'v_m=1\)), so
+\(\var(v_1'x)+\dots+\var(v_M'x)=\lambda_1+\dots+\lambda_M\).
 \end{proof}
 Parts (b) and (c) are Theorem~\ref{h-thm-pca}(c),(d) and Proposition~\ref{h-prop-pve} with \(\Sigma\) in place of \(S\).
 In practice \(\Sigma\) is not known: \(n\) observations of \(x\) form the rows of a data matrix, and the principal
@@ -692,6 +702,7 @@ Let \(x=(x_1,\dots,x_p)'\) (\(p\geqslant2\)) have \(\var(x_i)=\sigma^2>0\) and
 (\lec{1}, \lit{Definition~14}, \lit{Example~16}):]
 \boardtop
 \begin{align*}
+\Sigma&=\sigma^2\bigl((1-\rho)(\bar J_p+C_p)+\rho p\bar J_p\bigr)=\sigma^2\bigl(1+(p-1)\rho\bigr)\bar J_p+\sigma^2(1-\rho)C_p\\
 \Sigma&=\lambda_1\bar J_p+\lambda_2C_p,\qquad\lambda_1=\sigma^2\bigl(1+(p-1)\rho\bigr),\qquad\lambda_2=\sigma^2(1-\rho),\qquad\lambda_1-\lambda_2=p\rho\sigma^2>0\\
 \Sigma\one&=\lambda_1\one,\qquad\Sigma a=\lambda_2a\ \text{ if }\one'a=0\\
 \Sigma-\lambda_1I_p&=(\lambda_2-\lambda_1)C_p,\qquad\text{so }\Sigma a=\lambda_1a\iff C_pa=0\iff a=\bar a\one
@@ -703,11 +714,11 @@ are \(\lambda_1\) and \(\lambda_2\) (\(p-1\) times) (\lec{8}, \lit{Theorem~9}(b)
 \begin{board}[The principal components (Theorem~\ref{h-thm-pop-pca}):]
 \begin{itemize}
 \item First: \(v_1'x=\frac1{\sqrt p}(x_1+\dots+x_p)\), with variance \(\lambda_1\). Unique up to sign: a unit \(a\) with
-\(a'\Sigma a=\lambda_1\) has \(\Sigma a=\lambda_1a\) (Theorem~\ref{h-thm-rayleigh}(b)), so \(a=\bar a\one=\pm v_1\).
+\(a'\Sigma a=\lambda_1\) has \(\Sigma a=\lambda_1a\) (Theorem~\ref{h-thm-rayleigh}(b)), so \(a=\bar a\one\), \(1=a'a=p\bar a^2\), and \(a=\pm\frac1{\sqrt p}\one=\pm v_1\).
 \item Second: \(\cov(a'x,v_1'x)=\lambda_1a'v_1\), so the constraint is \(\one'a=0\); every such unit \(a\)
 has \(\Sigma a=\lambda_2a\) and \(\var(a'x)=\lambda_2\). Every \(a'x\) with \(\one'a=0\), \(\lVert a\rVert=1\)
-is a second principal component: for \(p\geqslant3\) not unique, even up to sign (for \(p=2\) it is
-\(\pm(x_1-x_2)/\sqrt2\)).
+is a second principal component: for \(p\geqslant3\) not unique, even up to sign (\((x_1-x_2)/\sqrt2\) and \((x_1-x_3)/\sqrt2\));
+for \(p=2\) it is \(\pm(x_1-x_2)/\sqrt2\).
 \item The first accounts for \(\lambda_1/\tr\Sigma=\bigl(1+(p-1)\rho\bigr)/p\) of \(\tr\Sigma=p\sigma^2\); for
 \(p=4\), \(\rho=\frac12\): \(\frac58\).
 \end{itemize}

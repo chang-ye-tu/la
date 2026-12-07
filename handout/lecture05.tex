@@ -190,8 +190,9 @@ blocks \((AB)_{ik}=A_{i1}B_{1k}+\dots+A_{is}B_{sk}\in\R^{m_i\times p_k}\).
 \(i\) are those of \(A_{i*}B_{*k}\) (\(\row_i(AB)=\row_i(A)B\)) (\lec{1}, \lit{Theorem~4}(a),(c)). So
 \((AB)_{ik}=A_{i*}B_{*k}\).
 \item Inner sum: \(A_{i*}B_{*k}=\sum_{l=1}^n\col_l(A_{i*})\row_l(B_{*k})\) by the outer product expansion
-(\lec{1}, \lit{Theorem~4}(d)), and the indices \(N_{j-1}<l\leqslant N_j\) give
-\(\sum_{y=1}^{n_j}\col_y(A_{ij})\row_y(B_{jk})=A_{ij}B_{jk}\); adding the \(s\) stretches,
+(\lec{1}, \lit{Theorem~4}(d)); for \(l=N_{j-1}+y\) (\(1\leqslant y\leqslant n_j\)), \(\col_l(A_{i*})=\col_y(A_{ij})\)
+and \(\row_l(B_{*k})=\row_y(B_{jk})\) (Definition~\ref{b5.1}), so these indices give
+\(\sum_{y=1}^{n_j}\col_y(A_{ij})\row_y(B_{jk})=A_{ij}B_{jk}\) (\lec{1}, \lit{Theorem~4}(d) for \(A_{ij}B_{jk}\)); adding the \(s\) stretches,
 \((AB)_{ik}=\sum_jA_{ij}B_{jk}\).\qedhere
 \end{itemize}
 \end{proof}
@@ -369,14 +370,17 @@ are used for \(\det=E_1\) of the minors \(A(i|j)\in\R^{(n-1)\times(n-1)}\). Writ
 \(E(A)=\sum_i(-1)^{i+j}a_{ij}\det A(i|j)\).
 \begin{itemize}
 \item (a): \(i\ne r\): \(a_{ij}\) does not involve row \(r\), and \(\det A(i|j)\) is linear in it (\(A(i|j)\) contains row
-\(r\) without entry \(j\); induction); \(i=r\): \(\det A(r|j)\) does not involve row \(r\), and \(a_{rj}\) is linear in it.
+\(r\) without entry \(j\); induction); \(i=r\): \(\det A(r|j)\) does not involve row \(r\), and \(a_{rj}\) is linear in it. Each term of \(E(A)\) is thus
+linear in row \(r\), hence so is their sum \(E(A)\).
 \item Adjacent interchange: let \(B\) be \(A\) with rows \(k\), \(k+1\) interchanged. For \(i\ne k,k+1\): \(b_{ij}=a_{ij}\),
 and \(B(i|j)\) is \(A(i|j)\) with two rows interchanged, so \(\det B(i|j)=-\det A(i|j)\) (induction, (c)). Also
 \(b_{kj}=a_{k+1,j}\), \(B(k|j)=A(k+1|j)\) and \(b_{k+1,j}=a_{kj}\), \(B(k+1|j)=A(k|j)\): the terms \(i=k\), \(k+1\) of
 \(E(B)\) are those for \(i=k+1\), \(k\) of \(E(A)\) with the signs \((-1)^{k+j}\), \((-1)^{k+1+j}\) exchanged. So
 \(E(B)=-E(A)\).
-\item (c): interchanging rows \(r<s\) is \(2(s-r)-1\) adjacent interchanges (row \(s\) up to position \(r\), then the former
-row \(r\) down to position \(s\)), an odd number. Two equal rows: interchanging them, \(E(A)=-E(A)\).
+\item (c): interchanging rows \(r<s\) is \(2(s-r)-1\) adjacent interchanges: \(s-r\) of them move row \(s\) up to
+position \(r\) (rows \(r,\dots,s-1\) each move down one place); \(s-r-1\) more move the former row \(r\), now at position
+\(r+1\), down to position \(s\) (rows \(r+1,\dots,s-1\) return to their places); an odd number. Two equal rows:
+interchanging them leaves \(A\) unchanged, so \(E(A)=-E(A)\), and \(E(A)=0\).
 \item (b): by (a) in row \(r\), the new value is \(E(A)+cE(A_s)\), \(A_s\) = \(A\) with row \(r\) replaced by row \(s\);
 \(E(A_s)=0\) by (c).
 \item (d): \(\col_j(I_n)=e_j\), \(I_n(j|j)=I_{n-1}\): \(E(I_n)=(-1)^{2j}\det I_{n-1}=1\) (induction).\qedhere
@@ -431,8 +435,8 @@ triangular \(U\), with \(t\) interchanges. Then \(E_j(A)=(-1)^tu_{11}\cdots u_{n
 \begin{board}[Each addition keeps \(E_j\), each interchange changes its sign (Theorem~\ref{b5.13}(b),(c)):]
 \(u_{11}\cdots u_{nn}=E_j(U)=(-1)^tE_j(A)\) (Theorem~\ref{b5.14}(b)).\\
 Forward elimination without Step 3 uses only interchanges (Step 2) and additions (Step 4); its leading entries lie in
-columns \(k_1<k_2<\cdots\), so \(k_i\geqslant i\), and its zero rows are at the bottom (\lec{2}, \lit{Definition~5}):
-\(U\) is upper triangular.\\
+columns \(k_1<k_2<\cdots\), so \(k_i\geqslant i\); a nonzero row \(i\) is \(0\) before column \(k_i\), and the zero rows are at the bottom
+(\lec{2}, \lit{Definition~5}): \(u_{il}=0\) for \(l<i\), so \(U\) is upper triangular.\\
 So \(E_j(A)=(-1)^tu_{11}\cdots u_{nn}=E_1(A)=\det A\) for every \(j\).
 \end{board}
 \nopagebreak
@@ -493,7 +497,7 @@ A\text{ not invertible}&\iff\rank A<n\implies R\text{ has a zero row}&&\text{(\l
 \boardtop
 \begin{align*}
 \det A\det A^{-1}&=\det(AA^{-1})=\det I_n=1\\
-\det(cA)&=\det(cI_n)\det A=c^n\det A&&\text{(Theorem~\ref{b5.14}(b))}\\
+\det(cA)&=\det(cI_n)\det A=c^n\det A&&\text{(\(cA=(cI_n)A\): \lec{1}, \lit{Theorem~3}(a); Theorem~\ref{b5.14}(b))}\\
 \det A^{k+1}&=\det(A^kA)=\det A^k\det A&&\text{(induction on \(k\))}
 \end{align*}
 \end{board}
@@ -528,7 +532,8 @@ its entry \(j\)):]
 \end{board}
 \nopagebreak
 \end{proof}
-An operation on the columns of \(A\) is the same operation on the rows of \(A'\); so Theorem~\ref{b5.13}(a)--(c) and
+An operation on the columns of \(A\) is the same operation on the rows of \(A'\), and \(\det A=\det A'\)
+(Theorem~\ref{b5.21}(b)); so Theorem~\ref{b5.13}(a)--(c) and
 Theorem~\ref{b5.14}(a) hold for columns, and a lower triangular \(A\) has \(\det A=\det A'=a_{11}\cdots a_{nn}\)
 (Theorem~\ref{b5.14}(b)). For \(n=2\), \(\det\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)=ad-bc\) (Definition~\ref{b5.20}), the number of
 \lec{2}, \lit{Proposition~17}.
@@ -564,7 +569,7 @@ Find \(A^{-1}\) by Theorem~\ref{b5.24} for
 \end{example}
 \textit{Solution.}
 \begin{board}[Each \(3\times3\) minor is triangular (Theorem~\ref{b5.14}(b) and the lines after Theorem~\ref{b5.21}), or
-has a row with one nonzero entry (Theorem~\ref{b5.21}(a)):]
+has a row with one nonzero entry (Theorem~\ref{b5.21}(a); a \(2\times2\) determinant is \(ad-bc\)):]
 \thickmuskip=2mu plus 1mu
 \boardtop
 \begin{alignat*}{4}
@@ -640,7 +645,8 @@ Let \(A\in\R^{p\times p}\), \(B\in\R^{p\times q}\), \(C\in\R^{q\times p}\), \(D\
 \begin{proof}
 \begin{board}[Interchanges and additions take \(A\) to an upper triangular \(U_1\) (\(t_1\) interchanges), \(D\) to an
 upper triangular \(U_2\) (\(t_2\) interchanges); apply them to rows \(1,\dots,p\) and to rows \(p+1,\dots,p+q\) of the block
-matrix (Theorem~\ref{b5.15}: \(\det A=(-1)^{t_1}\cdot\) product of the diagonal of \(U_1\)); the transpose
+matrix (in columns \(1,\dots,p\), rows \(1,\dots,p\) change as \(A\) does; in columns \(p+1,\dots,p+q\), rows
+\(p+1,\dots,p+q\) change as \(D\) does; the zero block stays \(0\); Theorem~\ref{b5.15}: \(\det A=(-1)^{t_1}\cdot\) product of the diagonal of \(U_1\)); the transpose
 (Theorem~\ref{b5.3}(b), Theorem~\ref{b5.21}(b)):]
 \boardtop
 \begin{align*}

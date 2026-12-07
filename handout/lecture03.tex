@@ -425,6 +425,7 @@ Let \(a_1=(1,1,2)'\), \(a_2=(1,1,1)'\), \(a_3=(1,2,5)'\), \(a_4=(-2,-3,-4)'\), t
 x=(-2,3,1,1)'&:\ -2a_1+3a_2+a_3+a_4=Ax=0&&\text{(\lec{1}, \lit{Theorem~4}(b))}\\
 &\implies a_4=2a_1-3a_2-a_3\\
 P[a_1\ a_2\ a_3]&=\text{columns }1\text{--}3\text{ of }R=I_3&&\text{(\lec{1}, \lit{Theorem~4}(a))}\\
+&\implies I_3\text{ is an RREF of }[a_1\ a_2\ a_3]&&\text{(the same operations)}\\
 &\implies\text{all pivot columns}\implies a_1,a_2,a_3\text{ independent}&&\text{(Proposition~\ref{b3.12})}
 \end{align*}
 \end{board}
@@ -492,6 +493,7 @@ basis.
 \begin{align*}
 x\in W_0&\implies x_4=-x_1-x_2-x_3\\
 x_1w_1+(x_1+x_2)w_2+(x_1+x_2+x_3)w_3&=(x_1,\ x_2,\ x_3,\ -x_1-x_2-x_3)'=x\\
+&\implies W_0\subseteq\Span\{w_1,w_2,w_3\}\subseteq W_0&&\text{(Theorem~\ref{b3.7})}\\
 c_1w_1+c_2w_2+c_3w_3&=(c_1,\ c_2-c_1,\ c_3-c_2,\ -c_3)'=0\\
 &\implies c_1=0,\ c_2=0,\ c_3=0
 \end{align*}
@@ -552,11 +554,12 @@ Let \(U\), \(W\) be subspaces of a vector space \(V\). Then \(U\cap W=\{0\}\) \(
 \(u=u_1\), \(w=w_1\).
 \end{theorem}
 \begin{proof}
-\begin{board}[\((\Rightarrow)\) with \(U\cap W=\{0\}\); \((\Leftarrow)\) by contraposition:]
+\begin{board}[\((\Rightarrow)\) with \(U\cap W=\{0\}\) and \((-1)v=-v\) (Proposition~\ref{b3.1-rules}); \((\Leftarrow)\) by contraposition:]
 \boardtop
 \begin{align*}
 (\Rightarrow)\ u+w=u_1+w_1&\implies u-u_1=w_1-w&&\text{((V1)--(V4))}\\
-&\implies u-u_1=w_1-w\in U\cap W=\{0\},\ u=u_1,\ w=w_1&&\text{(Theorem~\ref{b3.4}(c))}\\
+&\implies u-u_1=(-1)u_1+u\in U,\ w_1-w=(-1)w+w_1\in W&&\text{(Theorem~\ref{b3.4}(c))}\\
+&\implies u-u_1=w_1-w\in U\cap W=\{0\},\ u=u_1,\ w=w_1\\
 (\Leftarrow)\ 0\ne x\in U\cap W&\implies x=x+0=0+x\ (x,0\in U;\ 0,x\in W):\ \text{two ways}
 \end{align*}
 \end{board}
@@ -595,6 +598,7 @@ Show that \(\R^4=W_0\oplus\Span\{e_4\}\), with \(W_0\) and its basis \(w_1,w_2,w
 ce_4&=(0,0,0,c)'\in W_0\iff c=0:\quad W_0\cap\Span\{e_4\}=\{0\}\\
 x-ce_4&=(x_1,\ x_2,\ x_3,\ x_4-c)'\in W_0\iff c=x_1+x_2+x_3+x_4\\
 x&=(x_1,\ x_2,\ x_3,\ -x_1-x_2-x_3)'+(x_1+x_2+x_3+x_4)e_4\quad\text{(the only way)}\\
+&\implies\R^4=W_0+\Span\{e_4\},\ \text{direct (line 1)}&&\text{(Definition~\ref{b3.30})}\\
 (1,2,3,6)'&=(1,2,3,-6)'+12e_4;\quad w_1,w_2,w_3,e_4\text{ form a basis of }\R^4&&\text{(Theorem~\ref{b3.33})}
 \end{align*}
 \end{board}
@@ -653,10 +657,13 @@ In \(\R^4\) let \(U=\Span\{u_1,u_2\}\), \(W=\Span\{w_1,w_2\}\), \(u_1=(1,0,1,2)'
 \begin{align*}
 Mc=0&\iff Rc=0\iff c_1+c_4=0,\ c_2+c_4=0,\ c_3-c_4=0&&\text{(\lec{2}, \lit{Theorem~3}(b))}\\
 &\iff c=t(-1,-1,1,1)'\ (c_4=t\text{ free})&&\text{(\lec{2}, \lit{Proposition~7}(b))}\\
-t=1&:\ -u_1-u_2+w_1+w_2=0,\quad w_2=u_1+u_2-w_1\\
+t=1&:\ -u_1-u_2+w_1+w_2=M(-1,-1,1,1)'=0&&\text{(\lec{1}, \lit{Theorem~4}(b))}\\
+&\implies w_2=u_1+u_2-w_1\\
 U+W&=\Span\{u_1,u_2,w_1\}&&\text{(Theorem~\ref{b3.10}(c))}\\
 P[u_1\ u_2\ w_1]&=\text{columns }1\text{--}3\text{ of }R=[e_1\ e_2\ e_3]&&\text{(\lec{1}, \lit{Theorem~4}(a))}\\
-&\implies u_1,u_2,w_1\text{ independent: a basis of }U+W&&\text{(Proposition~\ref{b3.12})}
+&\implies[e_1\ e_2\ e_3]\text{ is an RREF of }[u_1\ u_2\ w_1]&&\text{(the same operations)}\\
+&\implies\text{all pivot columns}\implies u_1,u_2,w_1\text{ independent}&&\text{(Proposition~\ref{b3.12})}\\
+&\implies u_1,u_2,w_1\text{ form a basis of }U+W&&(U+W=\Span\{u_1,u_2,w_1\})
 \end{align*}
 \end{board}
 \begin{board}[\(U\cap W\), direct? \lec{1}, \lit{Theorem~4}(b):]

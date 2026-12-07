@@ -197,6 +197,7 @@ A'y=0\)):]
 Py&=A\bigl((A'A)^{-1}A'y\bigr)\in\mathcal C(A)&&\text{(\lec{4}, \lit{Definition~7}: \(\mathcal C(A)=\{Ax:x\in\R^p\}\))}\\
 A'(y-Py)&=A'y-A'A(A'A)^{-1}A'y=0&&\text{(\lec{1}, \lit{Theorem~3}(a))}
 \end{align*}
+So \(Py\) is the orthogonal projection of \(y\) onto \(\mathcal C(A)\) (Definition~\ref{h-def-projection}).
 \end{board}
 \begin{board}[(b) (transposes: \lec{1}, \lit{Theorem~8}):]
 \boardtop
@@ -250,7 +251,8 @@ P_W'&=P_W=P_W^2&&\text{(Theorem~\ref{h-thm-hat}(b))}\\
 W&=\mathcal C(P_WA)\subseteq\mathcal C(P_W)&&\text{(Theorem~\ref{h-thm-hat}(c); \lec{4}, \lit{Theorem~15}(a))}\\
 \rank P_W&=\dim\mathcal C(P_W)=p&&\text{(\lec{4}, \lit{Definition~10}: \(\rank F=\dim\mathcal C(F)\))}\\
 p&=\tr I_p=\tr\bigl((A'A)^{-1}A'A\bigr)=\tr P_W&&\text{(\lec{1}, \lit{Definition~9}, \lit{Theorem~10}(b))}\\
-\lVert P_Wy\rVert^2&=(P_Wy)'P_Wy=y'P_W'P_Wy=y'P_Wy&&\text{(\lec{6}, \lit{Definition~1}; \lec{1}, \lit{Theorem~8})}
+\lVert P_Wy\rVert^2&=(P_Wy)'P_Wy=y'P_W'P_Wy&&\text{(\lec{6}, \lit{Definition~1}; \lec{1}, \lit{Theorem~8})}\\
+&=y'P_W^2y=y'P_Wy&&\text{(first row: \(P_W'=P_W=P_W^2\))}
 \end{align*}
 \end{board}
 \begin{board}[(b) \(P_{W^\perp}\), every \(W\) (\(W^\perp\) is a subspace, \lec{6}, \lit{Theorem~5}(a): \(W\) is spanned by a
@@ -349,12 +351,14 @@ Let \(\lambda=\alpha+i\beta\) (\(\alpha,\beta\in\R\)) be an eigenvalue of \(A\),
 \(\mu_j=\lambda_j-\alpha\) (\lec{7}, \lit{Theorem~8}(c): \(A+cI\) has the eigenvalues \(\lambda_j+c\)); \(\mu_1=i\beta\).
 For \(c\in\R\): \(\det(cI-B)=(c-\mu_1)\cdots(c-\mu_n)\) (\lec{7}, \lit{Definition~5}, \lit{F4}).
 \begin{board}[\(B^2\) has the eigenvalues \(\mu_1^2,\dots,\mu_n^2\). For \(s\in\R\);
-\(s^2I-B^2=(sI-B)(sI+B)\) (\lec{1}, \lit{Theorem~3}(a)):]
+\(s^2I-B^2=(sI-B)(sI+B)\) (\lec{1}, \lit{Theorem~3}(a)); \(p_{B^2}(s^2)=\det(s^2I-B^2)\):]
 \boardtop
 \begin{align*}
 \det(sI+B)&=(-1)^n\det(-sI-B)&&\text{(\lec{5}, \lit{Theorem~12}(c))}\\
 &=(-1)^n(-s-\mu_1)\cdots(-s-\mu_n)=(s+\mu_1)\cdots(s+\mu_n)&&\text{(\(c=-s\))}\\
-p_{B^2}(s^2)&=\det(sI-B)\det(sI+B)=(s^2-\mu_1^2)\cdots(s^2-\mu_n^2)&&\text{(\lec{5}, \lit{Theorem~12}(b))}
+p_{B^2}(s^2)&=\det(sI-B)\det(sI+B)&&\text{(\lec{5}, \lit{Theorem~12}(b))}\\
+&=(s-\mu_1)(s+\mu_1)\cdots(s-\mu_n)(s+\mu_n)&&\text{(\(c=s\); the row above)}\\
+&=(s^2-\mu_1^2)\cdots(s^2-\mu_n^2)
 \end{align*}
 So \(p_{B^2}=(t-\mu_1^2)\cdots(t-\mu_n^2)\) (\lec{7}, \lit{F2}: equal values at all \(z=s^2\geqslant0\) \(\Rightarrow\) equal).
 \end{board}
@@ -363,7 +367,8 @@ So \(p_{B^2}=(t-\mu_1^2)\cdots(t-\mu_n^2)\) (\lec{7}, \lit{F2}: equal values at 
 \boardtop
 \begin{align*}
 -\beta^2x'x&=x'B^2x=(Bx)'(Bx)=\lVert Bx\rVert^2\geqslant0&&\text{(\(B'=B\); \lec{1}, \lit{Theorem~8})}\\
-x'x&>0\implies\beta=0&&\text{(\lec{6}, \lit{Definition~1}: \(\lVert x\rVert=0\) only for \(x=0\))}
+x\ne0&\implies x'x>0&&\text{(\lec{6}, \lit{Definition~1}: \(\lVert x\rVert=0\) only for \(x=0\))}\\
+-\beta^2&\geqslant0\implies\beta=0&&\text{(divide by \(x'x>0\); \(\beta^2\geqslant0\) for \(\beta\in\R\))}
 \end{align*}
 \end{board}
 So \(\lambda=\alpha\in\R\), and \(Ax=\lambda x\) for some \(x\in\R^n\), \(x\ne0\) (\lec{7}, \lit{Definition~5}).
@@ -511,7 +516,7 @@ A=\begin{pmatrix}11&2&6&6\\2&11&6&6\\6&6&11&2\\6&6&2&11\end{pmatrix}
 So \(p_A=(t-25)(t-9)^2(t-1)\) (\lec{7}, \lit{Definition~5}: the eigenvalues are its roots): \(c_1=25\), \(c_2=9\)
 (twice), \(c_3=1\).
 \end{board}
-\begin{board}[\(\lambda=25\), \(1\): \(\dim\mathcal N(A-25I)=\dim\mathcal N(A-I)=1\) (Theorem~\ref{h-thm-spectral}(b)); row
+\begin{board}[\(\lambda=25\), \(1\): \(\dim\mathcal N(A-25I)=\dim\mathcal N(A-I)=1\) (Theorem~\ref{h-thm-spectral}(a),(b)); row
 sums \(25\):]
 \boardtop
 \begin{align*}
@@ -552,7 +557,7 @@ E_1=q_1q_1'=\tfrac14\one_4\one_4'=\bar J_4,\qquad
 E_2=q_2q_2'+q_3q_3'=\frac12\begin{pmatrix}1&-1&0&0\\-1&1&0&0\\0&0&1&-1\\0&0&-1&1\end{pmatrix},\qquad
 E_3=q_4q_4'=\tfrac14vv'
 \]
-\(E_1+E_2+E_3=QQ'=I\), \(A=25E_1+9E_2+E_3\); entries \((1,1)\), \((1,2)\), \((1,3)\): \(\frac{25}4+\frac92+\frac14=11\),
+\(E_1+E_2+E_3=q_1q_1'+\dots+q_4q_4'=QQ'=I\) (\lec{1}, \lit{Theorem~4}(d); \lec{6}, \lit{Theorem~9}(b)), \(A=25E_1+9E_2+E_3\); entries \((1,1)\), \((1,2)\), \((1,3)\): \(\frac{25}4+\frac92+\frac14=11\),
 \(\frac{25}4-\frac92+\frac14=2\), \(\frac{25}4-\frac14=6\).
 \end{board}
 
@@ -713,9 +718,9 @@ for some invertible \(E=[f_1\ \cdots\ f_n]\in\R^{n\times n}\); and \(A^{-1}BE=E\
 \item \(Q'AQ=D=\diag(d_1,\dots,d_n)\), \(Q\) orthogonal (Theorem~\ref{h-thm-spectral}(a),(b)), every \(d_i>0\)
 (Theorem~\ref{h-thm-eigen-criterion}(a)); \(D^{-1/2}=\diag(d_1^{-1/2},\dots,d_n^{-1/2})\):
 \(D^{-1/2}Q'AQD^{-1/2}=D^{-1/2}DD^{-1/2}=I\) (\lec{1}, \lit{Proposition~13}(b)).
-\item \(M=D^{-1/2}Q'BQD^{-1/2}\) is symmetric (\lec{1}, \lit{Theorem~8}): \(R'MR=\Lambda\) is diagonal for an orthogonal \(R\)
+\item \(M=D^{-1/2}Q'BQD^{-1/2}\) is symmetric (\lec{1}, \lit{Theorem~8}; \(B'=B\), and \((D^{-1/2})'=D^{-1/2}\), as \(D^{-1/2}\) is diagonal): \(R'MR=\Lambda\) is diagonal for an orthogonal \(R\)
 (Theorem~\ref{h-thm-spectral}(a),(b)).
-\item \(E=QD^{-1/2}R\): \(E'AE=R'(D^{-1/2}Q'AQD^{-1/2})R=R'R=I\), \(E'BE=R'MR=\Lambda\). From \((E'A)E=I\):
+\item \(E=QD^{-1/2}R\), \(E'=R'D^{-1/2}Q'\) (\lec{1}, \lit{Theorem~8}): \(E'AE=R'(D^{-1/2}Q'AQD^{-1/2})R=R'R=I\), \(E'BE=R'MR=\Lambda\). From \((E'A)E=I\):
 \(E\) is invertible and \(E^{-1}=E'A\) (\lec{2}, \lit{Theorem~15}).
 \item \(A\) is invertible (Theorem~\ref{h-thm-eigen-criterion}(c)): \(E^{-1}(A^{-1}B)E=E'AA^{-1}BE=E'BE=\Lambda\), so
 \(A^{-1}BE=E\Lambda\). By \lec{7}, \lit{Theorem~14}(a) with \(A^{-1}B\), \(E\) for \(A\), \(P\), \(A^{-1}Bf_i=\lambda_if_i\), and

@@ -247,7 +247,7 @@ f&\sim N(0,1)&&(b'\mu=2+0-4+2=0)
 \end{align*}
 \end{board}
 \begin{board}[\(A=\left(\begin{smallmatrix}1&1&0&0\\1&-1&0&0\end{smallmatrix}\right)\), \(Az=(z_1+z_2,z_1-z_2)'\);
-\(A\Sigma A'=\var(Az)\) (\lec{9}, \lit{Theorem~3}(b): \(\var(Az+b)=A\var(z)A'\)); \(\var(z_1+z_2)=\var(z_1-z_2)=5\),
+\(A\Sigma A'=\var(Az)\) (\(\var(z)=\Sigma\), Proposition~\ref{h-prop-moments}; \lec{9}, \lit{Theorem~3}(b): \(\var(Az+b)=A\var(z)A'\)); \(\var(z_1+z_2)=\var(z_1-z_2)=5\),
 \(\cov(z_1+z_2,z_1-z_2)=3\) (\lec{9}, \lit{Example~5}):]
 \[
 A\mu=\begin{pmatrix}1+0\\1-0\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix},\qquad
@@ -284,7 +284,7 @@ independent \(\iff\) \(A\Sigma B'=0\).
 (a) \(\Rightarrow\): \(\Sigma=\var(z)\) (Proposition~\ref{h-prop-moments}) has the block \(\Sigma_{uv}=\cov(u,v)\)
 (\lec{9}, \lit{Definition~1}: \(\sigma_{ij}=\cov(z_i,z_j)\); \lit{Definition~2}: \(\cov(u,v)\) has the entries \(\cov(u_i,v_j)\)),
 which is \(0\) if \(u\), \(v\) are independent (\ref{f-product}).
-\begin{board}[(a) \(\Leftarrow\): \(\Sigma_{uv}=0\), so \(\Sigma_{vu}=\Sigma_{uv}'=0\); for \(s\in\R^p\), \(t\in\R^q\), by
+\begin{board}[(a) \(\Leftarrow\): \(\Sigma_{uv}=0\), so \(\Sigma_{vu}=\Sigma_{uv}'=0\) (\(\Sigma'=\Sigma\); \lec{5}, \lit{Theorem~2}(b): \(\Sigma'\) has the \((2,1)\) block \(\Sigma_{uv}'\)); for \(s\in\R^p\), \(t\in\R^q\), by
 blocks (\lec{5}, \lit{Theorem~2}(c): blocks multiply block by block):]
 \boardtop
 \begin{align*}
@@ -320,8 +320,9 @@ By (a) with \(u=Az\), \(v=Bz\): independent \(\iff\) \(A\Sigma B'=0\).
 \begin{remark}\label{h-rem-uncorr}
 Joint normality is needed in Theorem~\ref{h-thm-indep}(a). Let \(u\) take the values \(-1\), \(0\), \(1\), each with
 probability \(\frac13\), and \(v=u^2\). By \ref{f-lin}, \(\expc(u)=\expc(u^3)=0\), \(\expc(u^2)=\frac23\), and
-\(\cov(u,v)=\expc(u^3)-\expc(u)\expc(u^2)=0\) (\lec{9}, \lit{Definition~2}: \(\cov(u,v)=\expc\bigl((u-\mu_u)(v-\mu_v)'\bigr)\);
-\ref{f-lin}); but \(\prb(u=0,\ v=1)=0\ne\frac13\cdot\frac23=\prb(u=0)\prb(v=1)\) (\ref{f-indep}).
+\(\cov(u,v)=\expc\bigl((u-0)(u^2-\frac23)\bigr)=\expc(u^3)-\frac23\expc(u)=0\) (\lec{9}, \lit{Definition~2}: \(\cov(u,v)=\expc\bigl((u-\mu_u)(v-\mu_v)'\bigr)\);
+\ref{f-lin}); but \(\prb(u=0,\ v=0)=\prb(u=0)=\frac13\ne\frac13\cdot\frac13=\prb(u=0)\prb(v=0)\) (\(\{v=0\}=\{u=0\}\);
+\ref{f-indep}).
 \end{remark}
 
 \begin{example}\label{h-exm-indep}
@@ -344,7 +345,7 @@ N_3\left(\begin{pmatrix}1\\0\\2\end{pmatrix},\begin{pmatrix}4&0&0\\0&1&2\\0&2&9\
 [I_2\ \ 0]\,\Sigma a&=(0,0)'\implies e\text{ and }(z_1,z_2)'\text{ independent},\qquad z_3=z_1+2z_2+e\\
 [I_3\ \ 0]\,\Sigma b&=(0,0,0)'\implies f\text{ and }(z_1,z_2,z_3)'\text{ independent},\qquad z_4=-2z_1-2z_2+2z_3+f
 \end{align*}
-\(\cov(z_1+z_2,z_1-z_2)=3\ne0\): \(z_1+z_2\) and \(z_1-z_2\) are not independent (\ref{f-product}).
+\(\cov(z_1+z_2,z_1-z_2)=3\ne0\) (Example~\ref{h-exm-marginal}): \(z_1+z_2\) and \(z_1-z_2\) are not independent (\ref{f-product}).
 \end{board}
 
 \subsection*{3. Conditional distributions}
@@ -361,9 +362,11 @@ So \(z_2=\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)+w\). For \(a\in\R^p\),
 distribution of \(z_2\) given \(z_1=a\)}.
 \end{theorem}
 \begin{proof}
-\begin{board}[\(\Sigma_{11}^{-1}\) exists (\lec{8}, \lit{Theorem~14}(c): PD \(\Rightarrow\) invertible) and is symmetric
-(\lec{2}, \lit{Corollary~12}); \(A=[I_p\ \ 0]\in\R^{p\times n}\), \(B=[-\Sigma_{21}\Sigma_{11}^{-1}\ \ I_q]\in\R^{q\times n}\),
-\(B'=\left(\begin{smallmatrix}-\Sigma_{11}^{-1}\Sigma_{12}\\I_q\end{smallmatrix}\right)\) (\(\Sigma_{21}'=\Sigma_{12}\));
+\begin{board}[\(\Sigma'=\Sigma\) (Definition~\ref{h-def-mvn}), so \(\Sigma_{11}'=\Sigma_{11}\) and
+\(\Sigma_{21}'=\Sigma_{12}\) (\lec{5}, \lit{Theorem~2}(b)); \(\Sigma_{11}^{-1}\) exists (\lec{8}, \lit{Theorem~14}(c): PD
+\(\Rightarrow\) invertible) and is symmetric (\lec{2}, \lit{Corollary~12}); \(A=[I_p\ \ 0]\in\R^{p\times n}\),
+\(B=[-\Sigma_{21}\Sigma_{11}^{-1}\ \ I_q]\in\R^{q\times n}\),
+\(B'=\left(\begin{smallmatrix}-\Sigma_{11}^{-1}\Sigma_{12}\\I_q\end{smallmatrix}\right)\);
 blocks (\lec{5}, \lit{Theorem~2}(b),(c): transposed and multiplied block by block):]
 \boardtop
 \begin{align*}
@@ -390,7 +393,10 @@ A\Sigma B'&=0\implies Az,\ Bz\text{ independent}&&\text{(Theorem~\ref{h-thm-inde
 The conditional mean is an affine function of \(a\), and \(\Sigma_{22\cdot1}\) does not depend on \(a\). With
 \(K=\Sigma_{11}^{-1}\Sigma_{12}\), \(K'\Sigma_{11}K=\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{11}\Sigma_{11}^{-1}\Sigma_{12}
 =\Sigma_{22}-\Sigma_{22\cdot1}\) is PSD (\lec{8}, \lit{Theorem~15}(a): \(M\) PSD \(\Rightarrow\) \(K'MK\) PSD); so
-\(\var(c'w)=c'\Sigma_{22\cdot1}c\leqslant c'\Sigma_{22}c=\var(c'z_2)\) for \(c\in\R^q\) (\lec{9}, \lit{Theorem~3}(b)):
+\(c'\Sigma_{22}c-c'\Sigma_{22\cdot1}c=c'(\Sigma_{22}-\Sigma_{22\cdot1})c\geqslant0\) for \(c\in\R^q\). With
+\(\var(w)=\Sigma_{22\cdot1}\) and \(\var(z_2)=\Sigma_{22}\) (Proposition~\ref{h-prop-moments}; Theorem~\ref{h-thm-conditional},
+Corollary~\ref{h-cor-marginal}(a)), \(\var(c'w)=c'\Sigma_{22\cdot1}c\leqslant c'\Sigma_{22}c=\var(c'z_2)\)
+(\lec{9}, \lit{Theorem~3}(b)):
 knowing \(z_1\) can only reduce the variance.
 
 \begin{example}\label{h-exm-conditional}
@@ -510,7 +516,7 @@ w'w&=(z-\mu)'\Sigma^{-1/2}\Sigma^{-1/2}(z-\mu)=(z-\mu)'\Sigma^{-1}(z-\mu)\sim\ch
 \end{board}
 \nopagebreak
 \end{proof}
-So \(\prb\bigl((z-\mu)'\Sigma^{-1}(z-\mu)\leqslant\chi^2_{n,1-\alpha}\bigr)=1-\alpha\) (\ref{f-quantile}).
+So, for \(\alpha\in(0,1)\), \(\prb\bigl((z-\mu)'\Sigma^{-1}(z-\mu)\leqslant\chi^2_{n,1-\alpha}\bigr)=1-\alpha\) (\ref{f-quantile}).
 
 \begin{facts}[start=10]
 \item\label{f-integrals} \(\int_{\R^n}g(x)\,\mathrm{d}x=\lvert\det B\rvert\int_{\R^n}g(c+Bu)\,\mathrm{d}u\) (\(B\)
@@ -534,8 +540,8 @@ For \(n=1\), \(\sigma^2>0\): \(N(\mu,\sigma^2)\) has the density \((2\pi\sigma^2
 (a) \(\det\Sigma>0\) (\lec{8}, \lit{Theorem~14}(c): PD \(\Rightarrow\) \(\det>0\)): \(f\) is defined, \(f(x)>0\). \(\Sigma^{1/2}\Sigma^{-1/2}=I\) (Proposition~\ref{h-prop-sqrt}), so \(\Sigma^{1/2}\) is invertible (\lec{2}, \lit{Theorem~15}), and
 \((\det\Sigma^{1/2})^2=\det\Sigma\) (\lec{5}, \lit{Theorem~12}(b): \(\det(AB)=\det A\det B\)), so
 \(\lvert\det\Sigma^{1/2}\rvert=(\det\Sigma)^{1/2}\). For \(x=\mu+\Sigma^{1/2}u\):
-\((x-\mu)'\Sigma^{-1}(x-\mu)=u'(\Sigma^{1/2}\Sigma^{-1/2})(\Sigma^{1/2}\Sigma^{-1/2})'u=u'u\)
-(Proposition~\ref{h-prop-sqrt}: \(\Sigma^{-1}=\Sigma^{-1/2}\Sigma^{-1/2}\); \lec{1}, \lit{Theorem~8}).
+\((x-\mu)'\Sigma^{-1}(x-\mu)=u'\Sigma^{1/2}\Sigma^{-1/2}\Sigma^{-1/2}\Sigma^{1/2}u=u'(\Sigma^{1/2}\Sigma^{-1/2})(\Sigma^{1/2}\Sigma^{-1/2})'u=u'u\)
+(Proposition~\ref{h-prop-sqrt}: \(\Sigma^{\pm1/2}\) symmetric, \(\Sigma^{-1}=\Sigma^{-1/2}\Sigma^{-1/2}\), \(\Sigma^{1/2}\Sigma^{-1/2}=I\); \lec{1}, \lit{Theorem~8}).
 \begin{board}[\ref{f-integrals} with \(g=f\), \(c=\mu\), \(B=\Sigma^{1/2}\):]
 \[
 \int_{\R^n}f(x)\,\mathrm{d}x=\frac{(\det\Sigma)^{1/2}}{(2\pi)^{n/2}(\det\Sigma)^{1/2}}\int_{\R^n}e^{-u'u/2}\,\mathrm{d}u
@@ -616,9 +622,9 @@ Let \(n\geqslant2\), \(x_1,\dots,x_n\) independent \(N(\mu,\sigma^2)\) variables
 \(x=(x_1,\dots,x_n)'\sim N_n(\mu\one,\sigma^2I_n)\) (Theorem~\ref{h-thm-indep}(b)), and with
 \(C_n=I_n-\frac1n\one\one'\) (\lec{1}, \lit{Definition~14}), \((n-1)s^2=x'C_nx\) (\lec{1}, \lit{Example~16}).
 
-(a) Corollary~\ref{h-cor-marginal}(b) with \(a=\frac1n\one\): \(a'x=\bar x\), \(a'(\mu\one)=\mu\),
-\(a'(\sigma^2I_n)a=\sigma^2/n\).
-\begin{board}[(b) \(C_n'=C_n=C_n^2\), \(C_n\one=0\) (\lec{1}, \lit{Proposition~15}), \(\rank C_n=n-1\geqslant1\) (\lec{8},
+(a) Corollary~\ref{h-cor-marginal}(b) with \(a=\frac1n\one\): \(a'x=\bar x\), \(a'(\mu\one)=\frac\mu n\one'\one=\mu\),
+\(a'(\sigma^2I_n)a=\frac{\sigma^2}{n^2}\one'\one=\sigma^2/n\) (\(\one'\one=n\), \lec{1}, \lit{Proposition~15}).
+\begin{board}[(b) \(C_n'=C_n=C_n^2\), \(C_n\one=0\) (\lec{1}, \lit{Proposition~15}), so \(C_n(\mu\one)=\mu C_n\one=0\); \(\rank C_n=n-1\geqslant1\) (\lec{8},
 \lit{Example~5}):]
 \[
 \frac{(n-1)s^2}{\sigma^2}=\frac{x'C_nx}{\sigma^2}\sim\chi^2_{n-1}\qquad\text{(Theorem~\ref{h-thm-quadratic-chisq}, \(A=C_n\))}
@@ -630,7 +636,9 @@ Let \(n\geqslant2\), \(x_1,\dots,x_n\) independent \(N(\mu,\sigma^2)\) variables
 \qquad\text{(Theorem~\ref{h-thm-quadratic-indep}(b); \ref{f-indep})}
 \]
 \end{board}
-\begin{board}[(d) \(Z=\sqrt n(\bar x-\mu)/\sigma\sim N(0,1)\) ((a); Theorem~\ref{h-thm-linear}),
+\begin{board}[(d) \(Z=\sqrt n(\bar x-\mu)/\sigma=\frac{\sqrt n}\sigma\bar x-\frac{\sqrt n\mu}\sigma\sim
+N\bigl(\frac{\sqrt n}\sigma\mu-\frac{\sqrt n\mu}\sigma,\ \frac n{\sigma^2}\cdot\frac{\sigma^2}n\bigr)=N(0,1)\) ((a);
+Theorem~\ref{h-thm-linear}, \(A=\sqrt n/\sigma\), \(b=-\sqrt n\mu/\sigma\)),
 \(V=(n-1)s^2/\sigma^2\sim\chi^2_{n-1}\) ((b)), independent ((c); \ref{f-indep}); \(\prb(V=0)=0\) (\ref{f-quantile}),
 so \(s>0\) with probability \(1\):]
 \[
@@ -668,8 +676,8 @@ So \([\bar x-cs/\sqrt n,\ \bar x+cs/\sqrt n]\) is a confidence interval for \(\m
 (Theorem~\ref{h-thm-one-sample}(b)); \ref{f-quantile}, \ref{f-add}:]
 \boardtop
 \begin{align*}
-\prb(c_1\leqslant V\leqslant c_2)&=\prb(V\leqslant c_2)-\prb(V<c_1)=1-\tfrac\alpha2-\tfrac\alpha2&&(\prb(V=c_1)=0)\\
 \prb(V\leqslant0)&=0<\tfrac\alpha2<1-\tfrac\alpha2\implies0<c_1<c_2\\
+\prb(c_1\leqslant V\leqslant c_2)&=\prb(V\leqslant c_2)-\prb(V<c_1)=1-\tfrac\alpha2-\tfrac\alpha2&&(c_1<c_2;\ \prb(V=c_1)=0)\\
 c_1\leqslant\frac{(n-1)s^2}{\sigma^2}\leqslant c_2&\iff\frac{(n-1)s^2}{c_2}\leqslant\sigma^2\leqslant\frac{(n-1)s^2}{c_1}
 \end{align*}
 So \([(n-1)s^2/c_2,\ (n-1)s^2/c_1]\) is a confidence interval for \(\sigma^2\) with level \(1-\alpha\).

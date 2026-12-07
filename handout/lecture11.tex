@@ -191,7 +191,8 @@ X'y&\in\mathcal C(X')=\mathcal C(X'X)&&\text{(\lec{4}, \lit{Theorem~16}(c))}\\
 \boardtop
 \begin{align*}
 X'X\text{ invertible}&\iff\rank(X'X)=p\iff\rank X=p\qquad\text{(\lec{4}, \lit{Theorems~12}(d), \lit{16}(b))}\\
-X'X\beta=X'y&\implies\beta=(X'X)^{-1}X'X\beta=(X'X)^{-1}X'y,\text{ and this }\beta\text{ is a solution}
+X'X\beta=X'y&\implies\beta=(X'X)^{-1}X'X\beta=(X'X)^{-1}X'y\\
+\beta=(X'X)^{-1}X'y&\implies X'X\beta=X'X(X'X)^{-1}X'y=X'y
 \end{align*}
 \end{board}
 \begin{board}[(c) If \(Ax_p=b\), the solutions of \(Ax=b\) are the \(x_p+z\), \(Az=0\) (\lec{2}, \lit{Theorem~22}(a));
@@ -201,7 +202,9 @@ X'X\beta=X'y&\implies\beta=(X'X)^{-1}X'X\beta=(X'X)^{-1}X'y,\text{ and this }\be
 \text{solutions }\hat\beta+z,\ z&\in\mathcal N(X'X)=\mathcal N(X)\qquad\text{(\lec{4}, \lit{Theorem~16}(a))}\\
 X(\hat\beta+z)&=X\hat\beta+Xz=X\hat\beta\\
 \rank X<p&\implies\text{some }z\ne0\text{ in }\mathcal N(X)\qquad\text{(\lec{4}, \lit{Theorem~12}(b))}\\
-\hat\beta+t_1z&=\hat\beta+t_2z\implies t_1=t_2:\ \text{the solutions }\hat\beta+tz\ (t\in\R)\text{ are distinct}
+tz&\in\mathcal N(X)\ (X(tz)=tXz=0)\implies\hat\beta+tz\text{ is a solution }(t\in\R)\\
+\hat\beta+t_1z&=\hat\beta+t_2z\implies(t_1-t_2)z=0\implies t_1=t_2\qquad(z\ne0)\\
+&\implies\text{the solutions }\hat\beta+tz\ (t\in\R)\text{ are distinct}
 \end{align*}
 \end{board}
 \nopagebreak
@@ -284,7 +287,8 @@ Theorem~\ref{h-thm-ls}(a) for \(S((1,2,2)')\):]
 \begin{align*}
 \hat y&=X\hat\beta=(1+4+3,\ 1+0+3,\ 1+4+1,\ 1+0+1)'=(8,4,6,2)'=Hy\\
 e&=y-\hat y=(1,-1,-1,1)'\\
-S(\hat\beta)&=e'e=1+1+1+1=4>0:\ X\beta=y\text{ has no solution}\\
+S(\hat\beta)&=e'e=1+1+1+1=4\\
+S(\beta)&\geqslant S(\hat\beta)=4>0\ (\beta\in\R^3):\ X\beta=y\text{ has no solution}\qquad\text{(Theorem~\ref{h-thm-ls}(a))}\\
 X'e&=(1-1-1+1,\ 2-2,\ 3-3-1+1)'=0,\qquad\one'e=0,\qquad\hat y'e=8-4-6+2=0\\
 S((1,2,2)')&=4+\lVert X(0,0,-1)'\rVert^2=4+(9+9+1+1)=24
 \end{align*}
@@ -373,14 +377,17 @@ X\hat\beta&=(6,6,6,4,4,2)'\ \text{for all }t:\ \text{the group means }18/3,\ 8/2
 (Theorem~\ref{h-thm-ls}(b)):]
 \boardtop
 \begin{align*}
-X_1'X_1&=\diag(3,2,1),\qquad X_1'y=(18,8,2)',\qquad\hat\beta=(X_1'X_1)^{-1}X_1'y=(6,4,2)'\\
+X_1'X_1&=\diag(3,2,1),\qquad X_1'y=(18,8,2)'\\
+(X_1'X_1)^{-1}&=\diag(\tfrac13,\tfrac12,1)\qquad\text{(\lec{1}, \lit{Proposition~13}(b); \lec{2}, \lit{Theorem~15})}\\
+\hat\beta&=(X_1'X_1)^{-1}X_1'y=(18/3,\ 8/2,\ 2/1)'=(6,4,2)'\\
 X_2'X_2&=\begin{pmatrix}6&2&1\\2&2&0\\1&0&1\end{pmatrix},\qquad X_2'y=\begin{pmatrix}28\\8\\2\end{pmatrix},\qquad
 X_2'X_2\begin{pmatrix}6\\-2\\-4\end{pmatrix}=\begin{pmatrix}36-4-4\\12-4\\6-4\end{pmatrix}=X_2'y\\
 \hat y&=6d_1+4d_2+2d_3=6\,\one_6-2d_2-4d_3=(6,6,6,4,4,2)'
 \end{align*}
 \end{board}
 \((6,4,2)'\) and \((6,-2,-4)'\) are the coordinates of \(\hat y\) in the bases \(d_1,d_2,d_3\) and \(\one_6,d_2,d_3\) of
-\(\mathcal C(X)\) (\lec{3}, \lit{Theorem~15}: the coordinates in a basis are unique). In this \textbf{baseline coding}, the coefficient of \(\one_6\) is the value of group
+\(\mathcal C(X)\) (Theorem~\ref{h-thm-oneway}(c): independent columns by \lec{4}, \lit{Theorem~12}(b), spanning
+\(\mathcal C(X_1)=\mathcal C(X_2)=\mathcal C(X)\); \lec{3}, \lit{Theorem~15}: the coordinates in a basis are unique). In this \textbf{baseline coding}, the coefficient of \(\one_6\) is the value of group
 \(1\), and those of \(d_2\), \(d_3\) are the differences of groups \(2\), \(3\) from it. \(T_1(6,4,2)'=(0,6,4,2)'\) and
 \(T_2(6,-2,-4)'=(6,0,-2,-4)'\) are the solutions with \(t=0\) and \(t=-6\).
 
@@ -491,6 +498,7 @@ SSE.
 \begin{align*}
 G&=\diag(0,\tfrac13,\tfrac12,1)&&\text{(Theorem~\ref{h-thm-submatrix})}\\
 \beta^0&=GX'y=(0,\ 18/3,\ 8/2,\ 2)'=(0,6,4,2)'&&\text{(Theorem~\ref{h-thm-hat}(a))}\\
+\beta^0&\text{ is a least-squares estimate}&&\text{(Theorem~\ref{h-thm-ls}(a))}\\
 \mathrm{SSE}&=y'y-\beta^{0\prime}X'y=148-(0+108+32+4)=4&&\text{(Theorem~\ref{h-thm-hat}(e))}\\
 e&=y-X\beta^0=(-1,1,0,-1,1,0)',\qquad e'e=4
 \end{align*}
@@ -550,7 +558,8 @@ LL'&=(X'X)^{-1}X'X(X'X)^{-1}+(X'X)^{-1}X'D'\\*
 &\qquad+DX(X'X)^{-1}+DD'=(X'X)^{-1}+DD'&&\text{(\lec{1}, \lit{Theorems~3}(a), \lit{8})}\\
 \var(\tilde\beta)-\var(\hat\beta)&=\sigma^2DD'=\sigma^2(D')'D'\text{ is PSD}&&\text{(Theorem~\ref{h-thm-unbiased}(b))}\\
 \sigma^2DD'=0&\implies\tr\bigl((D')'D'\bigr)=0\implies D'=0\implies\tilde\beta=\hat\beta&&\text{(\lec{1}, \lit{Theorem~10}(c))}\\
-\var(a'\tilde\beta)-\var(a'\hat\beta)&=\sigma^2a'DD'a=\sigma^2\lVert D'a\rVert^2\geqslant0&&\text{(\lec{6}, \lit{Definition~1})}
+\var(a'\tilde\beta)-\var(a'\hat\beta)&=a'\var(\tilde\beta)a-a'\var(\hat\beta)a&&\text{(\lec{9}, \lit{Theorem~3}(c))}\\
+&=\sigma^2a'DD'a=\sigma^2\lVert D'a\rVert^2\geqslant0&&\text{(\lec{6}, \lit{Definition~1})}
 \end{align*}
 \(a=\col_j(I_p)\) gives \(a'\tilde\beta=\tilde\beta_j\): \(\var(\tilde\beta_j)\geqslant\var(\hat\beta_j)\).
 \end{board}
@@ -564,14 +573,15 @@ In Example~\ref{h-exm-ls}, under (A1)--(A4): show that \(c'y=\frac12(y_1-y_2)\) 
 \textit{Solution.}
 \begin{board}[\(x_1'=(1,2,3)\), \(x_2'=(1,0,3)\), \(c=\frac12(1,-1,0,0)'\), \(a=(0,1,0)'\); (A1), (A3), \lec{9},
 \lit{Theorem~3}(b); Theorem~\ref{h-thm-unbiased}(b) for \(\var(\hat\beta_1)\); \(M'=M\), \(MX=0\)
-(Theorem~\ref{h-thm-hat}(c)):]
+(Theorem~\ref{h-thm-hat}(c)); \((X'X)^{-1}\) symmetric (\lec{2}, \lit{Corollary~12}):]
 \boardtop
 \begin{align*}
 \expc(y_1-y_2)&=(x_1-x_2)'\beta=(0,2,0)\beta=2\beta_1,\qquad\expc(c'y)=\beta_1=a'\beta\\
 \var(c'y)&=\sigma^2c'c=\sigma^2/2;\qquad\hat\beta_1=\tfrac14(y_1-y_2+y_3-y_4),\quad\var(\hat\beta_1)=\sigma^2\cdot\tfrac14\\
 X'c&=a,\qquad Hc=X(X'X)^{-1}X'c=X(X'X)^{-1}a=\tfrac14(1,-1,1,-1)'\\
 u&=c-Hc=Mc=\tfrac14(1,-1,-1,1)'\\
-c'&=a'(X'X)^{-1}X'+u',\qquad u'X=c'MX=0\\
+c'&=(Hc+u)'=a'(X'X)^{-1}X'+u'\qquad\text{(\lec{1}, \lit{Theorem~8})}\\
+u'X&=c'MX=0\\
 \var(c'y)-\var(\hat\beta_1)&=\frac{\sigma^2}2-\frac{\sigma^2}4=\sigma^2\lVert u\rVert^2=\sigma^2\cdot\tfrac4{16}
 \end{align*}
 \(\hat\beta_1\) is row \(2\) of \((X'X)^{-1}X'y\). For \(y=(9,3,5,3)'\) the two estimates are \(\frac12(9-3)=3\) and

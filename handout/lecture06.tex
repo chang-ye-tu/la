@@ -188,10 +188,13 @@ with equality \(\iff\) one of \(x\), \(y\) is a multiple of the other.
 \begin{board}[Equality:]
 \boardtop
 \begin{align*}
-\text{equality}&\iff\lVert y\rVert^2=c^2\lVert x\rVert^2\iff\lVert w\rVert^2=0&&\text{(the lines above)}\\
+\text{equality}&\iff(x'y)^2=\lVert x\rVert^2\lVert y\rVert^2&&\text{(\(a=b\iff a^2=b^2\) for \(a,b\geqslant0\))}\\
+&\iff\lVert y\rVert^2=(x'y)^2/\lVert x\rVert^2=c^2\lVert x\rVert^2&&\text{(divide by \(\lVert x\rVert^2>0\))}\\
+&\iff\lVert w\rVert^2=0&&(\lVert y\rVert^2=c^2\lVert x\rVert^2+\lVert w\rVert^2)\\
 &\iff w=0\iff y=cx&&\text{(Definition~\ref{b6.1})}\\
 y=ax&\implies c=a\,x'x/\lVert x\rVert^2=a,\ w=0\\
-x=ay,\ x\ne0&\implies a\ne0,\ y=a^{-1}x
+x=ay,\ x\ne0&\implies a\ne0,\ y=a^{-1}x\implies w=0&&\text{(the line above)}\\
+w=0&\implies\text{equality}&&\text{(rows 1--4)}
 \end{align*}
 \end{board}
 \nopagebreak
@@ -229,7 +232,7 @@ y\in W,\ y\perp W&\implies y'y=0\implies y=0&&\text{(Definition~\ref{b6.1})}
 \end{align*}
 \end{board}
 (c) Let \(d=\dim W\). If \(d=0\): \(W=\{0\}\) (\lec{4}, \lit{Theorem~4}: \(\dim W=0\) only for \(W=\{0\}\)),
-\(W^\perp=\R^n\). Let \(d\geqslant1\), and let \(A\in\R^{n\times d}\) have a basis of \(W\) as its columns (\lec{4},
+\(W^\perp=\R^n\) (\(y'0=0\) for every \(y\)); so \(\dim W+\dim W^\perp=0+n\) (\lec{4}, \lit{Theorem~4}: \(\dim\R^n=n\)), and \(y=0+y\) is the only split of \(y\). Let \(d\geqslant1\), and let \(A\in\R^{n\times d}\) have a basis of \(W\) as its columns (\lec{4},
 \lit{Theorem~4}: \(W\) has a basis).
 \begin{board}[(c) \(\dim W^\perp\):]
 \boardtop
@@ -388,7 +391,8 @@ orthonormal basis of \(\Span\{a_1,\dots,a_d\}=W\).
 &q_1,\dots,q_p,a_{p+1},\dots,a_d\text{: a basis of }W\\
 &b_1=q_1;\quad b_i=q_i\ (i<j\leqslant p)\implies t_{ij}=q_j'q_i/\lVert q_i\rVert^2=0\implies b_j=q_j
 \quad(\text{induction on }j\leqslant p)\\
-&q_1,\dots,q_p,\ b_{p+1}/\lVert b_{p+1}\rVert,\dots,b_d/\lVert b_d\rVert\text{: an orthonormal basis of }W
+&b_j/\lVert b_j\rVert=q_j/\lVert q_j\rVert=q_j\ (j\leqslant p);\quad\Span\{q_1,\dots,q_p,a_{p+1},\dots,a_d\}=W\\
+&q_1,\dots,q_p,\ b_{p+1}/\lVert b_{p+1}\rVert,\dots,b_d/\lVert b_d\rVert\text{: an orthonormal basis of }W\quad(\text{Theorem~\ref{b6.14}})
 \end{align*}
 \end{board}
 \begin{board}[(c) \(T\) exists: the columns \(q_1,\dots,q_p\) of \(Q\) are orthonormal (Definition~\ref{b6.12});
@@ -400,10 +404,12 @@ orthonormal basis of \(\Span\{a_1,\dots,a_d\}=W\).
 \end{align*}
 \end{board}
 \begin{board}[(c) Let \(T=[v_1\ \cdots\ v_{n-p}]\) be any such matrix: \([Q\ T]'[Q\ T]=I_n\);
-\(\mathcal C(Q)=\Span\{q_1,\dots,q_p\}\), \(\dim\mathcal C(Q)=\rank Q\) (\lec{4}, \lit{Definitions~7}, \lit{10}):]
+\(\mathcal C(Q)=\Span\{q_1,\dots,q_p\}\), \(\dim\mathcal C(Q)=\rank Q\) (\lec{4}, \lit{Definitions~7}, \lit{10}); a sublist
+of an independent list is independent (\lec{3}, \lit{Proposition~12}(b)):]
 \boardtop
 \begin{align*}
 &q_1,\dots,q_p,v_1,\dots,v_{n-p}\text{ orthonormal}\implies\text{independent}&&\text{(Definition~\ref{b6.12}; Theorem~\ref{b6.11}(b))}\\
+&\implies q_1,\dots,q_p\text{ and }v_1,\dots,v_{n-p}\text{ independent}\quad\text{(sublists)}\\
 &\implies Q\text{ has full column rank: }\rank Q=p&&\text{(\lec{4}, \lit{Theorem~12}(b))}\\
 v_k'q_i&=0\ (\text{all }k,\ i)\implies v_k\in\mathcal C(Q)^\perp&&\text{(Theorem~\ref{b6.6}(a))}\\
 \dim\mathcal C(Q)^\perp&=n-\rank Q=n-p&&\text{(Theorem~\ref{b6.6}(c))}\\
@@ -452,9 +458,13 @@ a_3'b_1&=2+6+0+10=18,\quad a_3'b_2=4-3+8+0=9,\quad t_{13}=2,\quad t_{23}=1\\
 b_3&=a_3-2b_1-b_2=(2,3,4,5)'-(2,4,0,4)'-(2,-1,2,0)'=(-2,0,2,1)'\\
 \lVert b_3\rVert^2&=4+0+4+1=9
 \end{align*}
-Check: \(b_1'b_2=2-2+0+0=0\), \(b_1'b_3=-2+0+0+2=0\), \(b_2'b_3=-4+0+4+0=0\).
+Check: \(b_1'b_2=2-2+0+0=0\), \(b_1'b_3=-2+0+0+2=0\), \(b_2'b_3=-4+0+4+0=0\); so the nonzero \(b_j\) are
+linearly independent (Theorem~\ref{b6.11}(b)). Rows 1, 3, 5 give \(a_1=b_1\), \(a_2=b_1+b_2\), \(a_3=2b_1+b_2+b_3\), so
+\(c_1a_1+c_2a_2+c_3a_3=(c_1+c_2+2c_3)b_1+(c_2+c_3)b_2+c_3b_3\); if this is \(0\), its coefficients are \(0\): \(c_3=0\),
+then \(c_2=0\), then \(c_1=0\). So \(a_1,a_2,a_3\) are linearly independent and \(\rank A=3\) (\lec{4},
+\lit{Theorem~12}(b)), as Theorems~\ref{b6.14} and~\ref{b6.16} require.
 \end{board}
-\begin{board}[\(Q\) and \(R\) (Theorem~\ref{b6.16}); all three lengths are \(3\):]
+\begin{board}[\(Q\) and \(R\) (Theorem~\ref{b6.16} and its proof: \(q_j=b_j/\lVert b_j\rVert\), \(r_{jj}=\lVert b_j\rVert\), \(r_{ij}=t_{ij}\lVert b_i\rVert\)); all three lengths are \(3\):]
 \boardtop
 \begin{align*}
 &q_j=\tfrac13b_j,\quad r_{jj}=3,\quad r_{12}=3t_{12}=3,\quad r_{13}=3t_{13}=6,\quad r_{23}=3t_{23}=3\\
@@ -512,7 +522,7 @@ Extend the orthonormal columns \(q_1,q_2,q_3\) of \(Q\) in Example~\ref{b6.17} t
 &(Q')'Q'=QQ'=I_n\implies Q'\text{ orthogonal};\quad Q^{-1}=Q'&&\text{((a)(ii), (iii))}
 \end{align*}
 \end{board}
-\begin{board}[(c) \(\det I_n=1\), \(\det(AB)=\det A\det B\), \(\det A'=\det A\) (\lec{5}, \lit{Theorems~8}(d), \lit{12}(b), \lit{13}(b)):]
+\begin{board}[(c) \(\det I_n=1\), \(\det(AB)=\det A\det B\), \(\det A'=\det A\) (\lec{5}, \lit{Definition~7}: \(\det A=E_1(A)\); \lit{Theorems~8}(d), \lit{12}(b), \lit{13}(b)):]
 \boardtop
 \begin{align*}
 1&=\det I_n=\det(Q'Q)=\det Q'\det Q=(\det Q)^2\implies\det Q=\pm1
@@ -553,7 +563,8 @@ K_4=\begin{pmatrix}1/2&1/2&1/2&1/2\\1/\sqrt2&-1/\sqrt2&0&0\\1/\sqrt6&1/\sqrt6&-2
 \boardtop
 \begin{align*}
 p_1'y&=\tfrac1{\sqrt n}\one'y=\tfrac1{\sqrt n}\,n\bar y=\sqrt n\,\bar y\\
-\textstyle\sum_iy_i^2&=\lVert y\rVert^2=\lVert K_ny\rVert^2=n\bar y^2+\textstyle\sum_{k=2}^n(p_k'y)^2\\
+\textstyle\sum_iy_i^2&=\lVert y\rVert^2=\lVert K_ny\rVert^2=\textstyle\sum_{k=1}^n(p_k'y)^2&&\text{(Definition~\ref{b6.1})}\\
+&=n\bar y^2+\textstyle\sum_{k=2}^n(p_k'y)^2&&((p_1'y)^2=n\bar y^2)\\
 \textstyle\sum_i(y_i-\bar y)^2&=\textstyle\sum_iy_i^2-n\bar y^2=\sum_{k=2}^n(p_k'y)^2
 &&\text{(\lec{1}, \lit{Example~16})}
 \end{align*}

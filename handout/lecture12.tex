@@ -241,7 +241,8 @@ least-squares estimates \((-t,6+t,4+t,2+t)'\) (\(t\in\R\)). Which of \(\mu+\alph
 X'X(0,\bar y_1,\bar y_2,\bar y_3)'&=(3\bar y_1+2\bar y_2+\bar y_3,\ 3\bar y_1,\ 2\bar y_2,\ \bar y_3)'=X'y\\
 \hat\beta&=(0,\bar y_1,\bar y_2,\bar y_3)'\ \text{is a least-squares estimate}\\
 \hat\alpha_1-\hat\alpha_2&=\bar y_1-\bar y_2=c'y,\qquad c=\bigl(\tfrac13,\tfrac13,\tfrac13,-\tfrac12,-\tfrac12,0\bigr)'\\
-X'c&=(1-1,\ 1,\ -1,\ 0)'=(0,1,-1,0)'
+X'c&=(1-1,\ 1,\ -1,\ 0)'=(0,1,-1,0)'\\
+&\implies c'y\text{ is unbiased for }\alpha_1-\alpha_2&&\text{(Theorem~\ref{h-thm-estimable}(a))}
 \end{align*}
 \end{board}
 
@@ -269,7 +270,8 @@ X'c&=a,\quad a'\hat\beta=c'Hy\ \text{is linear unbiased}&&\text{(Theorem~\ref{h-
 \end{proof}
 So \(\var(c'y)=\var(a'\hat\beta)+\sigma^2\lVert Mc\rVert^2\). Under (A4) \(\rank X=p\), every \(a'\beta\) is
 estimable (Theorem~\ref{h-thm-estimable}(a)): Theorem~\ref{h-thm-blue} gives \(\var(a'\tilde\beta)\geqslant\var(a'\hat\beta)\)
-for linear unbiased \(\tilde\beta\) of \(\beta\) (\lec{11}, \lit{Theorem~13}).
+for linear unbiased \(\tilde\beta=Ly\) of \(\beta\) (\lec{11}, \lit{Theorem~13}), as \(a'\tilde\beta=(L'a)'y\) has
+\(\expc(a'\tilde\beta)=a'\expc(\tilde\beta)=a'\beta\) (\lec{9}, \lit{Theorem~3}(b)).
 
 \begin{example}\label{h-exm-solution}
 In Example~\ref{h-exm-estimable}, with the g-inverse \(G=\diag(0,\frac13,\frac12,1)\) of \(X'X\) (\lec{11},
@@ -277,19 +279,20 @@ In Example~\ref{h-exm-estimable}, with the g-inverse \(G=\diag(0,\frac13,\frac12
 \(\var(\bar y_1-\bar y_2)\).
 \end{example}
 \textit{Solution.}
-\begin{board}[\(GX'X\): the rows of \(X'X\) times \(0,\frac13,\frac12,1\) (\lec{1}, \lit{Proposition~13}(a)); \lec{9},
-\lit{Theorem~3}(b):]
+\begin{board}[\(GX'X\): the rows of \(X'X\) times \(0,\frac13,\frac12,1\); \(GX'XG\): the columns of \(GX'X\) times
+\(0,\frac13,\frac12,1\) (\lec{1}, \lit{Proposition~13}(a)); \lec{9}, \lit{Theorem~3}(b):]
 \boardtop
 \begin{align*}
 GX'X&=\begin{pmatrix}0&0&0&0\\1&1&0&0\\1&0&1&0\\1&0&0&1\end{pmatrix},\qquad
 \beta^0=GX'y=(0,\bar y_1,\bar y_2,\bar y_3)'\\
 \expc(\beta^0)&=GX'X\beta=(0,\ \mu+\alpha_1,\ \mu+\alpha_2,\ \mu+\alpha_3)'&&\text{((A1))}\\
-\var(\beta^0)&=GX'(\sigma^2I_n)XG'=\sigma^2GX'XG=\sigma^2\diag(0,\tfrac13,\tfrac12,1)&&\text{((A3); \(G'=G\))}\\
+\var(\beta^0)&=GX'(\sigma^2I_n)XG'=\sigma^2GX'XG&&\text{((A3); \(G'=G\))}\\
+&=\sigma^2\diag(0,\tfrac13,\tfrac12,1)\\
 \var(\bar y_1-\bar y_2)&=a'\var(\beta^0)a=\sigma^2\bigl(\tfrac13+\tfrac12\bigr)=\tfrac56\sigma^2=\sigma^2a'Ga&&(a=(0,1,-1,0)')
 \end{align*}
 \end{board}
 So \(\beta^0\) is the \(\hat\beta\) of Example~\ref{h-exm-estimable}, and \(\bar y_l\) estimates \(\mu+\alpha_l\), not
-\(\alpha_l\); \(GX'XG\) has the columns of \(GX'X\) times \(0,\frac13,\frac12,1\) (\lec{1}, \lit{Proposition~13}(a)); and
+\(\alpha_l\); and
 \(\frac56\sigma^2\) is the variance of Theorem~\ref{h-thm-blue}.
 
 \subsection*{2. The normal linear model; \(t\) intervals and tests}
@@ -394,7 +397,8 @@ T&=\frac z{s/\sigma}=\frac z{\sqrt{v/(n-r)}}\sim t_{n-r}&&\text{(\ref{f-chisq})}
 \boardtop
 \begin{align*}
 \prb(\lvert T\rvert\leqslant t^*)&=1-\alpha\quad(T\sim t_{n-r}\text{ by (a)})&&\text{(\lec{10}, \lit{Theorem~11}(a))}\\
-\lvert T\rvert\leqslant t^*&\iff a'\beta^0-t^*\SE\leqslant a'\beta\leqslant a'\beta^0+t^*\SE&&\text{(Definition~\ref{h-def-normal})}\\
+\lvert T\rvert\leqslant t^*&\iff a'\beta^0-t^*\SE\leqslant a'\beta\leqslant a'\beta^0+t^*\SE&&(\SE>0)\\
+&\implies\prb(a'\beta\text{ in the interval})=1-\alpha\text{ for all }\beta,\sigma^2&&\text{(row 1; Definition~\ref{h-def-normal})}\\
 H_0&\colon a'\beta=m_0\implies T_0=T\\
 \prb(\lvert T_0\rvert>t^*)&=1-(1-\alpha)=\alpha\ \text{under }H_0&&\text{(\ref{f-prob})}\\
 \lvert T_0\rvert>t^*&\iff\lvert a'\beta^0-m_0\rvert>t^*\SE\iff m_0\text{ outside the interval}
@@ -511,7 +515,8 @@ e&=y-\hat y=(3,-3,1,-1,-1,1,-3,3)',\quad\mathrm{SSE}=e'e=40,\quad s^2=40/(8-3)=8
 \end{align*}
 \end{board}
 \begin{board}[\(\beta_1=\beta_2=0\) is \(K\beta=0\), \(K=\left(\begin{smallmatrix}0&1&0\\0&0&1\end{smallmatrix}\right)\),
-\(\rank K=2\): testable under (A4) (the lines after Definition~\ref{h-def-testable}); Theorem~\ref{h-thm-f}(a),
+\(\rank K=2\) (\(c_1(0,1,0)+c_2(0,0,1)=(0,c_1,c_2)=0\) only for \(c_1=c_2=0\): the rows are linearly independent;
+\lec{4}, \lit{Theorem~12}(c)): testable under (A4) (the lines after Definition~\ref{h-def-testable}); Theorem~\ref{h-thm-f}(a),
 \(q=2\):]
 \boardtop
 \begin{align*}
@@ -519,7 +524,8 @@ K\hat\beta&=(3,1)',\quad V=KGK'=\tfrac18I_2,\quad V^{-1}=8I_2,\quad(K\hat\beta)'
 F&=\frac{80/2}8=5:\ \text{the test rejects }H_0\iff F_{2,5,1-\alpha}<5
 \end{align*}
 \end{board}
-With \(\bar y=10\): \(\mathrm{SSR}=2(16+4+4+16)=80\), \(\mathrm{SST}=120\) and \(R^2=\frac23\) (\lec{11}, \lit{Definition~17}:
+With \(\bar y=10\): \(\mathrm{SSR}=2(16+4+4+16)=80\), \(\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}=80+40=120\) (\lec{11}, \lit{Theorem~18}: \(\one_8\), the first column of
+\(X\), lies in \(\mathcal C(X)\)) and \(R^2=\frac23\) (\lec{11}, \lit{Definition~17}:
 \(\mathrm{SSR}=\sum_i(\hat y_i-\bar y)^2\), \(\mathrm{SST}=\sum_i(y_i-\bar y)^2\), \(R^2=\mathrm{SSR}/\mathrm{SST}\)); so
 here \((K\hat\beta)'V^{-1}K\hat\beta=80=\mathrm{SSR}\).
 
@@ -538,14 +544,14 @@ that is, \(\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\), with the \textbf{between-gr
 \textbf{within-group} sum of squares \(\mathrm{SSE}\).
 \end{theorem}
 \begin{proof}
-\begin{board}[Fitted values: \(X_1\) has full column rank (\lec{11}, \lit{Theorem~6}(a)); \(X_1'y\) holds the group totals
+\begin{board}[Fitted values: \(X_1\) has full column rank (\lec{11}, \lit{Theorem~6}(a)); \(\hat\gamma\in\R^g\) is the least-squares estimate in the design \(X_1\); \(X_1'y\) holds the group totals
 \(d_l'y\) (\lec{1}, \lit{Theorem~4}(d)); no observation lies in two groups; \(\diag(n_l)^{-1}=\diag(1/n_l)\) (\lec{1},
 \lit{Proposition~13}(b); \lec{2}, \lit{Theorem~15}):]
 \boardtop
 \begin{align*}
 d_l'd_m&=0\ (l\ne m),\quad d_l'd_l=n_l\implies X_1'X_1=\diag(n_1,\dots,n_g)&&\text{(\lec{1}, \lit{Theorem~4}(d))}\\
-\hat\beta_1&=(X_1'X_1)^{-1}X_1'y=(\bar y_1,\dots,\bar y_g)'&&\text{(\lec{11}, \lit{Theorem~3}(c))}\\
-X_1\hat\beta_1&=\bar y_1d_1+\dots+\bar y_gd_g=\hat y\quad(\mathcal C(X_1)=\mathcal C(X))&&\text{(\lec{11}, \lit{Theorems~6}(c), \lit{3}(b))}
+\hat\gamma&=(X_1'X_1)^{-1}X_1'y=(\bar y_1,\dots,\bar y_g)'&&\text{(\lec{11}, \lit{Theorem~3}(c))}\\
+X_1\hat\gamma&=\bar y_1d_1+\dots+\bar y_gd_g=\hat y\quad(\mathcal C(X_1)=\mathcal C(X))&&\text{(\lec{11}, \lit{Theorems~6}(c), \lit{3}(b))}
 \end{align*}
 \end{board}
 \begin{board}[Sums of squares: \(\hat y_i=\bar y_l\) for \(i\in\mathcal I_l\):]
@@ -575,7 +581,9 @@ probability \(1\) (Theorem~\ref{h-thm-sampling}(b)). If \(H_0\colon\mu_1=\dots=\
 \begin{align*}
 H\bar J_n&=\tfrac1n(HX_1\one_g)\one'=\tfrac1n\one\one'=\bar J_n&&\text{(\lec{1}, \lit{Theorem~3}(a))}\\
 \bar J_nH&=(H\bar J_n)'=\bar J_n&&\text{(\lec{1}, \lit{Theorem~8})}\\
-A'&=A,\quad A^2=H-2\bar J_n+\bar J_n^2=A\\
+A'&=A&&\text{(\(H'=H\); \lec{1}, \lit{Proposition~15})}\\
+A^2&=H^2-H\bar J_n-\bar J_nH+\bar J_n^2\\
+&=H-2\bar J_n+\bar J_n=A&&\text{(rows 1, 2; \lec{1}, \lit{Proposition~15})}\\
 \rank A&=\tr A=\tr H-\tr\bar J_n=g-1&&\text{(\lec{8}, \lit{Theorem~11}; \lec{1}, \lit{Theorem~10}(a))}\\
 AM&=HM-\bar J_n(I_n-H)=-\bar J_n+\bar J_n=0\\
 y'Ay&=y'A'Ay=\lVert\hat y-\bar y\one_n\rVert^2=\mathrm{SSR}&&\text{(Theorem~\ref{h-thm-oneway-anova})}\\

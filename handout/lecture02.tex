@@ -242,13 +242,15 @@ zeros before it. When Step 1 finds no column (at the latest for \(i=m+1\), \(m\)
 \(k_1<\dots<k_r\), and the other rows are zero and lie below them: an echelon form (Definition~\ref{b2.4}(a), (c),
 (d)).
 \item In Step 5, when the pivot of row \(i\) is processed (\(i=r,r-1,\dots,1\)), the pivots of rows \(i+1,\dots,r\)
-are done, so row \(i\) is \(0\) in columns \(k_{i+1},\dots,k_r\); it is \(0\) before column \(k_i\).
+are done, so row \(i\) is \(0\) in columns \(k_{i+1},\dots,k_r\); it is \(0\) before column \(k_i\) (as after forward elimination: the steps for the pivots of rows \(l>i\) add multiples of row \(l\), which is \(0\) before column \(k_l>k_i\)).
 \item So adding multiples of row \(i\) to the rows above it changes no entry before column \(k_i\) (the pivots of
 those rows, in columns \(k_1<\dots<k_{i-1}\), stay) and no entry in a column \(k_l\), \(l\ne i\) (the columns done
-stay). Column \(k_i\) becomes \(e_i\): \(1\) in row \(i\), \(0\) above it (Step 5) and below it (Definition~\ref{b2.4}).
+stay). Column \(k_i\) becomes \(e_i\): \(1\) in row \(i\), \(0\) above it (Step 5) and below it (Definition~\ref{b2.4}; the steps for the pivots of rows \(l>i\) change no entry before column \(k_l>k_i\)).
 \item In the end every column \(k_i\) is \(e_i\), and (a), (c), (d) of Definition~\ref{b2.4} still hold: an RREF.
 \item Step 3 may be postponed, to the end of forward elimination or to the very end (the pivots become \(1\) only
-then); this often avoids fractions.
+then): with the nonzero leading entry \(a\) of row \(i\) in place of the pivot \(1\), the points above still hold
+(Steps 4 and 5 use only \(a\ne0\)), and multiplying row \(i\) by \(1/a\) later makes this entry \(1\) and changes no
+zero entry. This often avoids fractions.
 \end{itemize}
 So every matrix \(M\) has an \textbf{RREF}: a matrix in RREF that is row-equivalent to \(M\).
 \end{definition}
@@ -517,7 +519,7 @@ for every \(b\in\R^n\); (v) \(A\) is a product of elementary matrices. Moreover,
 \(x=A^{-1}Ax=0\) \(\contradiction\)), and \(A\) is not a product of elementary matrices (such a product is invertible: Theorems~\ref{b2.15}(b),
 \ref{b2.13}(b)).
 \item \(R\ne I\): \(R\) has a zero row (otherwise it has \(n\) pivot columns
-\(1\leqslant k_1<\dots<k_n\leqslant n\), so \(k_i=i\), \(\col_i(R)=e_i\) for every \(i\) by Definition~\ref{b2.4},
+\(1\leqslant k_1<\dots<k_n\leqslant n\), so \(k_i=i\) (\(i\leqslant k_i\leqslant n-(n-i)\)), \(\col_i(R)=e_i\) for every \(i\) by Definition~\ref{b2.4},
 and \(R=I\)), hence a zero last row (Definition~\ref{b2.4}(c)).
 For \(b=P^{-1}e_n\): \(Ax=b\iff PAx=Pb\) (multiply by \(P\), or by \(P^{-1}\)), that is, \(Rx=e_n\), whose last
 equation reads \(0=1\); so (iv) fails.
@@ -666,7 +668,7 @@ rows of \(H\), from the last one up, for their pivot unknowns), exactly one solu
 \((0\ \cdots\ 0\mid c)\), \(c\ne0\), is exactly a row whose pivot lies in the last column.
 \item If \([B\mid z]\), reached from \([A\mid b]\), has such a row, the equation \(0=c\) of \(Bx=z\) has no solution;
 nor has \(Ax=b\) (Theorem~\ref{b2.3}(b)). So one may stop at any stage of the elimination.
-\item No such row in \([H\mid d]\): each zero row of \(H\) gives \(0=0\). Let rows \(1,\dots,r\) of \(H=(h_{ij})\) be
+\item No such row in \([H\mid d]\): each zero row of \(H\) is a row \((0\ \cdots\ 0\mid0)\) of \([H\mid d]\) and gives \(0=0\); so the nonzero rows of \(H\) are those of \([H\mid d]\), each with its pivot in \(H\), above the zero rows (Definition~\ref{b2.4}(c)). Let rows \(1,\dots,r\) of \(H=(h_{ij})\) be
 nonzero, with pivots in columns \(k_1<\dots<k_r\).
 \item Fix the free unknowns. Row \(i\) of \(H\) is \(0\) before column \(k_i\) and \(1\) there, so for
 \(i=r,r-1,\dots,1\) equation \(i\) reads \(x_{k_i}+\sum_{j>k_i}h_{ij}x_j=d_i\); each \(x_j\), \(j>k_i\), is free or

@@ -212,11 +212,13 @@ has at most \(n\) such eigenvalues.
 \begin{itemize}
 \item Claim: if an \(m\times m\) matrix \(M\) has entries \(\alpha_{ij}+\beta_{ij}t\) (\(\alpha_{ij},\beta_{ij}\in\R\)) and
 \(\beta_{ij}\ne0\) occurs in at most \(d\) rows, then \(\det M\) is \(0\) or of degree \(\leqslant d\).
-\item Induction on \(m\). \(m=1\): \(\det M=\alpha_{11}+\beta_{11}t\) (\lec{5}, \lit{Definition~7}: \(\det(a)=a\)).
+\item Induction on \(m\). \(m=1\): \(\det M=\alpha_{11}+\beta_{11}t\) (\lec{5}, \lit{Definition~7}: \(\det(a)=a\)), a number, or of degree \(1\leqslant d\) if \(\beta_{11}\ne0\).
 No \(\beta_{ij}\ne0\) (e.g.\ \(d=0\)): \(\det M\) is a number. Otherwise expand along a row \(i\) with some
-\(\beta_{ij}\ne0\) (\lec{5}, \lit{Theorem~13}(a): expansion along any row); each \(M(i|j)\) has \(\beta\ne0\) in at most \(d-1\) rows, so
-\(\det M=\sum_j(-1)^{i+j}(\alpha_{ij}+\beta_{ij}t)\det M(i|j)\) is \(0\) or of degree \(\leqslant d\) (induction,
-\ref{f-degree}).
+\(\beta_{ij}\ne0\) (\lec{5}, \lit{Theorem~13}(a): expansion along any row); each \(M(i|j)\) has \(\beta\ne0\) in at most \(d-1\) rows, so \(\det M(i|j)\) is \(0\) or of degree
+\(\leqslant d-1\) (induction, for size \(m-1\) and \(d-1\)), and each term \((\alpha_{ij}+\beta_{ij}t)\det M(i|j)\) is
+\(0\) or of degree \(\leqslant d\) (\ref{f-degree}); so
+\(\det M=\sum_j(-1)^{i+j}(\alpha_{ij}+\beta_{ij}t)\det M(i|j)\) is \(0\) or of degree \(\leqslant d\) (a sum of
+polynomials that are \(0\) or of degree \(\leqslant d\) has coefficient \(0\) at every \(t^k\), \(k>d\)).
 \end{itemize}
 By induction on \(n\), we show: \(p_A=t^n-(\tr A)\,t^{n-1}+(0\text{ or degree}\leqslant n-2)\) for every
 \(A\in\R^{n\times n}\). \(n=1\): \(p_A=t-a_{11}\) (\lec{5}, \lit{Definition~7}). For \(n\geqslant2\), let it hold for
@@ -232,7 +234,7 @@ its determinant is \(0\) or of degree \(\leqslant n-2\) (claim).
 \((t-a_{11})\bigl(t^{n-1}-\tr A(1|1)\,t^{n-2}+r\bigr)=t^n-(\tr A)\,t^{n-1}+s\),
 \(s=a_{11}\tr A(1|1)\,t^{n-2}+(t-a_{11})r\); \(r\), \(s\) are \(0\) or of degree \(\leqslant n-3\), \(\leqslant n-2\)
 (\ref{f-degree}).
-\item So \(p_A=t^n-(\tr A)\,t^{n-1}+(0\text{ or degree}\leqslant n-2)\).
+\item Adding the terms \(j\geqslant2\) to \(t^n-(\tr A)\,t^{n-1}+s\) (a sum of polynomials that are \(0\) or of degree \(\leqslant n-2\) is \(0\) or of degree \(\leqslant n-2\)): \(p_A=t^n-(\tr A)\,t^{n-1}+(0\text{ or degree}\leqslant n-2)\).
 \end{itemize}
 Constant term (every \(n\)): \(p_A(0)=\det(-A)=(-1)^n\det A\) (\lec{5}, \lit{Theorem~12}(c)).
 
@@ -417,7 +419,7 @@ By induction on \(m\), we show: eigenvectors for \(m\) distinct real eigenvalues
 \begin{itemize}
 \item \(A\) times it, minus \(\lambda_m\) times it (\(Av_i=\lambda_iv_i\); \lec{1}, \lit{Theorem~3}(a)):
 \(\sum_{i\leqslant m}c_i\lambda_iv_i-\sum_{i\leqslant m}c_i\lambda_mv_i=\sum_{i<m}c_i(\lambda_i-\lambda_m)v_i=0\).
-\item Induction hypothesis: \(c_i(\lambda_i-\lambda_m)=0\), so \(c_i=0\) for \(i<m\) (\(\lambda_i\ne\lambda_m\)).
+\item Induction hypothesis, for the \(m-1\) eigenvectors \(v_1,\dots,v_{m-1}\) of the distinct \(\lambda_1,\dots,\lambda_{m-1}\): \(c_i(\lambda_i-\lambda_m)=0\), so \(c_i=0\) for \(i<m\) (\(\lambda_i\ne\lambda_m\)).
 \item Then \(c_mv_m=0\) and \(v_m\ne0\), so \(c_m=0\) (\lec{3}, \lit{Proposition~2}).
 \end{itemize}
 Last sentence: \(n\) independent vectors in \(\R^n\) form a basis (\lec{4}, \lit{Theorem~5}(d), as \(\dim\R^n=n\) by
@@ -493,9 +495,12 @@ So \(\lambda_1,\dots,\lambda_n\) are the eigenvalues of \(A\) (Definition~\ref{h
 
 (b)
 \begin{itemize}
-\item (i)\(\Leftrightarrow\)(ii): by (a); \(P\) is invertible \(\iff\) its columns are independent (\lec{4},
+\item (i)\(\Leftrightarrow\)(ii): \(P\) is invertible \(\iff\) its columns are independent (\lec{4},
 \lit{Theorem~12}(b),(d)) \(\iff\) they form a basis of \(\R^n\) (\lec{4}, \lit{Theorem~5}(d)), and then they are nonzero
 (\lec{3}, \lit{Proposition~12}(a): a list containing \(0\) is dependent).
+(i)\(\Rightarrow\)(ii): the columns of \(P\) satisfy \(Ap_j=\lambda_jp_j\) (by (a)), so they are a basis of eigenvectors.
+(ii)\(\Rightarrow\)(i): for a basis \(p_1,\dots,p_n\) with \(Ap_j=\lambda_jp_j\) (\(\lambda_j\in\R\)), \(P=[p_1\ \cdots\ p_n]\)
+is invertible and \(P^{-1}AP=\diag(\lambda_1,\dots,\lambda_n)\) (by (a)).
 \item (i)\(\Rightarrow\)(iii): by (a), the eigenvalues are the real \(\lambda_j\), and
 \(a_A(c_i)=d_i=\#\{j:\lambda_j=c_i\}\). The \(d_i\) columns \(p_j\) of \(P\) with \(\lambda_j=c_i\) lie in \(W_i\)
 (\(Ap_j=c_ip_j\), by (a)) and are independent (\lec{4}, \lit{Theorem~12}(b),(d): the columns of the invertible \(P\) are
@@ -538,7 +543,7 @@ A=\begin{pmatrix}5&-6&-6\\-1&4&2\\3&-6&-4\end{pmatrix}
 \begin{aligned}
 \det(tI-A)&=(t-2)\det\begin{pmatrix}t-5&0&6\\1&1&-2\\-2&0&t+2\end{pmatrix}
 =(t-2)\det\begin{pmatrix}t-5&6\\-2&t+2\end{pmatrix}\\
-&=(t-2)(t^2-3t+2)=(t-1)(t-2)^2
+&=(t-2)\bigl((t-5)(t+2)+12\bigr)=(t-2)(t^2-3t+2)=(t-1)(t-2)^2
 \end{aligned}
 \]
 Eigenvalues \(1,2,2\); \(a_A(1)=1\), \(a_A(2)=2\) (Definition~\ref{h-def-eigenvalues}).
@@ -560,7 +565,7 @@ A-I=\begin{pmatrix}4&-6&-6\\-1&3&2\\3&-6&-5\end{pmatrix}
 \]
 \(\rank(A-I)=2\) (\lec{4}, \lit{Definition~10}, \lit{Remark~3}: the number of nonzero rows of an echelon form, first nonzero
 entries not yet scaled to~\(1\)), \(g_A(1)=1\). \(-x_1+3x_2+2x_3=0\), \(3x_2+x_3=0\) (\lec{2},
-\lit{Theorem~3}(b)); \(x_3=3\): \(\alpha_1=(3,-1,3)'\), a basis of \(\mathcal N(A-I)\) (\lec{4}, \lit{Theorem~5}(d)).
+\lit{Theorem~3}(b)); \(x_3=3\): \(x_2=-1\), \(x_1=3x_2+2x_3=3\); \(\alpha_1=(3,-1,3)'\), a basis of \(\mathcal N(A-I)\) (\lec{4}, \lit{Theorem~5}(d)).
 \end{board}
 \begin{board}[\(\lambda=2\): reduce \(A-2I\); special solutions:]
 \[
@@ -664,8 +669,9 @@ BA(BX)&=B(ABX)=c\,BX&&\text{(\lec{1}, \lit{Theorem~3}(a))}
 \item So \(\mathcal N(BX)=\{0\}\): the \(g\) columns of \(BX\) are independent (\lec{4}, \lit{Theorem~12}(b)), lie in \(\mathcal N(BA-cI_n)\)
 (\lec{1}, \lit{Theorem~4}(a)) and are nonzero (\lec{3}, \lit{Proposition~12}(a)): eigenvectors of \(BA\) belonging to \(c\);
 \(g_{BA}(c)\geqslant g\) (\lec{4}, \lit{Theorem~5}(c): more than \(\dim W\) vectors of \(W\) are dependent).
-\item The argument does not use \(m\leqslant n\); with \(A\), \(B\) exchanged it gives
-\(g_{AB}(c)\geqslant g_{BA}(c)\).\qedhere
+\item The argument does not use \(m\leqslant n\), and \(c\ne0\) is a real eigenvalue of \(BA\)
+(\(g_{BA}(c)\geqslant g\geqslant1\), Definition~\ref{h-def-multiplicity}); with \(A\), \(B\) exchanged it gives
+\(g_{AB}(c)\geqslant g_{BA}(c)\). So \(g_{AB}(c)=g_{BA}(c)\).\qedhere
 \end{itemize}
 \end{proof}
 
