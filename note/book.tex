@@ -20999,19 +20999,122 @@ Example~\ref{r12-exm-data}.
 
 \textit{Solution.}
 \begin{itemize}
-\item Let \(h_1=(1,1,1,1)'\), \(h_2=(1,1,-1,-1)'\), \(h_3=(1,-1,1,-1)'\) and \(h_4=(1,-1,-1,1)'\). Row by row,
+\item \(p_S(t)=\det(tI-S)\) (Definition~\ref{r7-def-charpoly}). Each column of \(S\) sums to \(25\), so \(R_1\leftarrow R_1+R_2+R_3+R_4\) (Definition~\ref{r5d-def-det}(b))
+makes row \(1\) of \(tI-S\) equal to \((t-25)\one_4'\); take \(t-25\) out of row \(1\)
+(Definition~\ref{r5d-def-det}(a)):
 \[
-Sh_1=\begin{pmatrix}25\\25\\25\\25\end{pmatrix}=25h_1,\qquad
-Sh_2=\begin{pmatrix}9\\9\\-9\\-9\end{pmatrix}=9h_2,\qquad
-Sh_3=\begin{pmatrix}5\\-5\\5\\-5\end{pmatrix}=5h_3,\qquad
-Sh_4=\begin{pmatrix}1\\-1\\-1\\1\end{pmatrix}=h_4
+\det(tI-S)=\det\begin{pmatrix}t-10&-7&-5&-3\\-7&t-10&-3&-5\\-5&-3&t-10&-7\\-3&-5&-7&t-10\end{pmatrix}
+=(t-25)\det\begin{pmatrix}1&1&1&1\\-7&t-10&-3&-5\\-5&-3&t-10&-7\\-3&-5&-7&t-10\end{pmatrix}
 \]
-for instance \(10+7+5+3=25\), \(10+7-5-3=9\), \(10-7+5-3=5\) and \(10-7-5+3=1\) in row \(1\). The \(h_m\) are pairwise
-orthogonal with \(\lVert h_m\rVert=2\), so \(v_m=\frac12h_m\) (\(m=1,\dots,4\)) are orthonormal eigenvectors, and the
-eigenvalues of \(S\) are \(\lambda_1=25\), \(\lambda_2=9\), \(\lambda_3=5\), \(\lambda_4=1\) (Theorem~\ref{r8-thm-spectral}(c));
-with \(V=[v_1\ \cdots\ v_4]\), \(S=V\diag(25,9,5,1)V'\).
-\item The eigenvalues are positive and distinct, so \(r=4\) and the loading vectors \(v_1,\dots,v_4\) are unique up to sign
-(Theorem~\ref{r12-thm-pca}(a),(e)). The first principal component, with the coefficient vector \(\frac12(1,1,1,1)'\) and
+Then \(\col_j\leftarrow\col_j-\col_1\) (\(j=2,3,4\); Theorem~\ref{r5d-thm-transpose}) and the expansion along row \(1\)
+(Theorem~\ref{r5d-thm-expansion}):
+\[
+\det(tI-S)=(t-25)\det\begin{pmatrix}1&0&0&0\\-7&t-3&4&2\\-5&2&t-5&-2\\-3&-2&-4&t-7\end{pmatrix}
+=(t-25)\det\begin{pmatrix}t-3&4&2\\2&t-5&-2\\-2&-4&t-7\end{pmatrix}
+\]
+In the last matrix, rows \(2\) and \(3\) sum to \((0,t-9,t-9)\). So \(R_2\leftarrow R_2+R_3\)
+(Definition~\ref{r5d-def-det}(b)), take \(t-9\) out of row \(2\) (Definition~\ref{r5d-def-det}(a)),
+\(\col_3\leftarrow\col_3-\col_2\) (Theorem~\ref{r5d-thm-transpose}) and expand along row \(2\)
+(Theorem~\ref{r5d-thm-expansion}):
+\[
+\begin{aligned}
+\det(tI-S)&=(t-25)(t-9)\det\begin{pmatrix}t-3&4&2\\0&1&1\\-2&-4&t-7\end{pmatrix}
+=(t-25)(t-9)\det\begin{pmatrix}t-3&4&-2\\0&1&0\\-2&-4&t-3\end{pmatrix}\\
+&=(t-25)(t-9)\det\begin{pmatrix}t-3&-2\\-2&t-3\end{pmatrix}=(t-25)(t-9)\bigl((t-3)^2-4\bigr)\\
+&=(t-25)(t-9)(t-5)(t-1)
+\end{aligned}
+\]
+So the eigenvalues of \(S\), the roots of \(p_S\), are \(\lambda_1=25\), \(\lambda_2=9\), \(\lambda_3=5\),
+\(\lambda_4=1\) (Definition~\ref{r7-def-eigenvalues}). Check: \(\tr S=10+10+10+10=40=25+9+5+1\)
+(Theorem~\ref{r7-thm-trace-det}).
+\item \(\lambda_1=25\): row-reduce \(S-25I\).
+\[
+\begin{gathered}
+S-25I=\begin{pmatrix}-15&7&5&3\\7&-15&3&5\\5&3&-15&7\\3&5&7&-15\end{pmatrix}
+\xrightarrow{R_1\leftarrow R_1+R_2}
+\begin{pmatrix}-8&-8&8&8\\7&-15&3&5\\5&3&-15&7\\3&5&7&-15\end{pmatrix}\\
+\xrightarrow[R_2\leftrightarrow R_3]{R_1\leftarrow-\frac18R_1}
+\begin{pmatrix}1&1&-1&-1\\5&3&-15&7\\7&-15&3&5\\3&5&7&-15\end{pmatrix}
+\xrightarrow[\substack{R_3\leftarrow R_3-7R_1\\R_4\leftarrow R_4-3R_1}]{R_2\leftarrow R_2-5R_1}
+\begin{pmatrix}1&1&-1&-1\\0&-2&-10&12\\0&-22&10&12\\0&2&10&-12\end{pmatrix}\\
+\xrightarrow[R_3\leftarrow\frac12R_3]{R_2\leftarrow-\frac12R_2}
+\begin{pmatrix}1&1&-1&-1\\0&1&5&-6\\0&-11&5&6\\0&2&10&-12\end{pmatrix}
+\xrightarrow[\substack{R_3\leftarrow R_3+11R_2\\R_4\leftarrow R_4-2R_2}]{R_1\leftarrow R_1-R_2}
+\begin{pmatrix}1&0&-6&5\\0&1&5&-6\\0&0&60&-60\\0&0&0&0\end{pmatrix}\\
+\xrightarrow{R_3\leftarrow\frac1{60}R_3}
+\begin{pmatrix}1&0&-6&5\\0&1&5&-6\\0&0&1&-1\\0&0&0&0\end{pmatrix}
+\xrightarrow[R_2\leftarrow R_2-5R_3]{R_1\leftarrow R_1+6R_3}
+\begin{pmatrix}1&0&0&-1\\0&1&0&-1\\0&0&1&-1\\0&0&0&0\end{pmatrix}
+\end{gathered}
+\]
+The free unknown is \(x_4\); the special solution \(h_1=(1,1,1,1)'\) is a basis of \(\mathcal N(S-25I)\)
+(Theorem~\ref{thm:r4-four-bases}(c)).
+\item \(\lambda_2=9\): row-reduce \(S-9I\).
+\[
+\begin{gathered}
+S-9I=\begin{pmatrix}1&7&5&3\\7&1&3&5\\5&3&1&7\\3&5&7&1\end{pmatrix}
+\xrightarrow[\substack{R_3\leftarrow R_3-5R_1\\R_4\leftarrow R_4-3R_1}]{R_2\leftarrow R_2-7R_1}
+\begin{pmatrix}1&7&5&3\\0&-48&-32&-16\\0&-32&-24&-8\\0&-16&-8&-8\end{pmatrix}
+\xrightarrow[\substack{R_3\leftarrow-\frac18R_3\\R_4\leftarrow-\frac18R_4}]{R_2\leftarrow-\frac1{16}R_2}
+\begin{pmatrix}1&7&5&3\\0&3&2&1\\0&4&3&1\\0&2&1&1\end{pmatrix}\\
+\xrightarrow[R_3\leftarrow R_3-2R_4]{R_2\leftarrow R_2-R_4}
+\begin{pmatrix}1&7&5&3\\0&1&1&0\\0&0&1&-1\\0&2&1&1\end{pmatrix}
+\xrightarrow[R_4\leftarrow R_4-2R_2]{R_1\leftarrow R_1-7R_2}
+\begin{pmatrix}1&0&-2&3\\0&1&1&0\\0&0&1&-1\\0&0&-1&1\end{pmatrix}
+\xrightarrow[\substack{R_2\leftarrow R_2-R_3\\R_4\leftarrow R_4+R_3}]{R_1\leftarrow R_1+2R_3}
+\begin{pmatrix}1&0&0&1\\0&1&0&1\\0&0&1&-1\\0&0&0&0\end{pmatrix}
+\end{gathered}
+\]
+The special solution \((-1,-1,1,1)'\) is a basis of \(\mathcal N(S-9I)\), and so is its negative
+\(h_2=(1,1,-1,-1)'\).
+\item \(\lambda_3=5\): row-reduce \(S-5I\).
+\[
+\begin{gathered}
+S-5I=\begin{pmatrix}5&7&5&3\\7&5&3&5\\5&3&5&7\\3&5&7&5\end{pmatrix}
+\xrightarrow{R_1\leftarrow R_1-R_4}
+\begin{pmatrix}2&2&-2&-2\\7&5&3&5\\5&3&5&7\\3&5&7&5\end{pmatrix}
+\xrightarrow[R_3\leftrightarrow R_4]{R_1\leftarrow\frac12R_1}
+\begin{pmatrix}1&1&-1&-1\\7&5&3&5\\3&5&7&5\\5&3&5&7\end{pmatrix}\\
+\xrightarrow[\substack{R_3\leftarrow R_3-3R_1\\R_4\leftarrow R_4-5R_1}]{R_2\leftarrow R_2-7R_1}
+\begin{pmatrix}1&1&-1&-1\\0&-2&10&12\\0&2&10&8\\0&-2&10&12\end{pmatrix}
+\xrightarrow[R_3\leftarrow\frac12R_3]{R_2\leftarrow-\frac12R_2}
+\begin{pmatrix}1&1&-1&-1\\0&1&-5&-6\\0&1&5&4\\0&-2&10&12\end{pmatrix}
+\xrightarrow[\substack{R_3\leftarrow R_3-R_2\\R_4\leftarrow R_4+2R_2}]{R_1\leftarrow R_1-R_2}
+\begin{pmatrix}1&0&4&5\\0&1&-5&-6\\0&0&10&10\\0&0&0&0\end{pmatrix}\\
+\xrightarrow{R_3\leftarrow\frac1{10}R_3}
+\begin{pmatrix}1&0&4&5\\0&1&-5&-6\\0&0&1&1\\0&0&0&0\end{pmatrix}
+\xrightarrow[R_2\leftarrow R_2+5R_3]{R_1\leftarrow R_1-4R_3}
+\begin{pmatrix}1&0&0&1\\0&1&0&-1\\0&0&1&1\\0&0&0&0\end{pmatrix}
+\end{gathered}
+\]
+The special solution \((-1,1,-1,1)'\) is a basis of \(\mathcal N(S-5I)\), and so is its negative
+\(h_3=(1,-1,1,-1)'\).
+\item \(\lambda_4=1\): row-reduce \(S-I\).
+\[
+\begin{gathered}
+S-I=\begin{pmatrix}9&7&5&3\\7&9&3&5\\5&3&9&7\\3&5&7&9\end{pmatrix}
+\xrightarrow{R_1\leftarrow R_1-R_3}
+\begin{pmatrix}4&4&-4&-4\\7&9&3&5\\5&3&9&7\\3&5&7&9\end{pmatrix}
+\xrightarrow{R_1\leftarrow\frac14R_1}
+\begin{pmatrix}1&1&-1&-1\\7&9&3&5\\5&3&9&7\\3&5&7&9\end{pmatrix}\\
+\xrightarrow[\substack{R_3\leftarrow R_3-5R_1\\R_4\leftarrow R_4-3R_1}]{R_2\leftarrow R_2-7R_1}
+\begin{pmatrix}1&1&-1&-1\\0&2&10&12\\0&-2&14&12\\0&2&10&12\end{pmatrix}
+\xrightarrow[R_3\leftarrow\frac12R_3]{R_2\leftarrow\frac12R_2}
+\begin{pmatrix}1&1&-1&-1\\0&1&5&6\\0&-1&7&6\\0&2&10&12\end{pmatrix}
+\xrightarrow[\substack{R_3\leftarrow R_3+R_2\\R_4\leftarrow R_4-2R_2}]{R_1\leftarrow R_1-R_2}
+\begin{pmatrix}1&0&-6&-7\\0&1&5&6\\0&0&12&12\\0&0&0&0\end{pmatrix}\\
+\xrightarrow{R_3\leftarrow\frac1{12}R_3}
+\begin{pmatrix}1&0&-6&-7\\0&1&5&6\\0&0&1&1\\0&0&0&0\end{pmatrix}
+\xrightarrow[R_2\leftarrow R_2-5R_3]{R_1\leftarrow R_1+6R_3}
+\begin{pmatrix}1&0&0&-1\\0&1&0&1\\0&0&1&1\\0&0&0&0\end{pmatrix}
+\end{gathered}
+\]
+The special solution \(h_4=(1,-1,-1,1)'\) is a basis of \(\mathcal N(S-I)\).
+\item \(S\) is symmetric and the \(h_m\) belong to different eigenvalues, so they are pairwise orthogonal (Theorem~\ref{r8-thm-sym-orth}), and
+\(\lVert h_m\rVert=2\). So \(v_m=\frac12h_m\) (\(m=1,\dots,4\)) are orthonormal eigenvectors, and with
+\(V=[v_1\ \cdots\ v_4]\), \(S=V\diag(25,9,5,1)V'\) (Theorem~\ref{r8-thm-spectral}(b)).
+\item \(\lambda_4=1>0\), so \(r\geqslant4\), and \(r\leqslant p=4\) (Theorem~\ref{r12-thm-pca}(a)); so \(r=4\). The eigenvalues are
+distinct, so the loading vectors \(v_1,\dots,v_4\) are unique up to sign (Theorem~\ref{r12-thm-pca}(e) with \(M=r=p=4\)). The first principal component, with the coefficient vector \(\frac12(1,1,1,1)'\) and
 sample variance \(25\), is half the sum of the four variables: an overall level. The second, \(\frac12(1,1,-1,-1)'\), with
 sample variance \(9\), contrasts variables \(1\) and \(2\) with variables \(3\) and \(4\); the third,
 \(\frac12(1,-1,1,-1)'\), with sample variance \(5\), contrasts variables \(1\) and \(3\) with variables \(2\) and \(4\); the
@@ -21027,7 +21130,7 @@ z_4=\begin{pmatrix}0\\1\\-1\\-1\\1\end{pmatrix}
 Check (Theorem~\ref{r12-thm-pca}(d)): \(\lVert z_1\rVert^2=100=4\cdot25\), \(\lVert z_2\rVert^2=36=4\cdot9\),
 \(\lVert z_3\rVert^2=20=4\cdot5\), \(\lVert z_4\rVert^2=4=4\cdot1\), and the six products \(z_m'z_l\) (\(m<l\)) are \(0\); for
 instance \(z_1'z_2=0+15-15-15+15=0\) and \(z_1'z_3=0-5-5+5+5=0\).
-\item \(\tr S=10+10+10+10=40=25+9+5+1\), so (Proposition~\ref{r12-prop-pve}) \(\mathrm{PVE}_1=\frac{25}{40}=\frac58\),
+\item As \(\tr S=40\), Proposition~\ref{r12-prop-pve} gives \(\mathrm{PVE}_1=\frac{25}{40}=\frac58\),
 \(\mathrm{PVE}_2=\frac9{40}\), \(\mathrm{PVE}_3=\frac5{40}=\frac18\), \(\mathrm{PVE}_4=\frac1{40}\): the first component explains
 \(\frac58\) of the total variance, the first two together \(\frac{34}{40}=\frac{17}{20}\).
 \end{itemize}
