@@ -23,6 +23,9 @@
 !/handout/*.pdf
 !/handout/*.tex
 
+# The essentials of Lectures 9-11 (essentials.pdf, essentials-shu.pdf): local copies, not published.
+/handout/essentials*
+
 # Editor lock/backup files can resemble source filenames.
 **/.#*
 **/#*#
