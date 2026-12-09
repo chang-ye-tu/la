@@ -696,17 +696,56 @@ Theorem~\ref{h-thm-AB-BA}(a), with \(A'\), \(A\) in place of \(A\), \(B\) (\(m=3
 \(p_{AA'}=t\,p_{A'A}=t(t-1)(t-3)(t-4)\). Eigenvalues: \(1,3,4\) for \(A'A\); \(0,1,3,4\) for \(AA'\)
 (Definition~\ref{h-def-eigenvalues}).
 \end{board}
-\begin{board}[\(\lambda=4,3,1\): eigenvectors of \(A'A\), mapped by \(A\) (Theorem~\ref{h-thm-AB-BA}(b) with \(A'\),
-\(A\) in place of \(A\), \(B\)):]
-\boardtop
-\begin{align*}
-A'A(1,1,1)'&=(4,4,4)'=4(1,1,1)',&A(1,1,1)'&=(2,2,2,0)'\\
-A'A(-1,0,1)'&=(-3,0,3)'=3(-1,0,1)',&A(-1,0,1)'&=(-1,0,1,2)'\\
-A'A(1,-2,1)'&=(1,-2,1)'=1(1,-2,1)',&A(1,-2,1)'&=(-1,2,-1,0)'
-\end{align*}
-\(4\), \(3\), \(1\) are simple, so each of the three vectors \(v\) is a basis of \(\mathcal N(A'A-\lambda I_3)\)
-(Theorem~\ref{h-thm-geo-alg}; \lec{4}, \lit{Theorem~5}(d)); with \(X=v\): \((2,2,2,0)'\), \((-1,0,1,2)'\), \((-1,2,-1,0)'\) are
-eigenvectors of \(AA'\) for \(4\), \(3\), \(1\).
+\begin{board}[\(\lambda=4\): reduce \(A'A-4I_3\); special solution, a basis of \(\mathcal N(A'A-4I_3)\) (\lec{4},
+\lit{Theorem~8}(c)):]
+\[
+\begin{gathered}
+A'A-4I_3=\begin{pmatrix}-1&1&0\\1&-2&1\\0&1&-1\end{pmatrix}
+\xrightarrow{R_1\leftarrow-R_1}
+\begin{pmatrix}1&-1&0\\1&-2&1\\0&1&-1\end{pmatrix}
+\xrightarrow{R_2\leftarrow R_2-R_1}
+\begin{pmatrix}1&-1&0\\0&-1&1\\0&1&-1\end{pmatrix}\\
+\xrightarrow{R_2\leftarrow-R_2}
+\begin{pmatrix}1&-1&0\\0&1&-1\\0&1&-1\end{pmatrix}
+\xrightarrow[R_3\leftarrow R_3-R_2]{R_1\leftarrow R_1+R_2}
+\begin{pmatrix}1&0&-1\\0&1&-1\\0&0&0\end{pmatrix}
+\end{gathered}
+\]
+Free unknown \(x_3\); special solution \((1,1,1)'\).
+\end{board}
+\begin{board}[\(\lambda=3\): reduce \(A'A-3I_3\); special solution, a basis of \(\mathcal N(A'A-3I_3)\):]
+\[
+\begin{gathered}
+A'A-3I_3=\begin{pmatrix}0&1&0\\1&-1&1\\0&1&0\end{pmatrix}
+\xrightarrow{R_1\leftrightarrow R_2}
+\begin{pmatrix}1&-1&1\\0&1&0\\0&1&0\end{pmatrix}
+\xrightarrow[R_3\leftarrow R_3-R_2]{R_1\leftarrow R_1+R_2}
+\begin{pmatrix}1&0&1\\0&1&0\\0&0&0\end{pmatrix}
+\end{gathered}
+\]
+Free unknown \(x_3\); special solution \((-1,0,1)'\).
+\end{board}
+\begin{board}[\(\lambda=1\): reduce \(A'A-I_3\); special solution, a basis of \(\mathcal N(A'A-I_3)\):]
+\[
+\begin{gathered}
+A'A-I_3=\begin{pmatrix}2&1&0\\1&1&1\\0&1&2\end{pmatrix}
+\xrightarrow{R_1\leftrightarrow R_2}
+\begin{pmatrix}1&1&1\\2&1&0\\0&1&2\end{pmatrix}
+\xrightarrow{R_2\leftarrow R_2-2R_1}
+\begin{pmatrix}1&1&1\\0&-1&-2\\0&1&2\end{pmatrix}
+\xrightarrow{R_2\leftarrow-R_2}
+\begin{pmatrix}1&1&1\\0&1&2\\0&1&2\end{pmatrix}\\
+\xrightarrow[R_3\leftarrow R_3-R_2]{R_1\leftarrow R_1-R_2}
+\begin{pmatrix}1&0&-1\\0&1&2\\0&0&0\end{pmatrix}
+\end{gathered}
+\]
+Free unknown \(x_3\); special solution \((1,-2,1)'\).
+\end{board}
+\begin{board}[Eigenvectors of \(AA'\) for \(4\), \(3\), \(1\): \(Av\), with \(v\) the special solution found for \(\lambda=4,3,1\) (Theorem~\ref{h-thm-AB-BA}(b) with \(A'\),
+\(A\) in place of \(A\), \(B\), \(c=\lambda\) and \(X=v\)):]
+\[
+A(1,1,1)'=(2,2,2,0)',\qquad A(-1,0,1)'=(-1,0,1,2)',\qquad A(1,-2,1)'=(-1,2,-1,0)'
+\]
 \end{board}
 \begin{board}[\(\lambda=0\): \(\mathcal N(AA')=\mathcal N(A')\) (\lec{4}, \lit{Theorem~16}(a) with \(A'\)); reduce \(A'\):]
 \[

@@ -516,15 +516,27 @@ A=\begin{pmatrix}11&2&6&6\\2&11&6&6\\6&6&11&2\\6&6&2&11\end{pmatrix}
 So \(p_A=(t-25)(t-9)^2(t-1)\) (\lec{7}, \lit{Definition~5}: the eigenvalues are its roots): \(c_1=25\), \(c_2=9\)
 (twice), \(c_3=1\).
 \end{board}
-\begin{board}[\(\lambda=25\), \(1\): \(\dim\mathcal N(A-25I)=\dim\mathcal N(A-I)=1\) (Theorem~\ref{h-thm-spectral}(a),(b)); row
-sums \(25\):]
-\boardtop
-\begin{align*}
-A\one_4&=25\,\one_4,\qquad v=(1,1,-1,-1)'\\
-Av&=(11+2-12,\ 2+11-12,\ 12-11-2,\ 12-2-11)'=v
-\end{align*}
-\(\lVert\one_4\rVert=\lVert v\rVert=2\), so \(q_1=\frac12\one_4\) and \(q_4=\frac12v\) are orthonormal bases of
-\(\mathcal N(A-25I)\) and \(\mathcal N(A-I)\) (\lec{4}, \lit{Theorem~5}(d): one nonzero vector of a line is a basis).
+\begin{board}[\(\lambda=25\): reduce \(A-25I\); special solutions, a basis of \(\mathcal N(A-25I)\) (\lec{4},
+\lit{Theorem~8}(c)):]
+\[
+\begin{gathered}
+A-25I=\begin{pmatrix}-14&2&6&6\\2&-14&6&6\\6&6&-14&2\\6&6&2&-14\end{pmatrix}
+\xrightarrow[R_3\leftarrow R_3-R_4]{R_1\leftarrow R_1-R_2}
+\begin{pmatrix}-16&16&0&0\\2&-14&6&6\\0&0&-16&16\\6&6&2&-14\end{pmatrix}\\
+\xrightarrow[R_3\leftarrow-\frac1{16}R_3]{R_1\leftarrow-\frac1{16}R_1}
+\begin{pmatrix}1&-1&0&0\\2&-14&6&6\\0&0&1&-1\\6&6&2&-14\end{pmatrix}
+\xrightarrow[R_4\leftarrow R_4-6R_1]{R_2\leftarrow R_2-2R_1}
+\begin{pmatrix}1&-1&0&0\\0&-12&6&6\\0&0&1&-1\\0&12&2&-14\end{pmatrix}\\
+\xrightarrow[R_4\leftarrow R_4-2R_3]{R_2\leftarrow R_2-6R_3}
+\begin{pmatrix}1&-1&0&0\\0&-12&0&12\\0&0&1&-1\\0&12&0&-12\end{pmatrix}
+\xrightarrow[R_4\leftarrow\frac1{12}R_4]{R_2\leftarrow-\frac1{12}R_2}
+\begin{pmatrix}1&-1&0&0\\0&1&0&-1\\0&0&1&-1\\0&1&0&-1\end{pmatrix}\\
+\xrightarrow[R_4\leftarrow R_4-R_2]{R_1\leftarrow R_1+R_2}
+\begin{pmatrix}1&0&0&-1\\0&1&0&-1\\0&0&1&-1\\0&0&0&0\end{pmatrix}
+\end{gathered}
+\]
+Free unknown \(x_4\); special solution \(\one_4\), of length \(2\): so \(q_1=\frac12\one_4\) is an orthonormal
+basis of \(\mathcal N(A-25I)\).
 \end{board}
 \begin{board}[\(\lambda=9\): reduce \(A-9I\); special solutions, a basis of \(\mathcal N(A-9I)\) (\lec{4}, \lit{Theorem~8}(c)):]
 \[
@@ -543,19 +555,44 @@ A-9I=\begin{pmatrix}2&2&6&6\\2&2&6&6\\6&6&2&2\\6&6&2&2\end{pmatrix}
 \begin{pmatrix}1&1&0&0\\0&0&1&1\\0&0&0&0\\0&0&0&0\end{pmatrix}
 \end{gathered}
 \]
-Free unknowns \(x_2\), \(x_4\); special solutions \(u_2=(-1,1,0,0)'\), \(u_3=(0,0,-1,1)'\), orthogonal, of length
-\(\sqrt2\): so \(q_2=\frac1{\sqrt2}u_2\), \(q_3=\frac1{\sqrt2}u_3\) form an orthonormal basis of \(\mathcal N(A-9I)\).
+Free unknowns \(x_2\), \(x_4\); special solutions \((-1,1,0,0)'\), \((0,0,-1,1)'\), orthogonal, of length
+\(\sqrt2\): so \(q_2=\frac1{\sqrt2}(-1,1,0,0)'\), \(q_3=\frac1{\sqrt2}(0,0,-1,1)'\) form an orthonormal basis of
+\(\mathcal N(A-9I)\).
+\end{board}
+\begin{board}[\(\lambda=1\): reduce \(A-I\); special solutions, a basis of \(\mathcal N(A-I)\) (\lec{4},
+\lit{Theorem~8}(c)):]
+\[
+\begin{gathered}
+A-I=\begin{pmatrix}10&2&6&6\\2&10&6&6\\6&6&10&2\\6&6&2&10\end{pmatrix}
+\xrightarrow[R_3\leftarrow R_3-R_4]{R_1\leftarrow R_1-R_2}
+\begin{pmatrix}8&-8&0&0\\2&10&6&6\\0&0&8&-8\\6&6&2&10\end{pmatrix}
+\xrightarrow[R_3\leftarrow\frac18R_3]{R_1\leftarrow\frac18R_1}
+\begin{pmatrix}1&-1&0&0\\2&10&6&6\\0&0&1&-1\\6&6&2&10\end{pmatrix}\\
+\xrightarrow[R_4\leftarrow R_4-6R_1]{R_2\leftarrow R_2-2R_1}
+\begin{pmatrix}1&-1&0&0\\0&12&6&6\\0&0&1&-1\\0&12&2&10\end{pmatrix}
+\xrightarrow[R_4\leftarrow R_4-2R_3]{R_2\leftarrow R_2-6R_3}
+\begin{pmatrix}1&-1&0&0\\0&12&0&12\\0&0&1&-1\\0&12&0&12\end{pmatrix}\\
+\xrightarrow[R_4\leftarrow\frac1{12}R_4]{R_2\leftarrow\frac1{12}R_2}
+\begin{pmatrix}1&-1&0&0\\0&1&0&1\\0&0&1&-1\\0&1&0&1\end{pmatrix}
+\xrightarrow[R_4\leftarrow R_4-R_2]{R_1\leftarrow R_1+R_2}
+\begin{pmatrix}1&0&0&1\\0&1&0&1\\0&0&1&-1\\0&0&0&0\end{pmatrix}
+\end{gathered}
+\]
+Free unknown \(x_4\); special solution \((-1,-1,1,1)'\), of length \(2\): so \(q_4=\frac12(-1,-1,1,1)'\) is an
+orthonormal basis of \(\mathcal N(A-I)\).
 \end{board}
 \begin{board}[\(q_1,q_4\perp q_2,q_3\) (Theorem~\ref{h-thm-sym-orth}), \(q_1'q_4=0\): \(Q\), \(\Lambda\)
 (Theorem~\ref{h-thm-spectral}(b)); \(E_1,E_2,E_3\) (Theorem~\ref{h-thm-spectral}(d)):]
 \[
-Q=\begin{pmatrix}1/2&-1/\sqrt2&0&1/2\\1/2&1/\sqrt2&0&1/2\\1/2&0&-1/\sqrt2&-1/2\\1/2&0&1/\sqrt2&-1/2\end{pmatrix},\qquad
+Q=\begin{pmatrix}1/2&-1/\sqrt2&0&-1/2\\1/2&1/\sqrt2&0&-1/2\\1/2&0&-1/\sqrt2&1/2\\1/2&0&1/\sqrt2&1/2\end{pmatrix},\qquad
 \Lambda=\diag(25,9,9,1)
 \]
 \[
+\begin{gathered}
 E_1=q_1q_1'=\tfrac14\one_4\one_4'=\bar J_4,\qquad
-E_2=q_2q_2'+q_3q_3'=\frac12\begin{pmatrix}1&-1&0&0\\-1&1&0&0\\0&0&1&-1\\0&0&-1&1\end{pmatrix},\qquad
-E_3=q_4q_4'=\tfrac14vv'
+E_2=q_2q_2'+q_3q_3'=\frac12\begin{pmatrix}1&-1&0&0\\-1&1&0&0\\0&0&1&-1\\0&0&-1&1\end{pmatrix}\\
+E_3=q_4q_4'=\tfrac14(-1,-1,1,1)'(-1,-1,1,1)=\frac14\begin{pmatrix}1&1&-1&-1\\1&1&-1&-1\\-1&-1&1&1\\-1&-1&1&1\end{pmatrix}
+\end{gathered}
 \]
 \(E_1+E_2+E_3=q_1q_1'+\dots+q_4q_4'=QQ'=I\) (\lec{1}, \lit{Theorem~4}(d); \lec{6}, \lit{Theorem~9}(b)), \(A=25E_1+9E_2+E_3\); entries \((1,1)\), \((1,2)\), \((1,3)\): \(\frac{25}4+\frac92+\frac14=11\),
 \(\frac{25}4-\frac92+\frac14=2\), \(\frac{25}4-\frac14=6\).
@@ -681,26 +718,34 @@ PD (Theorem~\ref{h-thm-eigen-criterion}(a)). By Theorem~\ref{h-thm-projection-ma
 Example~\ref{h-exm-centering}) and \(C_ny=y-\bar y\one\) (\lec{1}, \lit{Example~16}),
 \(\sum_i(y_i-\bar y)^2=\lVert C_ny\rVert^2=y'C_ny\geqslant0\), with \(0\) only for constant \(y=\bar y\one\).
 
-\begin{board}[(c) The matrix of \(q\) (Definition~\ref{h-def-quadratic-form}); four vectors \(h_i\), \(Ah_i\) row by row:]
+\begin{board}[(c) The matrix of \(q\) (Definition~\ref{h-def-quadratic-form}); \(p_A\): \(R_2\leftarrow R_2-R_3\), take \(t-1\)
+out of row \(2\) (\lec{5}, \lit{Theorem~8}(a),(b)); \(\col_3\leftarrow\col_3+\col_2\), expand along row \(2\) (\lec{5},
+\lit{Theorems~8}(b), \lit{13}):]
 \[
-A=\begin{pmatrix}1&a&a&0\\a&1&0&a\\a&0&1&a\\0&a&a&1\end{pmatrix},\qquad
-h_1=\one_4,\quad h_2=\begin{pmatrix}1\\1\\-1\\-1\end{pmatrix},\quad h_3=\begin{pmatrix}1\\-1\\1\\-1\end{pmatrix},\quad
-h_4=\begin{pmatrix}1\\-1\\-1\\1\end{pmatrix}
+A=\begin{pmatrix}1&a&a&0\\a&1&0&a\\a&0&1&a\\0&a&a&1\end{pmatrix}
 \]
-\begin{align*}
-Ah_1&=(1+a+a,\ a+1+a,\ a+1+a,\ a+a+1)'=(1+2a)h_1\\
-Ah_2&=(1+a-a,\ a+1-a,\ a-1-a,\ a-a-1)'=h_2\\
-Ah_3&=(1-a+a,\ a-1-a,\ a+1-a,\ -a+a-1)'=h_3\\
-Ah_4&=(1-a-a,\ a-1+a,\ a-1+a,\ -a-a+1)'=(1-2a)h_4
-\end{align*}
+\[
+\begin{aligned}
+\det(tI-A)&=\det\begin{pmatrix}t-1&-a&-a&0\\-a&t-1&0&-a\\-a&0&t-1&-a\\0&-a&-a&t-1\end{pmatrix}
+=(t-1)\det\begin{pmatrix}t-1&-a&-a&0\\0&1&-1&0\\-a&0&t-1&-a\\0&-a&-a&t-1\end{pmatrix}\\
+&=(t-1)\det\begin{pmatrix}t-1&-a&-2a&0\\0&1&0&0\\-a&0&t-1&-a\\0&-a&-2a&t-1\end{pmatrix}
+=(t-1)\det\begin{pmatrix}t-1&-2a&0\\-a&t-1&-a\\0&-2a&t-1\end{pmatrix}
+\end{aligned}
+\]
 \end{board}
-\begin{board}[\(Q=\frac12[h_1\ h_2\ h_3\ h_4]\), \(\Lambda\) (Theorem~\ref{h-thm-spectral}(b)), and the classification
-(Theorem~\ref{h-thm-eigen-criterion}):]
-\boardtop
-\begin{align*}
-h_i'h_j=0\ (i\ne j),\ h_i'h_i=4&\implies\tfrac12h_1,\dots,\tfrac12h_4\text{ orthonormal}&&\text{(\lec{6}, \lit{Definition~8})}\\
-Q'AQ&=\Lambda=\diag(1+2a,1,1,1-2a)&&\text{(Theorem~\ref{h-thm-spectral}(b))}
-\end{align*}
+\begin{board}[\(p_A\), continued: \(R_1\leftarrow R_1-R_3\), take \(t-1\) out of row \(1\); \(\col_3\leftarrow\col_3+\col_1\), expand
+along row \(1\) (\lec{5}, \lit{Theorems~8}, \lit{13}):]
+\[
+\begin{aligned}
+\det(tI-A)&=(t-1)^2\det\begin{pmatrix}1&0&-1\\-a&t-1&-a\\0&-2a&t-1\end{pmatrix}
+=(t-1)^2\det\begin{pmatrix}1&0&0\\-a&t-1&-2a\\0&-2a&t-1\end{pmatrix}\\
+&=(t-1)^2\bigl((t-1)^2-4a^2\bigr)=(t-1)^2(t-1-2a)(t-1+2a)
+\end{aligned}
+\]
+The eigenvalues are the roots of \(p_A\) (\lec{7}, \lit{Definition~5}): \(1+2a\), \(1\), \(1\), \(1-2a\). Check:
+\(\tr A=4=(1+2a)+1+1+(1-2a)\) (\lec{7}, \lit{Theorem~9}).
+\end{board}
+\begin{board}[The classification (Theorem~\ref{h-thm-eigen-criterion}):]
 \begin{itemize}
 \item \(\lvert a\rvert<\frac12\): all four are \(>0\): PD.
 \item \(a=\pm\frac12\): the eigenvalues are \(2,1,1,0\) (in some order): PSD, not PD.
