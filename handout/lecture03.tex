@@ -211,7 +211,7 @@ v=0&:\ cu=cu+0\in W;\qquad c=1:\ u+v=1u+v\in W&&\text{((V3), (V5))}\\
 \nopagebreak
 \end{proof}
 
-\begin{example}\label{b3.5}
+\begin{proposition}\label{b3.5}
 \begin{enumerate}
 \item The symmetric \(n\times n\) matrices form a subspace of \(\R^{n\times n}\).
 \item For \(A\in\R^{m\times n}\), \(\{x\in\R^n:Ax=0\}\) is a subspace of \(\R^n\); for \(b\ne0\), \(\{x\in\R^n:Ax=b\}\)
@@ -221,8 +221,8 @@ every \(x\in\R^n\) (\(\one=(1,\dots,1)'\), \(C=I_n-\frac1n\one\one'\); \lec{1}, 
 \item \(\{(x,y,z)'\in\R^3:xy=0\}\), the union of the subspaces \(\{x=0\}\) and \(\{y=0\}\), is not a subspace of
 \(\R^3\).
 \end{enumerate}
-\end{example}
-\textit{Solution.}
+\end{proposition}
+\begin{proof}
 \begin{board}[(a) Theorem~\ref{b3.4}(c); \(A\), \(B\) symmetric: \(A'=A\), \(B'=B\) (\lec{1}, \lit{Definition~7}):]
 \[
 0'=0,\qquad(cA+B)'=cA'+B'=cA+B\qquad\text{(\lec{1}, \lit{Theorem~8})}
@@ -246,6 +246,8 @@ A0&=0\ne b\implies0\notin\{x:Ax=b\}&&\text{(Theorem~\ref{b3.4}(b))}
 (1,0,0)',\ (0,1,0)'\ \text{lie in the set }(1\cdot0=0\cdot1=0);\quad(1,0,0)'+(0,1,0)'=(1,1,0)'\ \text{does not }(1\cdot1\ne0)
 \]
 \end{board}
+\nopagebreak
+\end{proof}
 So a union of subspaces need not be a subspace.
 
 \subsection*{2. Span}
@@ -479,7 +481,6 @@ y&=P(P^{-1}y)=(P^{-1}y)_1p_1+\dots+(P^{-1}y)_np_n&&\text{(\(PP^{-1}=I_n\); \lec{
 A^{-1}y&=(0+0+3+0,\ -1+0+3-3,\ -1+0+0+0,\ -1+0+0+3)'=(3,-1,-1,2)'\\
 y&=3(1,-1,2,1)'-(-1,1,-1,-1)'-(1,-2,2,1)'+2(-1,1,-1,0)'
 \end{align*}
-\(A^{-1}y\) is the solution of \(Ax=y\) found in \lec{2}, \lit{Example~23}.
 \end{board}
 
 \begin{example}\label{b3.22}
@@ -487,7 +488,7 @@ In \(W_0=\{x\in\R^4:x_1+x_2+x_3+x_4=0\}\), show that \(w_1=(1,-1,0,0)'\), \(w_2=
 basis.
 \end{example}
 \textit{Solution.}
-\begin{board}[\(W_0\) is a subspace (Example~\ref{b3.5}(c), \(n=4\)); \(w_1,w_2,w_3\in W_0\): the entries of each
+\begin{board}[\(W_0\) is a subspace (Proposition~\ref{b3.5}(c), \(n=4\)); \(w_1,w_2,w_3\in W_0\): the entries of each
 \(w_i\) add up to \(0\). Span and independence:]
 \boardtop
 \begin{align*}
@@ -588,8 +589,9 @@ U\cap W=\{0\}&:\ \textstyle\sum_ia_iu_i+\sum_jb_jw_j=0\implies x=\textstyle\sum_
 \end{proof}
 
 \begin{example}\label{b3.34}
-Show that \(\R^4=W_0\oplus\Span\{e_4\}\), with \(W_0\) and its basis \(w_1,w_2,w_3\) of Example~\ref{b3.22}; split
-\((1,2,3,6)'\); show that \(w_1,w_2,w_3,e_4\) form a basis of \(\R^4\).
+Let \(W_0=\{x\in\R^4:x_1+x_2+x_3+x_4=0\}\), with the basis \(w_1=(1,-1,0,0)'\), \(w_2=(0,1,-1,0)'\),
+\(w_3=(0,0,1,-1)'\) (Example~\ref{b3.22}). Show that \(\R^4=W_0\oplus\Span\{e_4\}\); split \((1,2,3,6)'\); show that
+\(w_1,w_2,w_3,e_4\) form a basis of \(\R^4\).
 \end{example}
 \textit{Solution.}
 \begin{board}[Intersection, sum, and the basis (\(e_4\ne0\) is a basis of \(\Span\{e_4\}\): Proposition~\ref{b3.13}(a)):]
@@ -604,11 +606,13 @@ x&=(x_1,\ x_2,\ x_3,\ -x_1-x_2-x_3)'+(x_1+x_2+x_3+x_4)e_4\quad\text{(the only wa
 \end{board}
 
 \begin{example}\label{b3.35}
-Show that \(\R^n=\Span\{\one_n\}\oplus W_0\), \(x=\bar x\one+Cx\) (\(\bar x=\frac1n\one'x\)); split \((1,3,5,7,9)'\). For \(n=4\), show that
-\(\one_4,w_1,w_2,w_3\) form a basis of \(\R^4\); compare with Example~\ref{b3.34}.
+Show that \(\R^n=\Span\{\one_n\}\oplus W_0\), \(x=\bar x\one+Cx\) (\(\bar x=\frac1n\one'x\)); split \((1,3,5,7,9)'\). For \(n=4\), with
+the basis \(w_1,w_2,w_3\) of \(W_0\) of Example~\ref{b3.34}, show that \(\one_4,w_1,w_2,w_3\) form a basis of \(\R^4\);
+split \((1,2,3,6)'\) and compare with its splitting \((1,2,3,-6)'+12e_4\) along \(\R^4=W_0\oplus\Span\{e_4\}\)
+(Example~\ref{b3.34}).
 \end{example}
 \textit{Solution.}
-\begin{board}[Example~\ref{b3.5}(c); \(Cx=x-\bar x\one\) (\lec{1}, \lit{Example~16}); \(\one'\one=n\) (\lec{1},
+\begin{board}[Proposition~\ref{b3.5}(c); \(Cx=x-\bar x\one\) (\lec{1}, \lit{Proposition~16}); \(\one'\one=n\) (\lec{1},
 \lit{Proposition~15}); \(\bar J_n=\frac1n\one\one'=I_n-C_n\) (\lec{1}, \lit{Definition~14}); \lec{1}, \lit{Theorem~3}(a),(b):]
 \boardtop
 \begin{align*}
@@ -619,11 +623,11 @@ x&=(1,3,5,7,9)':\ \bar x=25/5=5,\quad x=5\one+(-4,-2,0,2,4)'
 \end{align*}
 \end{board}
 So \(\bar x\one\) is the only constant vector whose difference from \(x\) is centered (Theorem~\ref{b3.32}).
-\begin{board}[\(n=4\): \(\one_4\ne0\) is a basis of \(\Span\{\one_4\}\) (Proposition~\ref{b3.13}(a)); Example~\ref{b3.22}:]
+\begin{board}[\(n=4\): \(\one_4\ne0\) is a basis of \(\Span\{\one_4\}\) (Proposition~\ref{b3.13}(a)):]
 \boardtop
 \begin{align*}
 &\one_4,w_1,w_2,w_3\text{ form a basis of }\R^4\quad\text{(Theorem~\ref{b3.33})}\\
-&x=(1,2,3,6)':\ \bar x=3,\ Cx=(-2,-1,0,3)'\in W_0;\quad\text{in Example~\ref{b3.34}: }(1,2,3,-6)'\in W_0
+&x=(1,2,3,6)':\ \bar x=3,\ x=3\one_4+(-2,-1,0,3)',\quad(-2,-1,0,3)'\ne(1,2,3,-6)'
 \end{align*}
 The part in \(W_0\) depends on the second subspace.
 \end{board}

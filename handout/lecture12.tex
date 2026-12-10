@@ -275,8 +275,9 @@ for linear unbiased \(\tilde\beta=Ly\) of \(\beta\) (\lec{11}, \lit{Theorem~13})
 
 \begin{example}\label{h-exm-solution}
 In Example~\ref{h-exm-estimable}, with the g-inverse \(G=\diag(0,\frac13,\frac12,1)\) of \(X'X\) (\lec{11},
-\lit{Example~11}), under (A1), (A3): find \(\beta^0=GX'y\), \(\expc(\beta^0)\), \(\var(\beta^0)\) and
-\(\var(\bar y_1-\bar y_2)\).
+\lit{Theorem~9}: \(\diag(\frac13,\frac12,1)\) is the inverse of the submatrix \(\diag(3,2,1)\) of \(X'X\) in the rows and
+columns \(2,3,4\), and \(\rank(X'X)=3\)), under (A1), (A3): find \(\beta^0=GX'y\), \(\expc(\beta^0)\), \(\var(\beta^0)\)
+and \(\var(\bar y_1-\bar y_2)\).
 \end{example}
 \textit{Solution.}
 \begin{board}[\(GX'X\): the rows of \(X'X\) times \(0,\frac13,\frac12,1\); \(GX'XG\): the columns of \(GX'X\) times
@@ -291,9 +292,8 @@ GX'X&=\begin{pmatrix}0&0&0&0\\1&1&0&0\\1&0&1&0\\1&0&0&1\end{pmatrix},\qquad
 \var(\bar y_1-\bar y_2)&=a'\var(\beta^0)a=\sigma^2\bigl(\tfrac13+\tfrac12\bigr)=\tfrac56\sigma^2=\sigma^2a'Ga&&(a=(0,1,-1,0)')
 \end{align*}
 \end{board}
-So \(\beta^0\) is the \(\hat\beta\) of Example~\ref{h-exm-estimable}, and \(\bar y_l\) estimates \(\mu+\alpha_l\), not
-\(\alpha_l\); and
-\(\frac56\sigma^2\) is the variance of Theorem~\ref{h-thm-blue}.
+So \(\bar y_l\) estimates \(\mu+\alpha_l\), not \(\alpha_l\); and \(\frac56\sigma^2\) is the variance of
+Theorem~\ref{h-thm-blue}.
 
 \subsection*{2. The normal linear model; \(t\) intervals and tests}
 
@@ -412,13 +412,19 @@ In Example~\ref{h-exm-estimable}, assume the normal linear model. Find the confi
 \(\alpha_1-\alpha_2\), and the test of \(H_0\colon\alpha_1=\alpha_2\) at level \(\alpha\).
 \end{example}
 \textit{Solution.}
-\begin{board}[\(\alpha_1-\alpha_2\) is estimable (Example~\ref{h-exm-estimable}); \(\beta^0\), \(a'Ga\) as in
-Example~\ref{h-exm-solution}; \(\mathrm{SSE}=4\) (\lec{11}, \lit{Example~11}), \(r=\rank X=3\) (\lec{11}, \lit{Theorem~6}(b));
-Theorem~\ref{h-thm-t}(b):]
+\begin{board}[Theorem~\ref{h-thm-t}(b) with \(a=(0,1,-1,0)'\), \(a'\beta=\alpha_1-\alpha_2\); \(\mathcal N(X)=\Span\{(-1,1,1,1)'\}\),
+\(r=\rank X=3\) (\lec{11}, \lit{Theorem~6}(b)); estimable \(\iff a\perp\mathcal N(X)\) (Theorem~\ref{h-thm-estimable}(a));
+\(G=\diag(0,\frac13,\frac12,1)\), a g-inverse of \(X'X\) (\lec{11}, \lit{Theorem~9}: \(\diag(\frac13,\frac12,1)\) is the
+inverse of the submatrix \(\diag(3,2,1)\) of \(X'X\) in the rows and columns \(2,3,4\), and \(\rank(X'X)=r=3\), \lec{4},
+\lit{Theorem~16}(b)); \(\beta^0=GX'y\) is a least-squares estimate (\lec{11}, \lit{Theorems~10}(a), \lit{3}(a)), so
+\(\mathrm{SSE}=y'y-\beta^{0\prime}X'y\) (\lec{11}, \lit{Theorem~10}(e)):]
 \boardtop
 \begin{align*}
-a&=(0,1,-1,0)':\quad a'\beta^0=6-4=2,\quad a'Ga=\tfrac13+\tfrac12=\tfrac56;\quad\mathrm{SSE}=4,\ n-r=6-3=3,\ s^2=\tfrac43\\
-\SE&=s\sqrt{5/6}=\sqrt{10/9}=\sqrt{10}/3;\quad\text{interval }\bigl[2-t_{3,1-\alpha/2}\sqrt{10}/3,\ 2+t_{3,1-\alpha/2}\sqrt{10}/3\bigr]\\
+a'(-1,1,1,1)'&=1-1=0:\ \alpha_1-\alpha_2\text{ is estimable}\\
+\beta^0&=GX'y=(0,\ 18/3,\ 8/2,\ 2)'=(0,6,4,2)',\quad a'\beta^0=6-4=2,\quad a'Ga=\tfrac13+\tfrac12=\tfrac56\\
+\mathrm{SSE}&=148-(0+108+32+4)=4\qquad(y'y=25+49+36+9+25+4=148)\\
+n-r&=6-3=3,\quad s^2=\tfrac43,\quad\SE=s\sqrt{5/6}=\sqrt{10/9}=\sqrt{10}/3\\
+&\text{interval }\bigl[2-t_{3,1-\alpha/2}\sqrt{10}/3,\ 2+t_{3,1-\alpha/2}\sqrt{10}/3\bigr]\\
 m_0&=0:\quad T_0=2/(\sqrt{10}/3)=6/\sqrt{10};\quad\text{the test rejects }H_0\iff t_{3,1-\alpha/2}<6/\sqrt{10}
 \end{align*}
 \end{board}
@@ -574,7 +580,7 @@ probability \(1\) (Theorem~\ref{h-thm-sampling}(b)). If \(H_0\colon\mu_1=\dots=\
 \end{corollary}
 \begin{proof}
 \(\bar J_n=\frac1n\one\one'\) (\lec{1}, \lit{Definition~14}), \(\bar J_n'=\bar J_n=\bar J_n^2\), \(\tr\bar J_n=1\) (\lec{1},
-\lit{Proposition~15}), \(\bar J_ny=\bar y\one_n\) (\(\bar y=\frac1n\one'y\), \lec{1}, \lit{Example~16}); \(\one_n=X_1\one_g\).
+\lit{Proposition~15}), \(\bar J_ny=\bar y\one_n\) (\(\bar y=\frac1n\one'y\), \lec{1}, \lit{Proposition~16}); \(\one_n=X_1\one_g\).
 \begin{board}[\(\rank X_1=g\) (\lec{11}, \lit{Theorem~6}(a)), so \(H=X_1(X_1'X_1)^{-1}X_1'\) and \(M=I_n-H\) have \(H'=H=H^2\),
 \(HX_1=X_1\), \(HM=0\), \(\tr H=g\), \(Hy=\hat y\) (\lec{11}, \lit{Theorems~2}(b), \lit{10}, design \(X_1\)); \(A=H-\bar J_n\):]
 \boardtop
@@ -621,11 +627,11 @@ In Example~\ref{h-exm-estimable}, assume the normal linear model. Test \(H_0\col
 \(\alpha\).
 \end{example}
 \textit{Solution.}
-\begin{board}[Group means \(6,4,2\) (\lec{11}, \lit{Example~7}); \(e=(-1,1,0,-1,1,0)'\), \(\mathrm{SSE}=4\) (\lec{11},
-\lit{Example~11}); Theorem~\ref{h-thm-oneway-anova}:]
+\begin{board}[Theorem~\ref{h-thm-oneway-anova}; \(y=(5,7,6,3,5,2)'\), groups \(\{1,2,3\}\), \(\{4,5\}\), \(\{6\}\):]
 \boardtop
 \begin{align*}
-\bar y&=28/6=14/3;\quad\mathrm{SSE}=4,\ r=\rank X=3,\ s^2=4/3\\
+\bar y_1&=\tfrac{5+7+6}3=6,\quad\bar y_2=\tfrac{3+5}2=4,\quad\bar y_3=2,\quad\bar y=\tfrac{28}6=\tfrac{14}3\\
+\mathrm{SSE}&=(1+1+0)+(1+1)+0=4,\quad r=\rank X=3\ \text{(\lec{11}, \lit{Theorem~6}(b))},\quad s^2=4/3\\
 \mathrm{SSR}&=3\Bigl(6-\frac{14}3\Bigr)^2+2\Bigl(4-\frac{14}3\Bigr)^2+\Bigl(2-\frac{14}3\Bigr)^2=\frac{48+8+64}9=\frac{40}3,
 \qquad\mathrm{SST}=\frac{40}3+4=\frac{52}3
 \end{align*}
@@ -646,8 +652,9 @@ F&=\frac{(40/3)/2}{4/3}=5,\ \text{with }2\text{ and }3\text{ degrees of freedom:
 \end{array}
 \]
 \begin{board}[The same \(F\) by Theorem~\ref{h-thm-f}(a) in the design \(X\) (\(r=3\)): \(H_0\) is \(K\beta=0\), testable
-(the criterion of Example~\ref{h-exm-estimable} for the rows); \(G\), \(\beta^0=(0,6,4,2)'\) as in
-Example~\ref{h-exm-solution}; the rows of \(K\) are independent \(\iff\) \(\rank K=2\) (\lec{4}, \lit{Theorem~12}(c));
+(each row \(\perp(-1,1,1,1)'\), Theorem~\ref{h-thm-estimable}(a)); \(G=\diag(0,\frac13,\frac12,1)\) (\lec{11},
+\lit{Theorem~9}: \(\diag(\frac13,\frac12,1)\) is the inverse of the submatrix \(\diag(3,2,1)\) of \(X'X\) in the rows and
+columns \(2,3,4\), and \(\rank(X'X)=r=3\), \lec{4}, \lit{Theorem~16}(b)), \(\beta^0=GX'y=(0,6,4,2)'\); the rows of \(K\) are independent \(\iff\) \(\rank K=2\) (\lec{4}, \lit{Theorem~12}(c));
 \(V^{-1}\) by \lec{2}, \lit{Proposition~17}:]
 \boardtop
 \begin{align*}

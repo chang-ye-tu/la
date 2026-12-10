@@ -286,7 +286,7 @@ Let \(\one=\one_n=(1,\dots,1)'\), \(\bar J_n=\frac1n\one\one'\), \(C_n=I_n-\bar 
 (Theorem~\ref{h-thm-projection-matrix}(a)). By \lec{6}, \lit{Theorem~5}(a) (\(y\perp\Span\{\one\}\iff\one'y=0\)),
 \(W_0=\Span\{\one\}^\perp\); so \(P_{W_0}=I_n-\bar J_n=C_n\), and \(\rank C_n=\tr C_n=n-n\cdot\frac1n=n-1\)
 (Theorem~\ref{h-thm-projection-matrix}(b); \lec{1}, \lit{Definition~9}, \lit{Theorem~10}(a)). The projection of \(y\) onto the
-constant vectors \(\Span\{\one\}\) is \(\bar J_ny=\bar y\one\) (\(\bar y=\frac1n\one'y\), \lec{1}, \lit{Example~16}); so
+constant vectors \(\Span\{\one\}\) is \(\bar J_ny=\bar y\one\) (\(\bar y=\frac1n\one'y\), \lec{1}, \lit{Proposition~16}); so
 (Theorem~\ref{h-thm-complement})
 \(\sum_i(y_i-c)^2=\lVert y-c\one\rVert^2>\lVert y-\bar y\one\rVert^2=\sum_i(y_i-\bar y)^2\) for \(c\ne\bar y\).
 For \(y=(9,3,5,3)'\): \(\bar y=5\), \(C_4y=(4,-2,0,-2)'\), \(y=5\,\one_4+(4,-2,0,-2)'\) with
@@ -618,8 +618,8 @@ A^2=A&\implies\lambda x=Ax=A^2x=\lambda Ax=\lambda^2x&&\text{(\lec{1}, \lit{Theo
 \nopagebreak
 \end{proof}
 So a projection matrix \(P_W\) (symmetric and idempotent, Theorem~\ref{h-thm-projection-matrix}(b)) has the
-eigenvalues \(1\) (\(\dim W\) times) and \(0\) (\(n-\dim W\) times): \(C_n\) has \(1\) (\(n-1\) times) and \(0\) (once)
-by Example~\ref{h-exm-centering}, and \(P\) of Example~\ref{h-exm-projection} has \(1,1,1,0\), as
+eigenvalues \(1\) (\(\dim W\) times) and \(0\) (\(n-\dim W\) times). For instance \(P\) of
+Example~\ref{h-exm-projection}, with the diagonal entries \(\frac34,\frac34,\frac34,\frac34\), has \(1,1,1,0\), as
 \(\tr P=\frac14(3+3+3+3)=3\).
 
 \subsection*{3. Quadratic forms}
@@ -705,18 +705,21 @@ In \lec{7}, \lit{Example~19} (\(A\in\R^{4\times3}\)), \(A'A\) has the eigenvalue
 \(0,1,3,4\): by Theorem~\ref{h-thm-eigen-criterion}(a), \(A'A\) is PD, and \(AA'\) is PSD but not PD.
 
 \begin{example}\label{h-exm-classify}
-Classify (a) \(q_A\) for \(A\) of Example~\ref{h-exm-spectral}; (b) \(C_n\) (\(n\geqslant2\)); (c) for each \(a\in\R\),
+Classify (a) \(q_A\) for \(A=\left(\begin{smallmatrix}11&2&6&6\\2&11&6&6\\6&6&11&2\\6&6&2&11\end{smallmatrix}\right)\),
+which has the eigenvalues \(25,9,9,1\) and \(Q'AQ=\diag(25,9,9,1)\) for an orthogonal \(Q\) (Example~\ref{h-exm-spectral});
+(b) \(C_n\) (\(n\geqslant2\)); (c) for each \(a\in\R\),
 \[
 q(x)=x_1^2+x_2^2+x_3^2+x_4^2+2a(x_1x_2+x_1x_3+x_2x_4+x_3x_4)
 \]
 \end{example}
-\textit{Solution.} (a) \(A\) of Example~\ref{h-exm-spectral} has the eigenvalues \(25,9,9,1\), all \(>0\): PD
-(Theorem~\ref{h-thm-eigen-criterion}(a)); with \(y=Q'x\), \(q_A(x)=25y_1^2+9y_2^2+9y_3^2+y_4^2\).
+\textit{Solution.} (a) The eigenvalues \(25,9,9,1\) are all \(>0\): PD (Theorem~\ref{h-thm-eigen-criterion}(a)); with
+\(y=Q'x\), \(q_A(x)=25y_1^2+9y_2^2+9y_3^2+y_4^2\).
 
-(b) \(C_n\) has the eigenvalues \(1\) (\(n-1\) times) and \(0\) (after Theorem~\ref{h-thm-idempotent-eigen}): PSD, not
-PD (Theorem~\ref{h-thm-eigen-criterion}(a)). By Theorem~\ref{h-thm-projection-matrix}(b) (\(C_n=P_{W_0}\),
-Example~\ref{h-exm-centering}) and \(C_ny=y-\bar y\one\) (\lec{1}, \lit{Example~16}),
-\(\sum_i(y_i-\bar y)^2=\lVert C_ny\rVert^2=y'C_ny\geqslant0\), with \(0\) only for constant \(y=\bar y\one\).
+(b) \(C_n'=C_n=C_n^2\) and \(\tr C_n=n-1\) (\lec{1}, \lit{Proposition~15}), so \(C_n\) has the eigenvalues \(1\)
+(\(n-1\) times) and \(0\) (once) (Theorem~\ref{h-thm-idempotent-eigen}): PSD, not PD
+(Theorem~\ref{h-thm-eigen-criterion}(a)). With \(C_ny=y-\bar y\one\) (\lec{1}, \lit{Proposition~16}),
+\(\sum_i(y_i-\bar y)^2=\lVert C_ny\rVert^2=y'C_n'C_ny=y'C_ny\geqslant0\), with \(0\) only for \(C_ny=0\), that is, for
+constant \(y=\bar y\one\).
 
 \begin{board}[(c) The matrix of \(q\) (Definition~\ref{h-def-quadratic-form}); \(p_A\): \(R_2\leftarrow R_2-R_3\), take \(t-1\)
 out of row \(2\) (\lec{5}, \lit{Theorem~8}(a),(b)); \(\col_3\leftarrow\col_3+\col_2\), expand along row \(2\) (\lec{5},

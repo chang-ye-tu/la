@@ -371,7 +371,7 @@ space} of \(A\) are
 \]
 The columns of \(A\) span \(\mathcal C(A)\) (\(Ax=x_1a_1+\dots+x_na_n\), \lec{1}, \lit{Theorem~4}(b)), the rows of
 \(A\) span \(\mathcal R(A)\) (\(y'A=y_1\row_1(A)+\dots+y_m\row_m(A)\), \lec{1}, \lit{Theorem~4}(c)), and
-\(y\in\mathcal N(A')\iff y'A=0\) (\((A'y)'=y'A\), \lec{1}, \lit{Theorem~8}). All four are subspaces (\lec{3}, \lit{Theorem~7}: a span is a subspace; \lec{3}, \lit{Example~5}(b):
+\(y\in\mathcal N(A')\iff y'A=0\) (\((A'y)'=y'A\), \lec{1}, \lit{Theorem~8}). All four are subspaces (\lec{3}, \lit{Theorem~7}: a span is a subspace; \lec{3}, \lit{Proposition~5}(b):
 \(\{x:Ax=0\}\) is a subspace).
 \end{definition}
 Let \(R\) be an RREF of \(A\), with \(r\) nonzero rows, pivot columns \(k_1<\dots<k_r\) and \textbf{free columns}
@@ -592,23 +592,29 @@ Theorem~\ref{b4.8}, \(r=\rank A\), and \(b\in\R^m\).
 No condition if \(r=m\).
 
 \begin{example}\label{b4.30}
-For \(A\) of Example~\ref{b4.9}, when is \(Ax=(1,t,4)'\) consistent? Find all its solutions then.
+Let \(A=\left(\begin{smallmatrix}1&2&1&3\\1&3&0&5\\2&5&1&8\end{smallmatrix}\right)\). Row operations take \([A\mid I_3]\) to
+\([R\mid P]\), \(R=\left(\begin{smallmatrix}1&0&3&-1\\0&1&-1&2\\0&0&0&0\end{smallmatrix}\right)\) in RREF,
+\(P=\left(\begin{smallmatrix}3&-2&0\\-1&1&0\\-1&-1&1\end{smallmatrix}\right)\) (Example~\ref{b4.9}). When is
+\(Ax=(1,t,4)'\) consistent? Find all its solutions then.
 \end{example}
 \textit{Solution.}
-\begin{board}[Example~\ref{b4.9}: \(r=2\), \(\row_3(P)=(-1,-1,1)\); the equations of \(\mathcal C(A)\):]
+\begin{board}[The equations of \(\mathcal C(A)\) (\(m=3\), \(r=2\) nonzero rows of \(R\)): the same operations take
+\([A\mid b]\) to \([R\mid Pb]\), and \(Ax=b\) is consistent \(\iff\) \((Pb)_3=\row_3(P)\,b=0\) (\lec{1}, \lit{Theorem~4}(d)):]
 \boardtop
 \begin{align*}
-&b\in\mathcal C(A)\iff-b_1-b_2+b_3=0\quad(\text{the coefficients of }\row_3(A)=\row_1(A)+\row_2(A))\\
+&Ax=b\text{ consistent}\iff(Pb)_3=-b_1-b_2+b_3=0\\
 &b=(1,t,4)':\ -1-t+4=0\iff t=3
 \end{align*}
 \end{board}
 \begin{board}[\(t=3\), \(b=(1,3,4)'\); \(Ax=b\iff Rx=Pb\) (\lec{2}, \lit{Theorem~3}(b)); all solutions \(x_p+z\),
-\(z\in\mathcal N(A)\) (\lec{2}, \lit{Theorem~22}(a)), and Theorem~\ref{b4.8}(c):]
+\(z\in\mathcal N(A)\) (\lec{2}, \lit{Theorem~22}(a)); the special solutions of \(Rx=0\), a basis of \(\mathcal N(A)\)
+(Theorem~\ref{b4.8}(c)):]
 \boardtop
 \begin{align*}
 &Pb=(3-6,\ -1+3,\ -1-3+4)'=(-3,2,0)'\\
 &Rx=Pb:\ x_1+3x_3-x_4=-3,\ x_2-x_3+2x_4=2;\quad x_3=x_4=0:\ x_p=(-3,2,0,0)'\\
-&\text{all solutions: }x_p+c_1s_1+c_2s_2\ (c_1,c_2\in\R);\quad\text{not unique: }\rank A=2<4\ \text{(Corollary~\ref{b4.14}(b))}
+&Rx=0:\ s_1=(-3,1,1,0)'\ (x_3=1,\ x_4=0),\quad s_2=(1,-2,0,1)'\ (x_3=0,\ x_4=1)\\
+&\text{all solutions: }x_p+c_1s_1+c_2s_2\ (c_1,c_2\in\R);\quad\text{not unique: }\rank A=r=2<4\ \text{(Corollary~\ref{b4.14}(b))}
 \end{align*}
 \end{board}
 Check: \(Ax_p=-3a_1+2a_2=(-3+4,\ -3+6,\ -6+10)'=(1,3,4)'\).

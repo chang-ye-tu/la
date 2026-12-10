@@ -249,7 +249,7 @@ of the first two lines; and \(e=y-X\hat\beta\perp\mathcal C(X)\), so \(e\in\math
 \begin{proposition}\label{h-prop-residuals}
 Let \(\hat\beta\) be a least-squares estimate, \(\hat y=X\hat\beta\), \(e=y-\hat y\).
 (a) \(X'e=0\). (b) If \(\one_n\in\mathcal C(X)\): \(\one'e=0\), so \(\hat y\) and \(y\) have the same mean \(\bar y\)
-(the mean of \(x\in\R^n\) is \(\bar x=\frac1n\one'x\), \lec{1}, \lit{Example~16}).
+(the mean of \(x\in\R^n\) is \(\bar x=\frac1n\one'x\), \lec{1}, \lit{Proposition~16}).
 (c) \(\hat y'e=0\).
 \end{proposition}
 \begin{proof}
@@ -488,11 +488,12 @@ subspace \(W\):]
 \end{proof}
 
 \begin{example}\label{h-exm-ginverse}
-In Example~\ref{h-exm-oneway}, find a g-inverse \(G\) of \(X'X\) by Theorem~\ref{h-thm-submatrix}, \(\beta^0=GX'y\) and
-SSE.
+In Example~\ref{h-exm-oneway}, with \(y=(5,7,6,3,5,2)'\),
+\(X'X=\left(\begin{smallmatrix}6&3&2&1\\3&3&0&0\\2&0&2&0\\1&0&0&1\end{smallmatrix}\right)\) and \(X'y=(28,18,8,2)'\), find a
+g-inverse \(G\) of \(X'X\) by Theorem~\ref{h-thm-submatrix}, \(\beta^0=GX'y\) and SSE.
 \end{example}
 \textit{Solution.}
-\begin{board}[\(\rank(X'X)=\rank X=3\) (\lec{4}, \lit{Theorem~16}(b)); rows and columns \(2,3,4\) of \(X'X\) give
+\begin{board}[\(\rank(X'X)=\rank X=3\) (Theorem~\ref{h-thm-oneway}(b), \(g=3\); \lec{4}, \lit{Theorem~16}(b)); rows and columns \(2,3,4\) of \(X'X\) give
 \(A_*=\diag(3,2,1)\), \(A_*^{-1}=\diag(\frac13,\frac12,1)\) (\lec{1}, \lit{Proposition~13}(b); \lec{2}, \lit{Theorem~15}):]
 \boardtop
 \begin{align*}
@@ -500,9 +501,10 @@ G&=\diag(0,\tfrac13,\tfrac12,1)&&\text{(Theorem~\ref{h-thm-submatrix})}\\
 \beta^0&=GX'y=(0,\ 18/3,\ 8/2,\ 2)'=(0,6,4,2)'&&\text{(Theorem~\ref{h-thm-hat}(a))}\\
 \beta^0&\text{ is a least-squares estimate}&&\text{(Theorem~\ref{h-thm-ls}(a))}\\
 \mathrm{SSE}&=y'y-\beta^{0\prime}X'y=148-(0+108+32+4)=4&&\text{(Theorem~\ref{h-thm-hat}(e))}\\
+X\beta^0&=0\,\one_6+6d_1+4d_2+2d_3=(6,6,6,4,4,2)'&&\text{(\lec{1}, \lit{Theorem~4}(b))}\\
 e&=y-X\beta^0=(-1,1,0,-1,1,0)',\qquad e'e=4
 \end{align*}
-Here \(y'y=25+49+36+9+25+4=148\), and \(\beta^0\) is the solution with \(t=0\) in Example~\ref{h-exm-oneway}.
+Here \(y'y=25+49+36+9+25+4=148\).
 \end{board}
 
 \subsection*{3. The Gauss--Markov theorem}
@@ -567,8 +569,11 @@ LL'&=(X'X)^{-1}X'X(X'X)^{-1}+(X'X)^{-1}X'D'\\*
 \end{proof}
 
 \begin{example}\label{h-exm-blue}
-In Example~\ref{h-exm-ls}, under (A1)--(A4): show that \(c'y=\frac12(y_1-y_2)\) has \(\expc(c'y)=\beta_1\) for every
-\(\beta\), and compare its variance with that of the entry \(\hat\beta_1\) of the BLUE \(\hat\beta\).
+In Example~\ref{h-exm-ls}, with \(X=[\one_4\ (2,0,2,0)'\ (3,3,1,1)']\),
+\((X'X)^{-1}=\frac14\left(\begin{smallmatrix}6&-1&-2\\-1&1&0\\-2&0&1\end{smallmatrix}\right)\) and
+\((X'X)^{-1}X'=\frac14\left(\begin{smallmatrix}-2&0&2&4\\1&-1&1&-1\\1&1&-1&-1\end{smallmatrix}\right)\), under
+(A1)--(A4): show that \(c'y=\frac12(y_1-y_2)\) has \(\expc(c'y)=\beta_1\) for every \(\beta\), and compare its variance
+with that of the entry \(\hat\beta_1\) of the BLUE \(\hat\beta\).
 \end{example}
 \textit{Solution.}
 \begin{board}[\(x_1'=(1,2,3)\), \(x_2'=(1,0,3)\), \(c=\frac12(1,-1,0,0)'\), \(a=(0,1,0)'\); (A1), (A3), \lec{9},
@@ -585,7 +590,7 @@ u'X&=c'MX=0\\
 \var(c'y)-\var(\hat\beta_1)&=\frac{\sigma^2}2-\frac{\sigma^2}4=\sigma^2\lVert u\rVert^2=\sigma^2\cdot\tfrac4{16}
 \end{align*}
 \(\hat\beta_1\) is row \(2\) of \((X'X)^{-1}X'y\). For \(y=(9,3,5,3)'\) the two estimates are \(\frac12(9-3)=3\) and
-\(\hat\beta_1=2\).
+\(\hat\beta_1=\frac14(9-3+5-3)=2\).
 \end{board}
 
 \begin{proposition}\label{b13.21}
@@ -658,29 +663,30 @@ and \(\mathrm{SSR}=\lVert C_n\hat y\rVert^2\) (\(C_n=I_n-\frac1n\one\one'\), \le
 \end{theorem}
 \begin{proof}
 \(C_n'=C_n=C_n^2\), \(C_n\one=0\) (\lec{1}, \lit{Proposition~15}); \(C_nx=x-\bar x\one\) and
-\(\sum_i(x_i-\bar x)^2=x'x-n\bar x^2=x'C_nx\) for \(x\in\R^n\) (\lec{1}, \lit{Example~16}).
+\(\sum_i(x_i-\bar x)^2=x'x-n\bar x^2=x'C_nx\) for \(x\in\R^n\) (\lec{1}, \lit{Proposition~16}).
 \begin{board}[\(\hat y\) and \(y\) have the mean \(\bar y\), \(\one'e=0\) (Proposition~\ref{h-prop-residuals}(b)):]
 \boardtop
 \begin{align*}
-\mathrm{SST}&=\lVert C_ny\rVert^2=y'C_ny,\qquad\mathrm{SSR}=\lVert C_n\hat y\rVert^2&&\text{(\lec{1}, \lit{Proposition~15}, \lit{Example~16})}\\
+\mathrm{SST}&=\lVert C_ny\rVert^2=y'C_ny,\qquad\mathrm{SSR}=\lVert C_n\hat y\rVert^2&&\text{(\lec{1}, \lit{Propositions~15}, \lit{16})}\\
 C_ny&=C_n\hat y+C_ne=C_n\hat y+e&&(C_ne=e-\bar e\one=e)\\
 (C_n\hat y)'e&=\hat y'C_ne=\hat y'e=0&&\text{(Proposition~\ref{h-prop-residuals}(c))}\\
 \mathrm{SST}&=\lVert C_n\hat y\rVert^2+\lVert e\rVert^2=\mathrm{SSR}+\mathrm{SSE}&&\text{(\lec{6}, \lit{Theorem~2}: Pythagoras)}\\
 \mathrm{SST}>0&\implies R^2=1-\mathrm{SSE}/\mathrm{SST},\quad0\leqslant\mathrm{SSR}\leqslant\mathrm{SST}&&(\mathrm{SSE}\geqslant0)\\
-y'y&=n\bar y^2+\mathrm{SST}=n\bar y^2+\mathrm{SSR}+\mathrm{SSE}&&\text{(\lec{1}, \lit{Example~16})}
+y'y&=n\bar y^2+\mathrm{SST}=n\bar y^2+\mathrm{SSR}+\mathrm{SSE}&&\text{(\lec{1}, \lit{Proposition~16})}
 \end{align*}
 \end{board}
 \nopagebreak
 \end{proof}
 
 \begin{example}\label{h-exm-anova}
-In Example~\ref{h-exm-ls} (\(\one_4\) is a column of \(X\)), find SST, SSR, SSE, \(R^2\) and the partition of \(y'y\).
+In Example~\ref{h-exm-ls}, with \(y=(9,3,5,3)'\), the fitted values \(\hat y=(8,4,6,2)'\) and \(\one_4\) a column of
+\(X\), find SST, SSR, SSE, \(R^2\) and the partition of \(y'y\).
 \end{example}
 \textit{Solution.}
-\begin{board}[\(\bar y=\frac14(9+3+5+3)=5\), \(\hat y=(8,4,6,2)'\) (Example~\ref{h-exm-ls}); Theorem~\ref{h-thm-anova}:]
+\begin{board}[\(\bar y=\frac14(9+3+5+3)=5\), the mean of \(\hat y\) is \(\frac14(8+4+6+2)=5\); \(C_4x=x-\bar x\one\) (\lec{1}, \lit{Proposition~16}); Theorem~\ref{h-thm-anova}:]
 \boardtop
 \begin{align*}
-C_4y&=(4,-2,0,-2)',\qquad C_4\hat y=(3,-1,1,-3)',\qquad e=(1,-1,-1,1)',\qquad C_4y=C_4\hat y+e\\
+C_4y&=(4,-2,0,-2)',\qquad C_4\hat y=(3,-1,1,-3)',\qquad e=y-\hat y=(1,-1,-1,1)',\qquad C_4y=C_4\hat y+e\\
 \mathrm{SST}&=16+4+0+4=24,\quad\mathrm{SSR}=9+1+1+9=20,\quad\mathrm{SSE}=4:\quad24=20+4,\quad R^2=\tfrac{20}{24}=\tfrac56\\
 y'y&=81+9+25+9=124=4\cdot25+20+4=100+20+4
 \end{align*}

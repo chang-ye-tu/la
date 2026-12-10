@@ -475,7 +475,9 @@ Check \(R=Q'A\): for instance \(r_{23}=q_2'a_3=\frac13(4-3+8+0)=3\).
 \end{board}
 
 \begin{example}\label{b6.18}
-Extend the orthonormal columns \(q_1,q_2,q_3\) of \(Q\) in Example~\ref{b6.17} to an orthonormal basis of \(\R^4\).
+Extend the orthonormal columns \(q_j=\frac13b_j\) of
+\(Q=\frac13\left(\begin{smallmatrix}1&2&-2\\2&-1&0\\0&2&2\\2&0&1\end{smallmatrix}\right)=\frac13[b_1\ b_2\ b_3]\)
+(Example~\ref{b6.17}) to an orthonormal basis of \(\R^4\).
 \end{example}
 \textit{Solution.} We need a unit vector \(q_4\perp q_1,q_2,q_3\) (Definition~\ref{b6.12}): \(q_4=v/\lVert v\rVert\) with
 \(v\ne0\), \(b_1'v=b_2'v=b_3'v=0\), that is, \(v\in\mathcal N([b_1\ b_2\ b_3]')\) (Theorem~\ref{b6.6}(a)).
@@ -489,9 +491,10 @@ Extend the orthonormal columns \(q_1,q_2,q_3\) of \(Q\) in Example~\ref{b6.17} t
 [Q\ q_4]=\frac13\begin{pmatrix}1&2&-2&0\\2&-1&0&2\\0&2&2&1\\2&0&1&-2\end{pmatrix}
 \end{align*}
 \end{board}
-\([Q\ q_4]\) is orthogonal (its columns are orthonormal, Definition~\ref{b6.12}). By Corollary~\ref{b6.15}(c), \(q_4\) alone is an orthonormal basis of
-\(\mathcal C(Q)^\perp=\mathcal C(A)^\perp\) (\(\mathcal C(Q)=\mathcal C(A)\) by Theorem~\ref{b6.14}), and
-\(QQ'+q_4q_4'=I_4\).
+\(q_1,\dots,q_4\) are orthonormal (Definition~\ref{b6.12}), so linearly independent (Theorem~\ref{b6.11}(b)). Four
+independent vectors of \(\R^4\) form a basis (\lec{4}, \lit{Theorem~5}(d), \(\dim\R^4=4\)): an orthonormal basis of
+\(\R^4\). \([Q\ q_4]\) is orthogonal (its columns are orthonormal, Definition~\ref{b6.12}). By Corollary~\ref{b6.15}(c), \(q_4\) alone is an orthonormal basis of
+\(\mathcal C(Q)^\perp\), and \(QQ'+q_4q_4'=I_4\).
 
 \subsection*{3. Orthogonal matrices}
 
@@ -543,7 +546,7 @@ K_4=\begin{pmatrix}1/2&1/2&1/2&1/2\\1/\sqrt2&-1/\sqrt2&0&0\\1/\sqrt6&1/\sqrt6&-2
 \]
 \begin{enumerate}
 \item Show that \(K_n\) is orthogonal.
-\item For \(y\in\R^n\) and its mean \(\bar y=\frac1n\one'y\) (\lec{1}, \lit{Example~16}), \(p_1'y=\sqrt n\,\bar y\), and for \(k\geqslant2\),
+\item For \(y\in\R^n\) and its mean \(\bar y=\frac1n\one'y\) (\lec{1}, \lit{Proposition~16}), \(p_1'y=\sqrt n\,\bar y\), and for \(k\geqslant2\),
 \(p_k'y=\bigl(y_1+\dots+y_{k-1}-(k-1)y_k\bigr)/\sqrt{k(k-1)}\) is a \textbf{contrast} (its coefficients add up to
 \(0\)). Show that \(\sum_{i=1}^n(y_i-\bar y)^2=\sum_{k=2}^n(p_k'y)^2\).
 \item Check (b) for \(n=4\), \(y=(5,3,1,7)'\).
@@ -566,7 +569,7 @@ p_1'y&=\tfrac1{\sqrt n}\one'y=\tfrac1{\sqrt n}\,n\bar y=\sqrt n\,\bar y\\
 \textstyle\sum_iy_i^2&=\lVert y\rVert^2=\lVert K_ny\rVert^2=\textstyle\sum_{k=1}^n(p_k'y)^2&&\text{(Definition~\ref{b6.1})}\\
 &=n\bar y^2+\textstyle\sum_{k=2}^n(p_k'y)^2&&((p_1'y)^2=n\bar y^2)\\
 \textstyle\sum_i(y_i-\bar y)^2&=\textstyle\sum_iy_i^2-n\bar y^2=\sum_{k=2}^n(p_k'y)^2
-&&\text{(\lec{1}, \lit{Example~16})}
+&&\text{(\lec{1}, \lit{Proposition~16})}
 \end{align*}
 \end{board}
 In matrix form: \(K_n'K_n=I_n\) reads \(p_1p_1'+\dots+p_np_n'=I_n\) (\lec{1}, \lit{Theorem~4}), and

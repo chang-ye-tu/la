@@ -520,12 +520,12 @@ C\one&=\one-\tfrac1n\one(\one'\one)=\one-\tfrac1n\,n\,\one=0&&\text{(Theorem~\re
 \nopagebreak
 \end{proof}
 
-\begin{example}\label{b1.16}
-Let \(x=(x_1,\dots,x_n)'\in\R^n\), \(\bar x=\frac1n\one'x\) (the \textbf{mean}) and \(C=C_n\). Show that
+\begin{proposition}\label{b1.16}
+Let \(x=(x_1,\dots,x_n)'\in\R^n\), \(\bar x=\frac1n\one'x\) (the \textbf{mean}) and \(C=C_n\). Then
 \(Cx=x-\bar x\one=(x_1-\bar x,\dots,x_n-\bar x)'\) (the \textbf{deviations} from the mean) and
 \(\sum_{i=1}^n(x_i-\bar x)^2=x'x-n\bar x^2=x'Cx\).
-\end{example}
-\textit{Solution.}
+\end{proposition}
+\begin{proof}
 \begin{board}[Deviations:]
 \boardtop
 \begin{align*}
@@ -543,6 +543,8 @@ x'Cx&=x'x-\tfrac1n(x'\one)(\one'x)=\textstyle\sum_ix_i^2-\tfrac1n(n\bar x)(n\bar
 \textstyle\sum_i(x_i-\bar x)^2&=x'x-n\bar x^2=x'Cx\qquad(x'x=\textstyle\sum_ix_i^2\text{; the two lines above})
 \end{align*}
 \end{board}
+\nopagebreak
+\end{proof}
 
 \begin{example}\label{b1.17}
 Four units (\(n=4\)) are measured on two variables (\(k=2\)):
@@ -554,7 +556,7 @@ With \(C=C_4\), find the \textbf{mean vector} \(\bar x=(\bar x_1,\bar x_2)'\) of
 \textbf{corrected sums of squares and products}.
 \end{example}
 \textit{Solution.}
-\begin{board}[Mean vector and \(CX_0\): Theorem~\ref{b1.4}(a) and Example~\ref{b1.16} for the columns:]
+\begin{board}[Mean vector and \(CX_0\): Theorem~\ref{b1.4}(a) and Proposition~\ref{b1.16} for the columns:]
 \boardtop
 \begin{align*}
 \one'X_0&=\bigl(\textstyle\sum_ix_{i1},\ \sum_ix_{i2}\bigr)=(4,\ 8)=4\bar x',\qquad\bar x=\tfrac14X_0'\one=(1,\ 2)'
