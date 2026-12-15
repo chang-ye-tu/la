@@ -8989,7 +8989,7 @@ T^{-1}=\left(\begin{array}{cc|ccc}1&-2&1&1&-1\\-1&3&-2&-1&0\\\hline0&0&1&-1&1\\0
 \]
 \end{example}
 
-\subsection*{Block elimination and the Schur complement}
+\subsection*{The Schur complement}
 
 \begin{proposition}[\citeat{abadir-magnus}{Exercises~5.6, 5.7}, \citeat{harville}{Lemma~8.5.2}]\label{r5b-prop-block-elementary}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{m\times p}\),
@@ -9002,7 +9002,7 @@ Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{m\times p}\),
 \[
 M\begin{pmatrix}I_p&H\\0&I_q\end{pmatrix}=\begin{pmatrix}A&B+AH\\C&D+CH\end{pmatrix}
 \]
-These \textbf{block elementary matrices} are invertible:
+These three factors are invertible:
 \(\left(\begin{smallmatrix}I_m&0\\V&I_n\end{smallmatrix}\right)^{-1}=\left(\begin{smallmatrix}I_m&0\\-V&I_n\end{smallmatrix}\right)\),
 \(\left(\begin{smallmatrix}I_m&F\\0&I_n\end{smallmatrix}\right)^{-1}=\left(\begin{smallmatrix}I_m&-F\\0&I_n\end{smallmatrix}\right)\)
 and
@@ -9023,11 +9023,6 @@ the sizes of \(C\) and \(D\).
 is \((0A+I_nC,\ 0B+I_nD)=(C,\ D)\).
 \item Third product: block column \(1\) is \((AI_p+B0,\ CI_p+D0)=(A,\ C)\), and block column \(2\)
 is \((AH+BI_q,\ CH+DI_q)=(B+AH,\ D+CH)\).
-\item Thus left multiplication by \(\left(\begin{smallmatrix}I&0\\V&I\end{smallmatrix}\right)\) adds
-\(V\) times the first block row to the second, the block analogue of the row operation
-\(R_2\leftarrow R_2+cR_1\) of Definition~\ref{r2-def-rowops}; right multiplication by
-\(\left(\begin{smallmatrix}I&H\\0&I\end{smallmatrix}\right)\) adds the first block column times
-\(H\) to the second.
 \item Inverses. By Theorem~\ref{r5b-thm-block}(c),
 \[
 \begin{aligned}
@@ -9042,6 +9037,11 @@ and likewise in the other order; so the two matrices of each product are inverse
 \end{itemize}
 \end{proof}
 
+Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{m\times p}\), \(B\in\R^{m\times q}\), \(C\in\R^{n\times p}\) and
+\(D\in\R^{n\times q}\). If \(A\) is invertible (so \(m=p\)), the matrix \(D-CA^{-1}B\in\R^{n\times q}\) is the
+\textbf{Schur complement} of \(A\) in \(M\); if \(D\) is invertible (so \(n=q\)), the matrix \(A-BD^{-1}C\in\R^{m\times p}\)
+is the \textbf{Schur complement} of \(D\) in \(M\).
+
 \begin{theorem}[\citeat{abadir-magnus}{Exercise~5.10}]\label{r5b-thm-schur}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\) invertible,
 \(B\in\R^{p\times q}\), \(C\in\R^{n\times p}\), \(D\in\R^{n\times q}\). Then
@@ -9053,8 +9053,7 @@ Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\) inver
 \]
 and hence
 \(\left(\begin{smallmatrix}I_p&0\\-CA^{-1}&I_n\end{smallmatrix}\right)M\left(\begin{smallmatrix}I_p&-A^{-1}B\\0&I_q\end{smallmatrix}\right)
-=\left(\begin{smallmatrix}A&0\\0&D-CA^{-1}B\end{smallmatrix}\right)\). The matrix
-\(D-CA^{-1}B\in\R^{n\times q}\) is the \textbf{Schur complement} of \(A\) in \(M\).
+=\left(\begin{smallmatrix}A&0\\0&D-CA^{-1}B\end{smallmatrix}\right)\).
 \end{theorem}
 Only \(A\) has to be square: \(B\), \(C\), \(D\) and \(M\) itself may be rectangular.
 \begin{proof}
@@ -9071,40 +9070,19 @@ identity of Proposition~\ref{r5b-prop-block-elementary} with \(C\) replaced by \
 =\left(\begin{smallmatrix}A&B-AA^{-1}B\\0&S-0\cdot A^{-1}B\end{smallmatrix}\right)=\left(\begin{smallmatrix}A&0\\0&S\end{smallmatrix}\right)\).\qedhere
 \end{itemize}
 \end{proof}
-In Theorem~\ref{r5b-thm-schur} the left factor adds \(-CA^{-1}\) times the first block row of \(M\) to
-the second, and the right factor adds the first block column times \(-A^{-1}B\) to the second
-(Proposition~\ref{r5b-prop-block-elementary}). When \(D\) is invertible, the matrix \(A-BD^{-1}C\) is
-likewise called the \textbf{Schur complement} of \(D\) in \(M\).
 
-Let \(R_1,R_2\) be the block rows of a matrix with row groups \((p,q)\). The \textbf{block row
-operations} are \(R_1\leftarrow XR_1\) and \(R_2\leftarrow YR_2\) with \(X\in\R^{p\times p}\) and
-\(Y\in\R^{q\times q}\) invertible, \(R_2\leftarrow R_2+VR_1\) with \(V\in\R^{q\times p}\), and
-\(R_1\leftarrow R_1+WR_2\) with \(W\in\R^{p\times q}\). They are the left multiplications by
-\(\diag(X,I_q)\), \(\diag(I_p,Y)\), \(\left(\begin{smallmatrix}I_p&0\\V&I_q\end{smallmatrix}\right)\) and
-\(\left(\begin{smallmatrix}I_p&W\\0&I_q\end{smallmatrix}\right)\) (Theorem~\ref{r5b-thm-block}(c) and
-Proposition~\ref{r5b-prop-block-elementary}), and these matrices are invertible
-(Propositions~\ref{r5b-prop-block-tri}(b) and~\ref{r5b-prop-block-elementary}). \textbf{Block
-elimination} applies the steps of Gauss--Jordan elimination (Definition~\ref{r2-def-gauss-jordan}) to
-the block rows of \([M\mid I]\), with the inverse of a pivot block in place of the reciprocal of a pivot
-entry: the first pivot is a diagonal block of \(M\), the second its Schur complement, and the result is
-\([I\mid M^{-1}]\), as in Corollary~\ref{r2-cor-computing-inverse}.
-
-\begin{corollary}[Block elimination; \citeat{abadir-magnus}{Exercise~5.10}, \citeat{harville}{\S8.5}]\label{r5b-cor-schur-inverse}
+\begin{corollary}[\citeat{abadir-magnus}{Exercise~5.10}, \citeat{harville}{\S8.5}]\label{r5b-cor-schur-inverse}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\), \(B\in\R^{p\times q}\),
 \(C\in\R^{q\times p}\) and \(D\in\R^{q\times q}\).
 \begin{enumerate}
-\item If \(A\) and its Schur complement \(S=D-CA^{-1}B\) are invertible, then \(M\) is invertible, the block
-row operations \(R_2\leftarrow R_2-CA^{-1}R_1\), then \(R_1\leftarrow A^{-1}R_1\) and \(R_2\leftarrow S^{-1}R_2\),
-then \(R_1\leftarrow R_1-A^{-1}BR_2\) take \([M\mid I_{p+q}]\) to \([I_{p+q}\mid M^{-1}]\),
+\item If \(A\) and its Schur complement \(S=D-CA^{-1}B\) are invertible, then \(M\) is invertible,
 \[
 M^{-1}=\begin{pmatrix}I_p&-A^{-1}B\\0&I_q\end{pmatrix}\begin{pmatrix}A^{-1}&0\\0&S^{-1}\end{pmatrix}
 \begin{pmatrix}I_p&0\\-CA^{-1}&I_q\end{pmatrix}
 \]
 and \(M=\left(\begin{smallmatrix}I_p&0\\CA^{-1}&I_q\end{smallmatrix}\right)\diag(A,S)
 \left(\begin{smallmatrix}I_p&A^{-1}B\\0&I_q\end{smallmatrix}\right)\).
-\item If \(D\) and its Schur complement \(F=A-BD^{-1}C\) are invertible, then \(M\) is invertible, the block
-row operations \(R_1\leftarrow R_1-BD^{-1}R_2\), then \(R_1\leftarrow F^{-1}R_1\) and \(R_2\leftarrow D^{-1}R_2\),
-then \(R_2\leftarrow R_2-D^{-1}CR_1\) take \([M\mid I_{p+q}]\) to \([I_{p+q}\mid M^{-1}]\),
+\item If \(D\) and its Schur complement \(F=A-BD^{-1}C\) are invertible, then \(M\) is invertible,
 \[
 M^{-1}=\begin{pmatrix}I_p&0\\-D^{-1}C&I_q\end{pmatrix}\begin{pmatrix}F^{-1}&0\\0&D^{-1}\end{pmatrix}
 \begin{pmatrix}I_p&-BD^{-1}\\0&I_q\end{pmatrix}
@@ -9117,38 +9095,37 @@ For \(p\ne q\) the blocks \(B\) and \(C\) are rectangular.
 \begin{proof}
 (a)
 \begin{itemize}
-\item The three steps are the left multiplications by
-\(E_1=\left(\begin{smallmatrix}I_p&0\\-CA^{-1}&I_q\end{smallmatrix}\right)\),
-\(E_2=\diag(I_p,S^{-1})\diag(A^{-1},I_q)=\diag(A^{-1},S^{-1})\) (Proposition~\ref{r5b-prop-block-tri}(b))
-and \(E_3=\left(\begin{smallmatrix}I_p&-A^{-1}B\\0&I_q\end{smallmatrix}\right)\).
-\item By Theorem~\ref{r5b-thm-schur} (with \(n=q\)),
-\(E_1M=\left(\begin{smallmatrix}A&B\\0&S\end{smallmatrix}\right)\). By the block product formula
-(Theorem~\ref{r5b-thm-block}(c)),
-\(E_2E_1M=\left(\begin{smallmatrix}A^{-1}A&A^{-1}B\\S^{-1}\cdot0&S^{-1}S\end{smallmatrix}\right)
-=\left(\begin{smallmatrix}I_p&A^{-1}B\\0&I_q\end{smallmatrix}\right)\). By
-Proposition~\ref{r5b-prop-block-elementary} (second identity, with upper right block \(-A^{-1}B\)),
-\(E_3E_2E_1M=\left(\begin{smallmatrix}I_p&A^{-1}B-A^{-1}B\\0&I_q\end{smallmatrix}\right)=I_{p+q}\).
-\item Put \(E=E_3E_2E_1\), the displayed product. Then \(EM=I_{p+q}\), so \(M\) is invertible with
-\(M^{-1}=E\) (Theorem~\ref{r2-thm-invertible}), and
-\(E[M\mid I_{p+q}]=[EM\mid E]=[I_{p+q}\mid M^{-1}]\) (Theorem~\ref{r1-thm-views}(a)).
-\item \(E_1^{-1}=\left(\begin{smallmatrix}I_p&0\\CA^{-1}&I_q\end{smallmatrix}\right)\) and
-\(E_3^{-1}=\left(\begin{smallmatrix}I_p&A^{-1}B\\0&I_q\end{smallmatrix}\right)\)
-(Proposition~\ref{r5b-prop-block-elementary}), and \(E_2^{-1}=\diag(A,S)\)
-(Proposition~\ref{r5b-prop-block-tri}(b)). So \(M=E^{-1}=E_1^{-1}E_2^{-1}E_3^{-1}\)
-(Theorem~\ref{r2-thm-inverse-props}(a),(b)).
+\item Put \(K_1=\left(\begin{smallmatrix}I_p&0\\-CA^{-1}&I_q\end{smallmatrix}\right)\) and
+\(K_3=\left(\begin{smallmatrix}I_p&-A^{-1}B\\0&I_q\end{smallmatrix}\right)\). By Theorem~\ref{r5b-thm-schur} (with \(n=q\)),
+\(K_1MK_3=\diag(A,S)\).
+\item \(K_1\) and \(K_3\) are invertible, with
+\(K_1^{-1}=\left(\begin{smallmatrix}I_p&0\\CA^{-1}&I_q\end{smallmatrix}\right)\) and
+\(K_3^{-1}=\left(\begin{smallmatrix}I_p&A^{-1}B\\0&I_q\end{smallmatrix}\right)\) (Proposition~\ref{r5b-prop-block-elementary}),
+and \(\diag(A,S)\) is invertible, with \(\diag(A,S)^{-1}=\diag(A^{-1},S^{-1})\) (Proposition~\ref{r5b-prop-block-tri}(b)).
+\item Multiplying \(K_1MK_3=\diag(A,S)\) by \(K_1^{-1}\) on the left and by \(K_3^{-1}\) on the right gives
+\(M=K_1^{-1}\diag(A,S)K_3^{-1}\), the factorization in (a).
+\item So \(M\) is a product of invertible matrices; by Theorem~\ref{r2-thm-inverse-props}(b), then (a), \(M\) is
+invertible and \(M^{-1}=(K_3^{-1})^{-1}\diag(A,S)^{-1}(K_1^{-1})^{-1}=K_3\diag(A^{-1},S^{-1})K_1\).
 \end{itemize}
-(b) The three steps are the left multiplications by
-\(G_1=\left(\begin{smallmatrix}I_p&-BD^{-1}\\0&I_q\end{smallmatrix}\right)\),
-\(G_2=\diag(F^{-1},D^{-1})\) (as in (a)) and \(G_3=\left(\begin{smallmatrix}I_p&0\\-D^{-1}C&I_q\end{smallmatrix}\right)\).
-By Proposition~\ref{r5b-prop-block-elementary} and Theorem~\ref{r5b-thm-block}(c),
+(b)
+\begin{itemize}
+\item Put \(G_1=\left(\begin{smallmatrix}I_p&-BD^{-1}\\0&I_q\end{smallmatrix}\right)\) and
+\(G_3=\left(\begin{smallmatrix}I_p&0\\-D^{-1}C&I_q\end{smallmatrix}\right)\). By
+Proposition~\ref{r5b-prop-block-elementary} (second identity, with \(-BD^{-1}\) as the upper right block of the left
+factor) and Theorem~\ref{r5b-thm-block}(c),
 \[
-G_1M=\begin{pmatrix}A-BD^{-1}C&B-BD^{-1}D\\C&D\end{pmatrix}=\begin{pmatrix}F&0\\C&D\end{pmatrix},\qquad
-G_2G_1M=\begin{pmatrix}I_p&0\\D^{-1}C&I_q\end{pmatrix}
+\begin{aligned}
+G_1M&=\begin{pmatrix}A-BD^{-1}C&B-BD^{-1}D\\C&D\end{pmatrix}=\begin{pmatrix}F&0\\C&D\end{pmatrix}\\
+G_1MG_3&=\begin{pmatrix}F&0\\C-DD^{-1}C&D\end{pmatrix}=\begin{pmatrix}F&0\\0&D\end{pmatrix}
+\end{aligned}
 \]
-and \(G_3G_2G_1M=I_{p+q}\), as \(G_3\) is the inverse of \(G_2G_1M\) (Proposition~\ref{r5b-prop-block-elementary}). The last two bullets of (a) apply to \(G=G_3G_2G_1\), the displayed
-product, with \(G_1^{-1}=\left(\begin{smallmatrix}I_p&BD^{-1}\\0&I_q\end{smallmatrix}\right)\),
-\(G_2^{-1}=\diag(F,D)\) and \(G_3^{-1}=\left(\begin{smallmatrix}I_p&0\\D^{-1}C&I_q\end{smallmatrix}\right)\)
-(Propositions~\ref{r5b-prop-block-elementary} and~\ref{r5b-prop-block-tri}(b)).
+\item \(G_1\) and \(G_3\) are invertible, with
+\(G_1^{-1}=\left(\begin{smallmatrix}I_p&BD^{-1}\\0&I_q\end{smallmatrix}\right)\) and
+\(G_3^{-1}=\left(\begin{smallmatrix}I_p&0\\D^{-1}C&I_q\end{smallmatrix}\right)\) (Proposition~\ref{r5b-prop-block-elementary}),
+and \(\diag(F,D)^{-1}=\diag(F^{-1},D^{-1})\) (Proposition~\ref{r5b-prop-block-tri}(b)).
+\item As in (a), \(M=G_1^{-1}\diag(F,D)G_3^{-1}\), and by Theorem~\ref{r2-thm-inverse-props}(b), then (a), \(M\) is
+invertible and \(M^{-1}=G_3\diag(F^{-1},D^{-1})G_1\).\qedhere
+\end{itemize}
 \end{proof}
 
 \begin{example}\label{r5b-exm-schur}
@@ -11023,8 +11000,8 @@ Theorem~\ref{r5d-thm-schur-rank}(b) with \(q=2\), \(\rank M=2+1=3\).
 
 (c)
 \begin{itemize}
-\item By Proposition~\ref{r5b-prop-block-elementary}, with \(-BD^{-1}\) in the upper right block of the block
-elementary matrix,
+\item By Proposition~\ref{r5b-prop-block-elementary} (second identity and the inverses, with \(-BD^{-1}\) as the
+upper right block of the left factor),
 \[
 L=\begin{pmatrix}I_2&-BD^{-1}\\0&I_2\end{pmatrix}\text{ is invertible, and}\quad
 LM=\begin{pmatrix}A-BD^{-1}C&B-BD^{-1}D\\C&D\end{pmatrix}=\begin{pmatrix}F&0\\C&D\end{pmatrix}
@@ -11348,8 +11325,7 @@ Let \(A,B,C,D\in\R^{n\times n}\) with \(A\) invertible and \(AC=CA\). Show that
 \end{problem}
 \begin{solution}
 \begin{itemize}
-\item Subtracting \(CA^{-1}\) times the first block row from the second turns the matrix into
-\(\left(\begin{smallmatrix}A&B\\0&D-CA^{-1}B\end{smallmatrix}\right)\) (Theorem~\ref{r5b-thm-schur}). By
+\item By
 Theorems~\ref{r5d-thm-schur-det}(a) and~\ref{r5d-thm-product}(b),
 \[
 \det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det A\cdot\det(D-CA^{-1}B)=\det\bigl(A(D-CA^{-1}B)\bigr)=\det(AD-ACA^{-1}B)
@@ -25002,7 +24978,7 @@ and let \(\Sigma_{11}\) be PD, hence invertible (Proposition~\ref{r8-prop-pd-bas
 \[
 \Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}
 \]
-be the Schur complement of \(\Sigma_{11}\) in \(\Sigma\) (Theorem~\ref{r5b-thm-schur}), and
+be the Schur complement of \(\Sigma_{11}\) in \(\Sigma\) (the paragraph before Theorem~\ref{r5b-thm-schur}), and
 \(m(a)=\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1)\) for \(a\in\R^p\).
 \begin{enumerate}
 \item \(\Sigma_{22\cdot1}\) is PSD, and \(w=z_2-m(z_1)\) is independent of \(z_1\), with \(w\sim N_q(0,\Sigma_{22\cdot1})\).
@@ -30505,9 +30481,8 @@ The relations \(y=X_1\hat\gamma+X_2\hat\delta+e\), \(X_1'e=0\) and \(X_2'e=0\) a
 \((X_2,\hat\delta)\) exchanged, so the same steps give the last statement.
 \end{proof}
 Here \(X_1'M_2X_1=X_1'X_1-X_1'X_2(X_2'X_2)^{-1}X_2'X_1\) is the Schur complement of \(X_2'X_2\) in
-\(X'X=\left(\begin{smallmatrix}X_1'X_1&X_1'X_2\\X_2'X_1&X_2'X_2\end{smallmatrix}\right)\) (the paragraph after
-Theorem~\ref{r5b-thm-schur}): solving the second block of the normal equations \(X'X\hat\beta=X'y\) for \(\hat\delta\) and
-substituting it into the first is block elimination. The vectors \(M_2y\) and \(M_2X_1\) are the residuals of \(y\) and of
+\(X'X=\left(\begin{smallmatrix}X_1'X_1&X_1'X_2\\X_2'X_1&X_2'X_2\end{smallmatrix}\right)\) (the paragraph before
+Theorem~\ref{r5b-thm-schur}). The vectors \(M_2y\) and \(M_2X_1\) are the residuals of \(y\) and of
 the columns of \(X_1\) after the least-squares fit on \(X_2\) (Theorem~\ref{r10-thm-least-squares}(c)); so, by (b), \(\hat\gamma\) measures the effect of
 \(X_1\) on \(y\) after both are adjusted for \(X_2\)~\citeat{tu-clm}{Remark~8.5}.
 
@@ -30678,7 +30653,7 @@ Then for all \(a\in\R\) and \(b\in\R^k\),
 So the \textbf{mean squared prediction error} \(\expc(y-a-b'x)^2\) is smallest exactly for \(a=a^*\), \(b=b^*\), with
 minimum \(\sigma_{yy}-\sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}\): the Schur complement of \(\Sigma_{xx}\) in
 \(\var\bigl((x',y)'\bigr)=\left(\begin{smallmatrix}\Sigma_{xx}&\sigma_{xy}\\\sigma_{yx}&\sigma_{yy}\end{smallmatrix}\right)\)
-(Theorem~\ref{r5b-thm-schur}). The random variable \(a^*+b^{*\prime}x\) is the \textbf{best linear
+(the paragraph before Theorem~\ref{r5b-thm-schur}). The random variable \(a^*+b^{*\prime}x\) is the \textbf{best linear
 predictor} of \(y\) from \(x\), and the prediction error \(u=y-a^*-b^{*\prime}x\) has mean \(0\) and is
 uncorrelated with \(x\).
 \end{theorem}
@@ -31215,7 +31190,7 @@ reordered, and \(\hat\gamma\) is the coefficient of \(x_3\).
 \item Use Theorem~\ref{r11-thm-fwl} to find \(\hat\gamma\) and the residual vector \(e\) of the least-squares fit of \(y\) on
 \(X\), and check that \(X'e=0\).
 \item Check that \(X_1'M_2X_1=X_1'X_1-X_1'X_2(X_2'X_2)^{-1}X_2'X_1\), the Schur complement of \(X_2'X_2\) in \(X'X\)
-(Theorem~\ref{r5b-thm-schur}, with the blocks of \(X'X\) in the order \(X_2\), \(X_1\)).
+(the paragraph before Theorem~\ref{r5b-thm-schur}).
 \end{enumerate}
 \end{exercise}
 \begin{solution}

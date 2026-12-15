@@ -204,11 +204,16 @@ For \(r=s=t=2\):
 \(\diag(A_1,\dots,A_r)\) has the square diagonal blocks \(A_i\) and zero blocks elsewhere; by (c), with the same groups,
 \(\diag(A_1,\dots,A_r)\diag(B_1,\dots,B_r)=\diag(A_1B_1,\dots,A_rB_r)\) (only \(j=i=k\) gives a nonzero term).
 
-\subsection*{2. Block elimination and the Schur complement}
+\subsection*{2. The Schur complement}
+
+Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{m\times p}\), \(B\in\R^{m\times q}\), \(C\in\R^{n\times p}\) and
+\(D\in\R^{n\times q}\). If \(A\) is invertible (so \(m=p\)), the matrix \(D-CA^{-1}B\in\R^{n\times q}\) is the
+\textbf{Schur complement} of \(A\) in \(M\); if \(D\) is invertible (so \(n=q\)), the matrix \(A-BD^{-1}C\in\R^{m\times p}\)
+is the \textbf{Schur complement} of \(D\) in \(M\).
 
 \begin{theorem}\label{b5.9}\label{b5.8}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\) invertible, \(B\in\R^{p\times q}\),
-\(C\in\R^{n\times p}\), \(D\in\R^{n\times q}\), and \(S=D-CA^{-1}B\in\R^{n\times q}\), the \textbf{Schur complement} of
+\(C\in\R^{n\times p}\), \(D\in\R^{n\times q}\), and \(S=D-CA^{-1}B\in\R^{n\times q}\), the Schur complement of
 \(A\) in \(M\). Then
 \[
 \begin{pmatrix}I_p&0\\-CA^{-1}&I_n\end{pmatrix}M=\begin{pmatrix}A&B\\0&S\end{pmatrix},\qquad
@@ -216,22 +221,26 @@ M\begin{pmatrix}I_p&-A^{-1}B\\0&I_q\end{pmatrix}=\begin{pmatrix}A&0\\C&S\end{pma
 \]
 \end{theorem}
 \begin{proof}
-\begin{board}[Left factor: column groups \((p,n)\), the row groups of \(M\) (Theorem~\ref{b5.3}(c); \lec{1},
-\lit{Theorem~3}(a)):]
-\[
-\begin{pmatrix}I_p&0\\-CA^{-1}&I_n\end{pmatrix}M
-=\begin{pmatrix}I_pA+0C&I_pB+0D\\-CA^{-1}A+I_nC&-CA^{-1}B+I_nD\end{pmatrix}=\begin{pmatrix}A&B\\0&D-CA^{-1}B\end{pmatrix}
-\]
+\begin{board}[Left factor with a block \(H\in\R^{n\times p}\): column groups \((p,n)\), the row groups of \(M\)
+(Theorem~\ref{b5.3}(c); \lec{1}, \lit{Theorem~3}(a)); then \(H=-CA^{-1}\):]
+\boardtop
+\begin{align*}
+\begin{pmatrix}I_p&0\\H&I_n\end{pmatrix}M&=\begin{pmatrix}I_pA+0C&I_pB+0D\\HA+I_nC&HB+I_nD\end{pmatrix}
+=\begin{pmatrix}A&B\\C+HA&D+HB\end{pmatrix}\\
+C+HA&=C-CA^{-1}A=0,\qquad D+HB=D-CA^{-1}B=S
+\end{align*}
 \end{board}
-\begin{board}[Right factor: row groups \((p,q)\), the column groups of \(M\) (Theorem~\ref{b5.3}(c)):]
-\[
-M\begin{pmatrix}I_p&-A^{-1}B\\0&I_q\end{pmatrix}
-=\begin{pmatrix}AI_p+B0&-AA^{-1}B+BI_q\\CI_p+D0&-CA^{-1}B+DI_q\end{pmatrix}=\begin{pmatrix}A&0\\C&D-CA^{-1}B\end{pmatrix}
-\]
+\begin{board}[Right factor with a block \(H\in\R^{p\times q}\): row groups \((p,q)\), the column groups of \(M\)
+(Theorem~\ref{b5.3}(c)); then \(H=-A^{-1}B\):]
+\boardtop
+\begin{align*}
+M\begin{pmatrix}I_p&H\\0&I_q\end{pmatrix}&=\begin{pmatrix}AI_p+B0&AH+BI_q\\CI_p+D0&CH+DI_q\end{pmatrix}
+=\begin{pmatrix}A&B+AH\\C&D+CH\end{pmatrix}\\
+B+AH&=B-AA^{-1}B=0,\qquad D+CH=D-CA^{-1}B=S
+\end{align*}
 \end{board}
 \nopagebreak
 \end{proof}
-When \(D\) is invertible, \(A-BD^{-1}C\) is likewise the \textbf{Schur complement} of \(D\) in \(M\).
 
 \begin{corollary}\label{b5.10}\label{b5.12}
 Let \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\) with \(A\in\R^{p\times p}\), \(D\in\R^{q\times q}\), and let \(A\) and
@@ -243,27 +252,30 @@ M^{-1}=\begin{pmatrix}I_p&-A^{-1}B\\0&I_q\end{pmatrix}\begin{pmatrix}A^{-1}&0\\0
 \]
 \end{corollary}
 \begin{proof}
-\begin{board}[\(K_3\), \(K_2\), \(K_1\): the three factors, from left to right; Theorem~\ref{b5.3}(c):]
+\begin{board}[\(K_1=\left(\begin{smallmatrix}I_p&0\\-CA^{-1}&I_q\end{smallmatrix}\right)\),
+\(K_3=\left(\begin{smallmatrix}I_p&-A^{-1}B\\0&I_q\end{smallmatrix}\right)\), the factors of Theorem~\ref{b5.9} (\(n=q\));
+Theorem~\ref{b5.3}(c) and the lines after it; \lec{1}, \lit{Theorem~3}(a); the inverses by \lec{2}, \lit{Theorem~15}:]
 \boardtop
 \begin{align*}
-K_1M&=\begin{pmatrix}A&B\\0&S\end{pmatrix},\quad
-K_2K_1M=\begin{pmatrix}A^{-1}A&A^{-1}B\\S^{-1}\cdot0&S^{-1}S\end{pmatrix}=\begin{pmatrix}I_p&A^{-1}B\\0&I_q\end{pmatrix}
-&&\text{(Theorem~\ref{b5.9}, \(n=q\))}\\
-K_3K_2K_1M&=\begin{pmatrix}I_p&A^{-1}B-A^{-1}B\\0&I_q\end{pmatrix}=I\implies M^{-1}=K_3K_2K_1
-&&\text{(\lec{2}, \lit{Theorem~15})}
+K_1MK_3&=\begin{pmatrix}A&B\\0&S\end{pmatrix}K_3=\begin{pmatrix}A&-AA^{-1}B+B\\0&S\end{pmatrix}=\begin{pmatrix}A&0\\0&S\end{pmatrix}
+\qquad\text{(Theorem~\ref{b5.9})}\\
+K_1\begin{pmatrix}I_p&0\\CA^{-1}&I_q\end{pmatrix}&=\begin{pmatrix}I_p&0\\-CA^{-1}+CA^{-1}&I_q\end{pmatrix}=I\implies K_1\text{ invertible}\\
+K_3\begin{pmatrix}I_p&A^{-1}B\\0&I_q\end{pmatrix}&=\begin{pmatrix}I_p&A^{-1}B-A^{-1}B\\0&I_q\end{pmatrix}=I\implies K_3\text{ invertible}\\
+\diag(A,S)\diag(A^{-1},S^{-1})&=\diag(I_p,I_q)=I\implies\diag(A,S)^{-1}=\diag(A^{-1},S^{-1})
 \end{align*}
 \end{board}
-\begin{board}[Multiplying out (Theorem~\ref{b5.3}(c)):]
-\[
-K_2K_1=\begin{pmatrix}A^{-1}&0\\-S^{-1}CA^{-1}&S^{-1}\end{pmatrix},\qquad
-K_3(K_2K_1)=\begin{pmatrix}A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\-S^{-1}CA^{-1}&S^{-1}\end{pmatrix}
-\]
+\begin{board}[\(M\) and \(M^{-1}\) (\lec{2}, \lit{Theorem~11}(a), (b)); multiplying out (Theorem~\ref{b5.3}(c)):]
+\boardtop
+\begin{align*}
+M&=K_1^{-1}(K_1MK_3)K_3^{-1}=K_1^{-1}\diag(A,S)K_3^{-1}\\
+M^{-1}&=(K_3^{-1})^{-1}\diag(A,S)^{-1}(K_1^{-1})^{-1}=K_3\diag(A^{-1},S^{-1})K_1\\
+K_3\diag(A^{-1},S^{-1})&=\begin{pmatrix}A^{-1}&-A^{-1}BS^{-1}\\0&S^{-1}\end{pmatrix}\\
+M^{-1}&=\begin{pmatrix}A^{-1}&-A^{-1}BS^{-1}\\0&S^{-1}\end{pmatrix}K_1
+=\begin{pmatrix}A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\-S^{-1}CA^{-1}&S^{-1}\end{pmatrix}
+\end{align*}
 \end{board}
 \nopagebreak
 \end{proof}
-On \([M\mid I]\) with block rows \(R_1,R_2\), left multiplication by \(K_1\), \(K_2\), \(K_3\) is the \textbf{block row
-operation} \(R_2\leftarrow R_2-CA^{-1}R_1\), then \(R_1\leftarrow A^{-1}R_1\) and \(R_2\leftarrow S^{-1}R_2\), then
-\(R_1\leftarrow R_1-A^{-1}BR_2\) (Theorem~\ref{b5.3}(c)); together they give \([I\mid M^{-1}]\): \textbf{block elimination}.
 
 \begin{example}\label{b5.11}
 Find the Schur complement \(S\) of \(A\), and \(M^{-1}\), for \(M\in\R^{5\times5}\) with groups \((2,3)\) for rows and
@@ -319,23 +331,30 @@ M^{-1}=\begin{pmatrix}F^{-1}&-F^{-1}BD^{-1}\\-D^{-1}CF^{-1}&D^{-1}+D^{-1}CF^{-1}
 \]
 \end{theorem}
 \begin{proof}
-\begin{board}[\(L_1=\left(\begin{smallmatrix}I_p&-BD^{-1}\\0&I_q\end{smallmatrix}\right)\),
-\(L_2=\left(\begin{smallmatrix}F^{-1}&0\\0&D^{-1}\end{smallmatrix}\right)\),
-\(L_3=\left(\begin{smallmatrix}I_p&0\\-D^{-1}C&I_q\end{smallmatrix}\right)\) (Theorem~\ref{b5.3}(c); \lec{1},
-\lit{Theorem~3}(a)):]
+\begin{board}[Left factor with a block \(H\in\R^{p\times q}\), then \(H=-BD^{-1}\); right factor with a block
+\(G\in\R^{q\times p}\), then \(G=-D^{-1}C\) (Theorem~\ref{b5.3}(c); \lec{1}, \lit{Theorem~3}(a)):]
 \boardtop
 \begin{align*}
-L_1M&=\begin{pmatrix}A-BD^{-1}C&B-BD^{-1}D\\C&D\end{pmatrix}=\begin{pmatrix}F&0\\C&D\end{pmatrix}\\
-L_2L_1M&=\begin{pmatrix}F^{-1}F&F^{-1}\cdot0\\D^{-1}C&D^{-1}D\end{pmatrix}=\begin{pmatrix}I_p&0\\D^{-1}C&I_q\end{pmatrix}\\
-L_3L_2L_1M&=\begin{pmatrix}I_p&0\\-D^{-1}C+D^{-1}C&I_q\end{pmatrix}=I\implies M^{-1}=L_3L_2L_1
-&&\text{(\lec{2}, \lit{Theorem~15})}
+\begin{pmatrix}I_p&H\\0&I_q\end{pmatrix}M&=\begin{pmatrix}A+HC&B+HD\\C&D\end{pmatrix},\qquad
+\begin{aligned}A+HC&=A-BD^{-1}C=F\\B+HD&=B-BD^{-1}D=0\end{aligned}\\
+\begin{pmatrix}F&0\\C&D\end{pmatrix}\begin{pmatrix}I_p&0\\G&I_q\end{pmatrix}&=\begin{pmatrix}F&0\\C+DG&D\end{pmatrix},\qquad
+C+DG=C-DD^{-1}C=0
 \end{align*}
 \end{board}
-\begin{board}[Multiplying out (Theorem~\ref{b5.3}(c)):]
-\[
-L_2L_1=\begin{pmatrix}F^{-1}&-F^{-1}BD^{-1}\\0&D^{-1}\end{pmatrix},\qquad
-L_3(L_2L_1)=\begin{pmatrix}F^{-1}&-F^{-1}BD^{-1}\\-D^{-1}CF^{-1}&D^{-1}+D^{-1}CF^{-1}BD^{-1}\end{pmatrix}
-\]
+\begin{board}[So \(L_1ML_3=\diag(F,D)\) for \(L_1=\left(\begin{smallmatrix}I_p&-BD^{-1}\\0&I_q\end{smallmatrix}\right)\),
+\(L_3=\left(\begin{smallmatrix}I_p&0\\-D^{-1}C&I_q\end{smallmatrix}\right)\); Theorem~\ref{b5.3}(c) and the lines after it;
+the inverses by \lec{2}, \lit{Theorem~15}; \(M\) and \(M^{-1}\) by \lec{2}, \lit{Theorem~11}(a), (b):]
+\boardtop
+\begin{align*}
+L_1\begin{pmatrix}I_p&BD^{-1}\\0&I_q\end{pmatrix}&=\begin{pmatrix}I_p&BD^{-1}-BD^{-1}\\0&I_q\end{pmatrix}=I\implies L_1\text{ invertible}\\
+L_3\begin{pmatrix}I_p&0\\D^{-1}C&I_q\end{pmatrix}&=\begin{pmatrix}I_p&0\\-D^{-1}C+D^{-1}C&I_q\end{pmatrix}=I\implies L_3\text{ invertible}\\
+\diag(F,D)\diag(F^{-1},D^{-1})&=\diag(I_p,I_q)=I\implies\diag(F,D)^{-1}=\diag(F^{-1},D^{-1})\\
+M&=L_1^{-1}(L_1ML_3)L_3^{-1}=L_1^{-1}\diag(F,D)L_3^{-1}\\
+M^{-1}&=(L_3^{-1})^{-1}\diag(F,D)^{-1}(L_1^{-1})^{-1}=L_3\diag(F^{-1},D^{-1})L_1\\
+L_3\diag(F^{-1},D^{-1})&=\begin{pmatrix}F^{-1}&0\\-D^{-1}CF^{-1}&D^{-1}\end{pmatrix}\\
+M^{-1}&=\begin{pmatrix}F^{-1}&0\\-D^{-1}CF^{-1}&D^{-1}\end{pmatrix}L_1
+=\begin{pmatrix}F^{-1}&-F^{-1}BD^{-1}\\-D^{-1}CF^{-1}&D^{-1}+D^{-1}CF^{-1}BD^{-1}\end{pmatrix}
+\end{align*}
 \end{board}
 \nopagebreak
 \end{proof}
@@ -735,8 +754,8 @@ A^{-1}u\bigl(1/(1+v'A^{-1}u)\bigr)v'A^{-1}=\frac1{1+v'A^{-1}u}A^{-1}uv'A^{-1}
 \end{proof}
 
 \bigskip
-\textbf{Practice.} The \bookex{5}{Exercises} and \bookpr{5}{Problems} of the textbook, \bookex{5}{Chapter~5}: block products and transposes, block
-elimination and the Schur complement, determinants by row reduction and by cofactor expansion, the product rule, the
+\textbf{Practice.} The \bookex{5}{Exercises} and \bookpr{5}{Problems} of the textbook, \bookex{5}{Chapter~5}: block products and transposes, the Schur
+complement, determinants by row reduction and by cofactor expansion, the product rule, the
 adjugate and Cramer's rule, determinants of block matrices, and the Sherman--Morrison--Woodbury formula.
 
 \end{document}
