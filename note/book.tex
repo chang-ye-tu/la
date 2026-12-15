@@ -24782,6 +24782,8 @@ Every function \(f\geqslant0\) with \(\int_{\R^n}f(x)\,\mathrm{d}x=1\) is the de
 \(\int_{\R^n}g(x)\,\mathrm{d}x=\lvert\det B\rvert\int_{\R^n}g(c+Bu)\,\mathrm{d}u\);
 \item (products) \(\int_{\R^n}g_1(u_1)\cdots g_n(u_n)\,\mathrm{d}u=\int_{\R}g_1(s)\,\mathrm{d}s\cdots\int_{\R}g_n(s)\,\mathrm{d}s\) for functions
 \(g_1,\dots,g_n\geqslant0\);
+\item (iterated integrals) for \(g\geqslant0\) on \(\R^{p+q}\), with \(g(a,b)\) its value at \((a',b')'\) (\(a\in\R^p\),
+\(b\in\R^q\)), and \(A\subseteq\R^p\): \(\int_{A\times\R^q}g(x)\,\mathrm{d}x=\int_A\bigl(\int_{\R^q}g(a,b)\,\mathrm{d}b\bigr)\,\mathrm{d}a\);
 \item \(\int_{\R}e^{-s^2/2}\,\mathrm{d}s=\sqrt{2\pi}\).
 \end{itemize}
 
@@ -24976,35 +24978,37 @@ the reason why Definition~\ref{r14-def-mvn} uses the MGF and not a density~\cite
 
 \begin{definition}[\citeat{casella-berger}{Definition~4.2.3, (4.6.4), (4.6.6)}]\label{r14-def-conditional}
 Let \((u',v')'\), with \(u\in\R^p\) and \(v\in\R^q\), have the density \(f\). Then \(u\) has the density
-\(f_u(a)=\int_{\R^q}f(a,b)\,\mathrm{d}b\) (\(a\in\R^p\)), the \textbf{marginal density}. For \(a\in\R^p\) with \(f_u(a)>0\), the function
+\(f_u(a)=\int_{\R^q}f(a,b)\,\mathrm{d}b\) (\(a\in\R^p\)), the \textbf{marginal density}: for \(A\subseteq\R^p\), \(\prb(u\in A)=\prb\bigl((u',v')'\in A\times\R^q\bigr)=\int_{A\times\R^q}f(x)\,\mathrm{d}x=\int_Af_u(a)\,\mathrm{d}a\) (iterated integrals). For \(a\in\R^p\) with \(f_u(a)>0\), the function
 \[
 f(b\mid a)=\frac{f(a,b)}{f_u(a)}\qquad(b\in\R^q)
 \]
 is a density on \(\R^q\) (it is \(\geqslant0\), with integral \(f_u(a)/f_u(a)=1\)), the \textbf{conditional density} of \(v\) given
-\(u=a\); the distribution with this density is the \textbf{conditional distribution} of \(v\) given \(u=a\).
+\(u=a\). The distribution with this density is the \textbf{conditional distribution} of \(v\) given \(u=a\). Under it, the
+probability \(\int_Ef(b\mid a)\,\mathrm{d}b\) of a set \(E\subseteq\R^q\) is the \textbf{conditional probability}
+\({\prb(v\in E\mid u=a)}\), and the mean vector and the covariance matrix are the \textbf{conditional mean} and the
+\textbf{conditional covariance matrix} (for \(q=1\), the \textbf{conditional variance}) of \(v\) given \(u=a\).
 \end{definition}
+For \(u\) and \(v\) with finitely many values and an \(a\) with \(\prb(u=a)>0\), the conditional probability
+\(\prb(B\mid A)=\prb(A\cap B)/\prb(A)\) with \(A=\{u=a\}\) and \(B=\{v=b\}\) is
+\({\prb(v=b\mid u=a)}={\prb(u=a,\ v=b)}/{\prb(u=a)}\)~\citeat{casella-berger}{Definitions~1.3.2, 4.2.1}. In
+Definition~\ref{r14-def-conditional}, \({\prb(u=a)}=\int_{\{a\}}f_u(x)\,\mathrm{d}x=0\) for every \(a\), so this quotient is not
+defined; the conditional density puts the densities \(f(a,b)\) and \(f_u(a)\) in the place of \({\prb(u=a,\ v=b)}\) and
+\({\prb(u=a)}\)~\citeat{casella-berger}{\S4.2}.
 
 \needspace{18\baselineskip}
-\begin{theorem}[\citeat{bapat}{\S8.1; Ch.~8, Exercise~13}, \citeat{searle-khuri}{\S10.4}, \citeat{casella-berger}{Example~4.5.8}]\label{r14-thm-mvn-conditional}
+\begin{theorem}[\citeat{bapat}{\S8.1; Ch.~8, Exercise~13}, \citeat{searle-khuri}{\S10.4}]\label{r14-thm-mvn-conditional}
 Let \(z\sim N_n(\mu,\Sigma)\) be partitioned as in Corollary~\ref{r14-cor-marginal}(a), with \(z_1\in\R^p\) and \(z_2\in\R^q\),
-and let \(\Sigma_{11}\) be PD. Put
+and let \(\Sigma_{11}\) be PD, hence invertible (Proposition~\ref{r8-prop-pd-basic}(c)). Let
 \[
 \Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}
 \]
-the Schur complement of \(\Sigma_{11}\) in \(\Sigma\) (Theorem~\ref{r5b-thm-schur}). Then the \textbf{conditional distribution of
-\(z_2\) given \(z_1\)} is
-\[
-N_q\bigl(\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1),\ \Sigma_{22\cdot1}\bigr)
-\]
-in the following sense.
+be the Schur complement of \(\Sigma_{11}\) in \(\Sigma\) (Theorem~\ref{r5b-thm-schur}), and
+\(m(a)=\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1)\) for \(a\in\R^p\).
 \begin{enumerate}
-\item \(\Sigma_{22\cdot1}\) is PSD, and \(w=z_2-\mu_2-\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)\) is independent of \(z_1\), with
-\(w\sim N_q(0,\Sigma_{22\cdot1})\). So \(z_2\) is the sum of \(\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)\), which is known once
-\(z_1\) is known, and of \(w\), whose distribution does not depend on \(z_1\).
+\item \(\Sigma_{22\cdot1}\) is PSD, and \(w=z_2-m(z_1)\) is independent of \(z_1\), with \(w\sim N_q(0,\Sigma_{22\cdot1})\).
 \item If \(\Sigma\) is PD, then \(\Sigma_{22\cdot1}\) is PD and is the inverse of the lower right \(q\times q\) block of \(\Sigma^{-1}\);
-\(z_1\) has the density of \(N_p(\mu_1,\Sigma_{11})\); and for every \(a\in\R^p\), the conditional density of \(z_2\) given
-\(z_1=a\) (Definition~\ref{r14-def-conditional}) is the density of
-\(N_q\bigl(\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1),\Sigma_{22\cdot1}\bigr)\).
+\(z_1\) has the density of \(N_p(\mu_1,\Sigma_{11})\); and for every \(a\in\R^p\), the conditional distribution of \(z_2\) given
+\(z_1=a\) (Definition~\ref{r14-def-conditional}) is \(N_q\bigl(m(a),\Sigma_{22\cdot1}\bigr)\).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -25014,7 +25018,7 @@ L=\begin{pmatrix}I_p&0\\-\Sigma_{21}\Sigma_{11}^{-1}&I_q\end{pmatrix},\qquad\tex
 L(z-\mu)=\begin{pmatrix}z_1-\mu_1\\w\end{pmatrix}
 \]
 by the block product. As \(\Sigma'=\Sigma\), \(\Sigma_{11}'=\Sigma_{11}\) and \(\Sigma_{21}'=\Sigma_{12}\) (Theorem~\ref{r5b-thm-block}(b)); \(\Sigma_{11}^{-1}\) is symmetric (Theorem~\ref{r2-thm-inverse-props}(c)), so
-\(L'=\left(\begin{smallmatrix}I_p&-\Sigma_{11}^{-1}\Sigma_{12}\\0&I_q\end{smallmatrix}\right)\) (Theorem~\ref{r5b-thm-block}(b)), and
+\(L'=\left(\begin{smallmatrix}I_p&-\Sigma_{11}^{-1}\Sigma_{12}\\0&I_q\end{smallmatrix}\right)\) (Theorems~\ref{r5b-thm-block}(b) and~\ref{r1-thm-transpose}), and
 Theorem~\ref{r5b-thm-schur}, with \(A=\Sigma_{11}\), \(B=\Sigma_{12}\), \(C=\Sigma_{21}\) and \(D=\Sigma_{22}\), gives
 \[
 L\Sigma L'=\begin{pmatrix}\Sigma_{11}&0\\0&\Sigma_{22\cdot1}\end{pmatrix}
@@ -25036,8 +25040,8 @@ Corollary~\ref{r14-cor-marginal}(a), \(w\sim N_q(0,\Sigma_{22\cdot1})\); so \(\S
 \Sigma^{-1}=L'\begin{pmatrix}\Sigma_{11}^{-1}&0\\0&\Sigma_{22\cdot1}^{-1}\end{pmatrix}L
 \]
 and the lower right block of \(\Sigma^{-1}\) is \(\Sigma_{22\cdot1}^{-1}\) (Theorem~\ref{r5b-thm-partitioned-inverse}(a)).
-\item For \(x=(a',b')'\) with \(a\in\R^p\) and \(b\in\R^q\), put \(m(a)=\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1)\); then
-\(L(x-\mu)=\bigl((a-\mu_1)',(b-m(a))'\bigr)'\), and
+\item For \(x=(a',b')'\) with \(a\in\R^p\) and \(b\in\R^q\), \(L(x-\mu)=\bigl((a-\mu_1)',(b-m(a))'\bigr)'\) by the block
+product, and
 \[
 \begin{aligned}
 (x-\mu)'\Sigma^{-1}(x-\mu)&=\bigl(L(x-\mu)\bigr)'\begin{pmatrix}\Sigma_{11}^{-1}&0\\0&\Sigma_{22\cdot1}^{-1}\end{pmatrix}L(x-\mu)\\
@@ -25045,22 +25049,28 @@ and the lower right block of \(\Sigma^{-1}\) is \(\Sigma_{22\cdot1}^{-1}\) (Theo
 \end{aligned}
 \]
 \item \(\det\Sigma=\det\Sigma_{11}\cdot\det\Sigma_{22\cdot1}\) (Theorem~\ref{r5d-thm-schur-det}(a)) and
-\((2\pi)^{n/2}=(2\pi)^{p/2}(2\pi)^{q/2}\). So the density \(f\) of \(z\) (Theorem~\ref{r14-thm-mvn-density}(c)) factors as
+\((2\pi)^{n/2}=(2\pi)^{p/2}(2\pi)^{q/2}\); as \(\det\Sigma_{11}>0\) and \(\det\Sigma_{22\cdot1}>0\) (Theorem~\ref{r8-thm-eigen-criterion}(c)), \((\det\Sigma)^{1/2}=(\det\Sigma_{11})^{1/2}(\det\Sigma_{22\cdot1})^{1/2}\). As \(\exp\) of a sum is the product of the \(\exp\)s, the previous item gives that the density \(f\) of \(z\) (Theorem~\ref{r14-thm-mvn-density}(c)) factors as
 \(f(a,b)=f_1(a)\,g_a(b)\), where \(f_1\) is the density of \(N_p(\mu_1,\Sigma_{11})\) and \(g_a\) that of \(N_q(m(a),\Sigma_{22\cdot1})\).
-\item By Theorem~\ref{r14-thm-mvn-density}(a), \(\int_{\R^q}g_a(b)\,\mathrm{d}b=1\); so the marginal density of \(z_1\) is
-\(\int_{\R^q}f(a,b)\,\mathrm{d}b=f_1(a)>0\), and the conditional density of \(z_2\) given \(z_1=a\) is \(f(a,b)/f_1(a)=g_a(b)\).\qedhere
+\item By Theorem~\ref{r14-thm-mvn-density}(a), \(\int_{\R^q}g_a(b)\,\mathrm{d}b=1\) and \(f_1(a)>0\); so the marginal density of
+\(z_1\) is \(\int_{\R^q}f(a,b)\,\mathrm{d}b=f_1(a)\int_{\R^q}g_a(b)\,\mathrm{d}b=f_1(a)>0\), and the conditional density of \(z_2\)
+given \(z_1=a\) is \(f(a,b)/f_1(a)=g_a(b)\) (Definition~\ref{r14-def-conditional}).
+\item The distribution with the density \(g_a\), the conditional distribution of \(z_2\) given \(z_1=a\), is
+\(N_q(m(a),\Sigma_{22\cdot1})\) (Theorem~\ref{r14-thm-mvn-density}(b)).\qedhere
 \end{itemize}
 \end{proof}
-The conditional mean \(\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)\) is an affine function of \(z_1\), and the conditional covariance
-matrix \(\Sigma_{22\cdot1}\) does not depend on \(z_1\). It is never larger than \(\Sigma_{22}=\var(z_2)\): \(\Sigma_{11}^{-1}\) is PD
+In (b), the conditional mean \(m(a)=(\mu_2-\Sigma_{21}\Sigma_{11}^{-1}\mu_1)+\Sigma_{21}\Sigma_{11}^{-1}a\) is a constant vector
+plus a constant matrix times \(a\), and the conditional covariance matrix
+\(\Sigma_{22\cdot1}\) does not depend on \(a\) (Definitions~\ref{r14-def-conditional} and~\ref{r14-def-mvn}).
+\(\Sigma_{22\cdot1}\) is never larger than \(\Sigma_{22}=\var(z_2)\): \(\Sigma_{11}^{-1}\) is PD
 (Proposition~\ref{r8-prop-pd-basic}(c)), so
 \(\Sigma_{22}-\Sigma_{22\cdot1}=\Sigma_{12}'\Sigma_{11}^{-1}\Sigma_{12}\) is PSD (Theorem~\ref{r8-thm-congruence}(a)), so for every
-\(c\in\R^q\), \(c'\Sigma_{22}c-c'\Sigma_{22\cdot1}c=c'(\Sigma_{22}-\Sigma_{22\cdot1})c\geqslant0\). As \(\var(w)=\Sigma_{22\cdot1}\)
-(Theorem~\ref{r14-thm-mvn-conditional}(a), Definition~\ref{r14-def-mvn}),
-\(\var(c'w)=c'\Sigma_{22\cdot1}c\leqslant c'\Sigma_{22}c=\var(c'z_2)\) (Theorem~\ref{r11-thm-linear}(c)): knowing \(z_1\) can only
-reduce the uncertainty about \(z_2\). If the diagonal entries of \(\Sigma_{22\cdot1}=\var(w)\) are
-positive, the correlations of the entries of \(w\) (Definition~\ref{r14-def-corr}), which are computed from the
-conditional covariance matrix \(\Sigma_{22\cdot1}\), are the \textbf{partial correlations} of the entries of
+\(c\in\R^q\), \(c'\Sigma_{22}c-c'\Sigma_{22\cdot1}c=c'(\Sigma_{22}-\Sigma_{22\cdot1})c\geqslant0\). A random vector \(y_a\)
+with the conditional distribution \(N_q(m(a),\Sigma_{22\cdot1})\) of (b) (Theorem~\ref{r14-thm-mvn-density}(b)) has
+\(\var(y_a)=\Sigma_{22\cdot1}\) (Definition~\ref{r14-def-mvn}), so
+\(\var(c'y_a)=c'\Sigma_{22\cdot1}c\leqslant c'\Sigma_{22}c=\var(c'z_2)\) (Theorem~\ref{r11-thm-linear}(c)): knowing \(z_1=a\)
+can only reduce the variance of \(c'z_2\). If the diagonal entries of \(\Sigma_{22\cdot1}=\var(w)\)
+(Theorem~\ref{r14-thm-mvn-conditional}(a), Definition~\ref{r14-def-mvn}) are positive, the correlations of the entries of \(w\) (Definition~\ref{r14-def-corr}), computed from \(\Sigma_{22\cdot1}\), are
+the \textbf{partial correlations} of the entries of
 \(z_2\) given \(z_1\)~\citeat{haerdle-simar}{\S5.1, Example~5.3}.
 
 \needspace{10\baselineskip}
@@ -25085,7 +25095,8 @@ As \(A\) is invertible, \(\rank A=4\) (Theorem~\ref{r5d-thm-product}(a)), so \(\
 (-2,-2,2)\,\Sigma_{11}=(-2,-2,2)\begin{pmatrix}4&0&4\\0&1&2\\4&2&9\end{pmatrix}=(-8+0+8,\ 0-2+4,\ -8-4+18)=(0,2,6)
 \]
 multiplying by \(\Sigma_{11}^{-1}\) on the right gives \(\Sigma_{21}\Sigma_{11}^{-1}=(-2,-2,2)\), and
-\(\Sigma_{22\cdot1}=9-(-2,-2,2)(0,2,6)'=9-8=1\). By Theorem~\ref{r14-thm-mvn-conditional}, given \(z_1=a_1\), \(z_2=a_2\) and \(z_3=a_3\), the conditional distribution of \(z_4\) is
+\(\Sigma_{22\cdot1}=9-(-2,-2,2)(0,2,6)'=9-8=1\). By Theorem~\ref{r14-thm-mvn-conditional}(b), the conditional distribution of \(z_4\) given \(z_1=a_1\), \(z_2=a_2\) and
+\(z_3=a_3\) is
 \[
 N\bigl(2-2(a_1-1)-2a_2+2(a_3-2),\ 1\bigr)=N(2a_3-2a_1-2a_2,\ 1)
 \]
@@ -25099,8 +25110,9 @@ Theorem~\ref{r14-thm-mvn-conditional}(b) says.
 \Sigma_{22\cdot1}=\begin{pmatrix}9&6\\6&9\end{pmatrix}-\begin{pmatrix}1&2\\0&2\end{pmatrix}\begin{pmatrix}4&0\\2&2\end{pmatrix}
 =\begin{pmatrix}9&6\\6&9\end{pmatrix}-\begin{pmatrix}8&4\\4&4\end{pmatrix}=\begin{pmatrix}1&2\\2&5\end{pmatrix}
 \]
-As \((2,2)'+\left(\begin{smallmatrix}1&2\\0&2\end{smallmatrix}\right)(a_1-1,\ a_2)'=(a_1+2a_2+1,\ 2a_2+2)'\), given \(z_1=a_1\)
-and \(z_2=a_2\) the vector \((z_3,z_4)'\) has the distribution \(N_2\bigl((a_1+2a_2+1,\ 2a_2+2)',\Sigma_{22\cdot1}\bigr)\) (Theorem~\ref{r14-thm-mvn-conditional}). The lower right \(2\times2\) block of \(\Sigma^{-1}\) is
+As \((2,2)'+\left(\begin{smallmatrix}1&2\\0&2\end{smallmatrix}\right)(a_1-1,\ a_2)'=(a_1+2a_2+1,\ 2a_2+2)'\), the conditional
+distribution of \((z_3,z_4)'\) given \(z_1=a_1\) and \(z_2=a_2\) is \(N_2\bigl((a_1+2a_2+1,\ 2a_2+2)',\Sigma_{22\cdot1}\bigr)\)
+(Theorem~\ref{r14-thm-mvn-conditional}(b)). The lower right \(2\times2\) block of \(\Sigma^{-1}\) is
 \(\left(\begin{smallmatrix}5&-2\\-2&1\end{smallmatrix}\right)=\Sigma_{22\cdot1}^{-1}\), as
 Theorem~\ref{r14-thm-mvn-conditional}(b) says. Knowing \(z_1\) and \(z_2\) reduces the variances of \(z_3\) and \(z_4\) from
 \(9\) and \(9\) to \(1\) and \(5\).
@@ -25136,8 +25148,11 @@ f(s,t)=\frac1{2\pi\sigma_u\sigma_v\sqrt{1-\rho^2}}
 \exp\biggl(-\frac1{2(1-\rho^2)}\Bigl(\Bigl(\frac{s-\mu_u}{\sigma_u}\Bigr)^2-2\rho\,\frac{s-\mu_u}{\sigma_u}\cdot\frac{t-\mu_v}{\sigma_v}
 +\Bigl(\frac{t-\mu_v}{\sigma_v}\Bigr)^2\Bigr)\biggr)
 \]
-\item The conditional distribution of \(v\) given \(u\) is
-\(N\bigl(\mu_v+\rho\frac{\sigma_v}{\sigma_u}(u-\mu_u),\ \sigma_v^2(1-\rho^2)\bigr)\). If \(\rho=\pm1\), then
+\item If \(\lvert\rho\rvert<1\), then for every \(a\in\R\) the conditional distribution of \(v\) given \(u=a\) is
+\[
+N\Bigl(\mu_v+\rho\frac{\sigma_v}{\sigma_u}(a-\mu_u),\ \sigma_v^2(1-\rho^2)\Bigr)
+\]
+If \(\rho=\pm1\), then
 \(v=\mu_v+\rho\frac{\sigma_v}{\sigma_u}(u-\mu_u)\) with probability \(1\).
 \end{enumerate}
 \end{proposition}
@@ -25167,7 +25182,9 @@ Theorem~\ref{r14-thm-mvn-density}(c) gives the claim.
 \end{itemize}
 (d) Theorem~\ref{r14-thm-mvn-conditional} with \(p=q=1\) and \(\Sigma_{11}=\sigma_u^2>0\): here
 \(\Sigma_{21}\Sigma_{11}^{-1}=\rho\sigma_u\sigma_v/\sigma_u^2=\rho\sigma_v/\sigma_u\) and
-\(\Sigma_{22\cdot1}=\sigma_v^2-\rho^2\sigma_u^2\sigma_v^2/\sigma_u^2=\sigma_v^2(1-\rho^2)\). If \(\rho=\pm1\), then
+\(\Sigma_{22\cdot1}=\sigma_v^2-\rho^2\sigma_u^2\sigma_v^2/\sigma_u^2=\sigma_v^2(1-\rho^2)\). If \(\lvert\rho\rvert<1\), then \(\Sigma\) is
+PD (its leading principal minors \(\sigma_u^2\) and \(\sigma_u^2\sigma_v^2(1-\rho^2)\) are positive;
+Theorem~\ref{r8-thm-leading-minors}), and (b) of that theorem gives the conditional distribution. If \(\rho=\pm1\), then
 \(w=v-\mu_v-\rho\frac{\sigma_v}{\sigma_u}(u-\mu_u)\sim N(0,0)\) in (a) of that theorem, so \(\prb(w=0)=1\)
 (Definition~\ref{r14-def-mvn}).
 \end{proof}
@@ -25180,16 +25197,21 @@ Let \((u,v)'\) be bivariate normal with \(\mu_u=5\), \(\mu_v=6\), \(\sigma_u=2\)
 \Sigma^{-1}=\frac1{48}\begin{pmatrix}16&-4\\-4&4\end{pmatrix}=\frac1{12}\begin{pmatrix}4&-1\\-1&1\end{pmatrix}
 \]
 \begin{itemize}
-\item By Proposition~\ref{r14-prop-bivariate}(c), as \(2\pi\cdot2\cdot4\sqrt{1-\frac14}=8\sqrt3\,\pi\), the density is
+\item By Proposition~\ref{r14-prop-bivariate}(c) (\(\lvert\rho\rvert=\frac12<1\)), as \(2\pi\cdot2\cdot4\sqrt{1-\frac14}=8\sqrt3\,\pi\), \(\frac1{2(1-\frac14)}=\frac23\) and \(\frac23\bigl(\frac{(s-5)^2}4-\frac{(s-5)(t-6)}8+\frac{(t-6)^2}{16}\bigr)=\frac1{24}\bigl(4(s-5)^2-2(s-5)(t-6)+(t-6)^2\bigr)\), the density is
 \[
 f(s,t)=\frac1{8\sqrt3\,\pi}\exp\Bigl(-\frac1{24}\bigl(4(s-5)^2-2(s-5)(t-6)+(t-6)^2\bigr)\Bigr)
 \]
-\item By Proposition~\ref{r14-prop-bivariate}(d), given \(u\) the variable \(v\) has the distribution
-\(N\bigl(6+\frac12\cdot\frac42(u-5),\ 16\cdot\frac34\bigr)=N(u+1,\ 12)\); for instance \(N(10,12)\) given \(u=9\), against
-\(v\sim N(6,16)\) without knowledge of \(u\). With the roles exchanged, \((v,u)'=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)(u,v)'\) is bivariate normal with means \(6\), \(5\), variances \(16\), \(4\) and correlation \(\frac12\) (Theorem~\ref{r14-thm-mvn-linear}); so given \(v\) the variable \(u\) has the distribution
-\(N\bigl(5+\frac12\cdot\frac24(v-6),\ 4\cdot\frac34\bigr)=N\bigl(5+\frac14(v-6),\ 3\bigr)\).
+\item By Proposition~\ref{r14-prop-bivariate}(d) (\(\lvert\rho\rvert<1\)), the conditional distribution of \(v\) given \(u=a\) is
+\[
+N\Bigl(6+\frac12\cdot\frac42(a-5),\ 16\cdot\frac34\Bigr)=N(a+1,\ 12)
+\]
+for instance \(N(10,12)\) given \(u=9\), against
+\(v\sim N(6,16)\) without knowledge of \(u\). With the roles exchanged, \((v,u)'=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)(u,v)'\) is \(N_2\) with the mean \((6,5)'\) and the covariance matrix \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\Sigma\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)=\left(\begin{smallmatrix}16&4\\4&4\end{smallmatrix}\right)\) (Theorem~\ref{r14-thm-mvn-linear}; the left factor swaps the rows, the right one the columns), and \(4=\frac12\cdot4\cdot2\): it is bivariate normal with means \(6\), \(5\), variances \(16\), \(4\) and correlation \(\frac12\) (Definition~\ref{r14-def-bivariate}); so the conditional distribution of \(u\) given \(v=b\) is
+\[
+N\Bigl(5+\frac12\cdot\frac24(b-6),\ 4\cdot\frac34\Bigr)=N\Bigl(5+\frac14(b-6),\ 3\Bigr)
+\]
 \item \(v-u\) is independent of \(u\): \((1,0)\Sigma(-1,1)'=-4+4=0\) (Theorem~\ref{r14-thm-mvn-indep}(c)), and \(v-u\sim N(1,\ 4-8+16)=N(1,12)\)
-by (a). So \(v=u+(v-u)\) is \(u\) plus an independent \(N(1,12)\) variable, in accordance with the conditional distribution.
+by Proposition~\ref{r14-prop-bivariate}(a).
 \end{itemize}
 \end{example}
 
@@ -25404,8 +25426,13 @@ with \(\Sigma_{11}\) PD (its leading principal minors are \(2\) and \(1\); Theor
 \Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}=\begin{pmatrix}3&1\\1&3\end{pmatrix}-\begin{pmatrix}1&-1\\0&1\end{pmatrix}
 \begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}3&1\\1&3\end{pmatrix}-\begin{pmatrix}1&0\\0&1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}
 \]
-The conditional mean is \((1,2)'+\Sigma_{21}\Sigma_{11}^{-1}(a_3-0,\ a_4+1)'=(a_3-a_4,\ a_4+3)'\), so given
-\((x_3,x_4)'=(a_3,a_4)'\), the vector \((x_1,x_2)'\) has the distribution \(N_2\bigl((a_3-a_4,\ a_4+3)',\ \Sigma_{22\cdot1}\bigr)\).
+\(\Sigma_{22\cdot1}\) is PD (its leading principal minors are \(2\) and \(3\); Theorem~\ref{r8-thm-leading-minors}), so
+\(P\Sigma P'\) is PD (Theorem~\ref{r8-thm-schur-pd}). With the means \((0,-1)'\) of \((x_3,x_4)'\) and \((1,2)'\) of \((x_1,x_2)'\),
+\[
+(1,2)'+\Sigma_{21}\Sigma_{11}^{-1}(a_3-0,\ a_4+1)'=(1,2)'+(a_3-a_4-1,\ a_4+1)'=(a_3-a_4,\ a_4+3)'
+\]
+so by Theorem~\ref{r14-thm-mvn-conditional}(b) the conditional distribution of \((x_1,x_2)'\) given \((x_3,x_4)'=(a_3,a_4)'\) is
+\(N_2\bigl((a_3-a_4,\ a_4+3)',\ \Sigma_{22\cdot1}\bigr)\).
 Check: subtracting row \(4\) of \(\Sigma\) from rows \(2\) and \(3\) (Definition~\ref{r5d-def-det}(b)) gives the rows \((1,2,0,0)\)
 and \((1,0,1,0)\), so that column \(4\) becomes \(e_4\); expanding along column \(4\) and then along row \(1\)
 (Theorem~\ref{r5d-thm-expansion}), \(\det\Sigma=3(2\cdot1-0)-1(1\cdot1-0)+1(0-2\cdot1)=3\); and by
@@ -25531,7 +25558,7 @@ Theorem~\ref{r5d-thm-basic}(c)).
 \(Q(u)=(u-\mu)'\Sigma^{-1}(u-\mu)\) and \(f(u)=(2\pi)^{-2}(\det\Sigma)^{-1/2}\exp\bigl(-\frac12(u-\mu)'\Sigma^{-1}(u-\mu)\bigr)\). By
 Theorem~\ref{r14-thm-mvn-density}(b), \(x\sim N_4(\mu,\Sigma)\).
 \item \(\rho_{12}=\sigma_{12}/\sqrt{\sigma_{11}\sigma_{22}}=-1/\sqrt{1\cdot2}=-\sqrt2/2\) (Definition~\ref{r14-def-corr}).
-\item In Theorem~\ref{r14-thm-mvn-conditional}, the first block is \((x_1,x_2)'\):
+\item In Theorem~\ref{r14-thm-mvn-conditional}(b) (\(\Sigma\) is PD), the first block is \((x_1,x_2)'\):
 \(\Sigma_{11}=\left(\begin{smallmatrix}1&-1\\-1&2\end{smallmatrix}\right)\) is PD as a principal submatrix of \(\Sigma\)
 (Theorem~\ref{r8-thm-principal-sub}), with determinant \(1\) and the inverse
 \(\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)\) (Proposition~\ref{r2-prop-inverse-2x2}), and
@@ -25541,11 +25568,8 @@ Theorem~\ref{r14-thm-mvn-density}(b), \(x\sim N_4(\mu,\Sigma)\).
 \Sigma_{22\cdot1}=\begin{pmatrix}2&1\\1&3\end{pmatrix}-\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&-1\end{pmatrix}
 =\begin{pmatrix}2&1\\1&3\end{pmatrix}-\begin{pmatrix}1&0\\0&1\end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}
 \]
-and the conditional mean is \((0,-1)'+\Sigma_{21}\Sigma_{11}^{-1}(a_1-1,\ a_2-1)'=(a_1+a_2-2,\ a_1-2)'\). Given
-\((x_1,x_2)'=(a_1,a_2)'\), the vector \((x_3,x_4)'\) has the distribution \(N_2\bigl((a_1+a_2-2,\ a_1-2)',\ \Sigma_{22\cdot1}\bigr)\).
-Check: the lower right \(2\times2\) block of \(P=\Sigma^{-1}\) is
-\(\left(\begin{smallmatrix}2&-1\\-1&1\end{smallmatrix}\right)=\Sigma_{22\cdot1}^{-1}\) (Proposition~\ref{r2-prop-inverse-2x2}), as
-Theorem~\ref{r14-thm-mvn-conditional}(b) says.
+and as \((0,-1)'+\Sigma_{21}\Sigma_{11}^{-1}(a_1-1,\ a_2-1)'=(a_1+a_2-2,\ a_1-2)'\), the conditional distribution of
+\((x_3,x_4)'\) given \((x_1,x_2)'=(a_1,a_2)'\) is \(N_2\bigl((a_1+a_2-2,\ a_1-2)',\ \Sigma_{22\cdot1}\bigr)\).
 \end{itemize}
 \end{solution}
 
@@ -25810,7 +25834,9 @@ leading principal minors are \(2\) and \(1\); Theorem~\ref{r8-thm-leading-minors
 =\begin{pmatrix}7&1\\1&8\end{pmatrix}-\begin{pmatrix}5&0\\0&5\end{pmatrix}=\begin{pmatrix}2&1\\1&3\end{pmatrix}
 \end{gathered}
 \]
-By Theorem~\ref{r14-thm-mvn-conditional}, given \(z_1=a_1\), \(z_2=a_2\), the vector \((z_3,z_4)'\) has the distribution
+\(\Sigma_{22\cdot1}\) is PD (its leading principal minors are \(2\) and \(5\); Theorem~\ref{r8-thm-leading-minors}), so \(\Sigma\)
+is PD (Theorem~\ref{r8-thm-schur-pd}), and by Theorem~\ref{r14-thm-mvn-conditional}(b) the conditional distribution of
+\((z_3,z_4)'\) given \(z_1=a_1\), \(z_2=a_2\) is
 \[
 N_2\left(\begin{pmatrix}-1-(a_1-1)+3(a_2-0)\\2+2(a_1-1)-(a_2-0)\end{pmatrix},\ \Sigma_{22\cdot1}\right)
 =N_2\left(\begin{pmatrix}-a_1+3a_2\\2a_1-a_2\end{pmatrix},\ \begin{pmatrix}2&1\\1&3\end{pmatrix}\right)
@@ -25831,8 +25857,6 @@ as in Theorem~\ref{r5b-thm-schur} with \(A=\Sigma_{11}\), \(B=\Sigma_{12}\), \(C
 (Theorem~\ref{r14-thm-mvn-linear}). The off-diagonal blocks of \(L\Sigma L'\) are \(0\), so
 \((z_3+z_1-3z_2,\ z_4-2z_1+z_2)'\) is independent of \((z_1,z_2)'\) (Theorem~\ref{r14-thm-mvn-indep}(a)), and it has the
 distribution \(N_2\bigl((1-0-1,\ -2+0+2)',\ \Sigma_{22\cdot1}\bigr)=N_2(0,\Sigma_{22\cdot1})\) (Corollary~\ref{r14-cor-marginal}(a)).
-So \((z_3,z_4)'=(-z_1+3z_2,\ 2z_1-z_2)'+(z_3+z_1-3z_2,\ z_4-2z_1+z_2)'\): the conditional mean of (a) plus an independent
-\(N_2(0,\Sigma_{22\cdot1})\) vector.
 \end{solution}
 
 \begin{exercise}\label{r14-dr-markov}
@@ -25856,9 +25880,8 @@ Let \(z\sim N_4(0,\Sigma)\) be the random walk of Exercise~\ref{r14-dr-random-wa
 (0,0,1)\,\Sigma_{11}=(0,0,1)\begin{pmatrix}1&1&1\\1&2&2\\1&2&3\end{pmatrix}=(1,2,3)
 \]
 multiplying by \(\Sigma_{11}^{-1}\) on the right gives \(\Sigma_{21}\Sigma_{11}^{-1}=(0,0,1)\), and
-\(\Sigma_{22\cdot1}=4-(0,0,1)(1,2,3)'=4-3=1\). By Theorem~\ref{r14-thm-mvn-conditional}, given \(z_1=a_1\), \(z_2=a_2\),
-\(z_3=a_3\), the variable \(z_4\) is \(N(a_3,1)\): the next position is the present one plus an independent \(N(0,1)\) step,
-whatever \(a_1\) and \(a_2\) are.
+\(\Sigma_{22\cdot1}=4-(0,0,1)(1,2,3)'=4-3=1\). By Theorem~\ref{r14-thm-mvn-conditional}(b) (\(\Sigma\) is PD), the conditional
+distribution of \(z_4\) given \(z_1=a_1\), \(z_2=a_2\), \(z_3=a_3\) is \(N(a_3,1)\), whatever \(a_1\) and \(a_2\) are.
 
 (b) Reorder the coordinates: \(y=(z_1,z_3,z_2)'=Pz\) for the matrix \(P\in\R^{3\times4}\) with the rows \(e_1',e_3',e_2'\), and
 \(y\sim N_3(0,P\Sigma P')\) (Theorem~\ref{r14-thm-mvn-linear}), where \(P\Sigma P'\) has the rows and columns \(1,3,2\) of
@@ -25869,14 +25892,16 @@ P\Sigma P'=\begin{pmatrix}1&1&1\\1&3&2\\1&2&2\end{pmatrix},\qquad
 \]
 (Theorem~\ref{r5d-thm-adjugate}); this \(\Sigma_{11}\), and the one below, are principal submatrices of \(\Sigma\), hence PD, as
 in (a) (Theorem~\ref{r8-thm-principal-sub}). So \(\Sigma_{21}\Sigma_{11}^{-1}=\frac12(3-2,\ -1+2)=(\frac12,\frac12)\) and
-\(\Sigma_{22\cdot1}=2-(\frac12,\frac12)(1,2)'=2-\frac32=\frac12\). Given \(z_1=a_1\), \(z_3=a_3\), the variable \(z_2\) is
-\(N\bigl(\frac12(a_1+a_3),\ \frac12\bigr)\): it is centered at the midpoint of its neighbours. Given also \(z_4=a_4\), take
+\(\Sigma_{22\cdot1}=2-(\frac12,\frac12)(1,2)'=2-\frac32=\frac12>0\). So \(P\Sigma P'\) is PD (Theorem~\ref{r8-thm-schur-pd}), and by
+Theorem~\ref{r14-thm-mvn-conditional}(b) the conditional distribution of \(z_2\) given \(z_1=a_1\), \(z_3=a_3\) is
+\({N\bigl(\frac12(a_1+a_3),\ \frac12\bigr)}\): it is centered at the midpoint of its neighbours. Given also \(z_4=a_4\), take
 \(y=(z_1,z_3,z_4,z_2)'\) with the rows \(e_1',e_3',e_4',e_2'\): now \(\Sigma_{21}=(1,2,2)\) and, as
 \[
 \bigl(\tfrac12,\tfrac12,0\bigr)\,\Sigma_{11}=\bigl(\tfrac12,\tfrac12,0\bigr)\begin{pmatrix}1&1&1\\1&3&3\\1&3&4\end{pmatrix}=(1,2,2)
 \]
-\(\Sigma_{21}\Sigma_{11}^{-1}=(\frac12,\frac12,0)\) and \(\Sigma_{22\cdot1}=2-\frac12-1=\frac12\): the same distribution
-\(N\bigl(\frac12(a_1+a_3),\ \frac12\bigr)\), whatever \(a_4\) is.
+\(\Sigma_{21}\Sigma_{11}^{-1}=(\frac12,\frac12,0)\) and \(\Sigma_{22\cdot1}=2-\frac12-1=\frac12>0\); so the covariance matrix of this
+\(y\) is PD (Theorem~\ref{r8-thm-schur-pd}), and the conditional distribution of \(z_2\) given \(z_1=a_1\), \(z_3=a_3\), \(z_4=a_4\)
+is \({N\bigl(\frac12(a_1+a_3),\ \frac12\bigr)}\) (Theorem~\ref{r14-thm-mvn-conditional}(b)), whatever \(a_4\) is.
 
 (c) The \((4,4)\) entry of \(\Sigma^{-1}\) is \(1\), the inverse of the conditional variance \(1\) in (a), as
 Theorem~\ref{r14-thm-mvn-conditional}(b) says.
@@ -25910,14 +25935,16 @@ B=\Sigma_{21}\Sigma_{11}^{-1}=\begin{pmatrix}1&0\\1&0\end{pmatrix},\qquad
 \Sigma_{22\cdot1}=\begin{pmatrix}4&1\\1&4\end{pmatrix}-\begin{pmatrix}1&0\\1&0\end{pmatrix}\begin{pmatrix}2&2\\1&1\end{pmatrix}
 =\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
 \]
-as \(B\Sigma_{12}=\left(\begin{smallmatrix}1&0\\1&0\end{smallmatrix}\right)\left(\begin{smallmatrix}2&2\\1&1\end{smallmatrix}\right)=\left(\begin{smallmatrix}2&2\\2&2\end{smallmatrix}\right)\). So given \((x_3,x_4)'=(a_3,a_4)'\), the vector \((x_1,x_2)'\) has the distribution
-\(N_2\bigl((\mu_1,\mu_2)'+(a_3-\mu_3)(1,1)',\ \Sigma_{22\cdot1}\bigr)\). The partial correlation is \(-1/\sqrt{2\cdot2}=-\frac12\),
+as \(B\Sigma_{12}=\left(\begin{smallmatrix}1&0\\1&0\end{smallmatrix}\right)\left(\begin{smallmatrix}2&2\\1&1\end{smallmatrix}\right)=\left(\begin{smallmatrix}2&2\\2&2\end{smallmatrix}\right)\). \(\Sigma_{22\cdot1}\) is PD (its leading principal minors are \(2\) and \(3\);
+Theorem~\ref{r8-thm-leading-minors}), so the covariance matrix of \((x_3,x_4,x_1,x_2)'\) is PD
+(Theorem~\ref{r8-thm-schur-pd}), and by Theorem~\ref{r14-thm-mvn-conditional}(b) the conditional distribution of \((x_1,x_2)'\)
+given \((x_3,x_4)'=(a_3,a_4)'\) is \(N_2\bigl((\mu_1,\mu_2)'+(a_3-\mu_3)(1,1)',\ \Sigma_{22\cdot1}\bigr)\). The partial correlation is \(-1/\sqrt{2\cdot2}=-\frac12\),
 while \(\rho_{12}=1/\sqrt{4\cdot4}=\frac14\): the sign changes.
 
-(b) Given \(x_3\) (the vector \((x_3,x_1,x_2)'\), \(\Sigma_{11}=(2)\)):
+(b) Given \(x_3\): the vector \((x_3,x_1,x_2)'\) is normal (Theorem~\ref{r14-thm-mvn-linear} with the matrix with the rows \(e_3',e_1',e_2'\)); in Theorem~\ref{r14-thm-mvn-conditional}, \(\Sigma_{11}=(2)\) is PD, \(\Sigma_{21}=(2,2)'=\Sigma_{12}'\) and \(\Sigma_{22}=\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)\), so \(\Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\) is
 \(\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)-\frac12(2,2)'(2,2)=\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)
 -\left(\begin{smallmatrix}2&2\\2&2\end{smallmatrix}\right)=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)\), partial
-correlation \(-\frac12\). Given \(x_4\) (\(\Sigma_{11}=(1)\)):
+correlation \(-\frac12\). Given \(x_4\) (the vector \((x_4,x_1,x_2)'\), with \(\Sigma_{11}=(1)\) PD and \(\Sigma_{21}=(1,1)'=\Sigma_{12}'\)):
 \(\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)-(1,1)'(1,1)=\left(\begin{smallmatrix}3&0\\0&3\end{smallmatrix}\right)\),
 partial correlation \(0\).
 
@@ -25933,8 +25960,8 @@ Let \((u,v)'\) be bivariate normal with \(\mu_u=2\), \(\mu_v=3\), \(\sigma_u=2\)
 distribution function of \(N(0,1)\): \(\Phi(c)=\prb(y\leqslant c)\) for \(y\sim N(0,1)\).
 \begin{enumerate}
 \item Find \(\Sigma\), \(\Sigma^{-1}\) and the density of \((u,v)'\).
-\item Find the conditional distributions of \(v\) given \(u\) and of \(u\) given \(v\).
-\item Express \(\prb(v>10)\) and the conditional probability \(\prb(v>10)\) given \(u=4\) through \(\Phi\). Which is larger?
+\item Find the conditional distributions of \(v\) given \(u=a\) and of \(u\) given \(v=b\).
+\item Express \(\prb(v>10)\) and the conditional probability \(\prb(v>10\mid u=4)\) through \(\Phi\). Which is larger?
 \end{enumerate}
 \end{exercise}
 \begin{solution}
@@ -25947,12 +25974,19 @@ gives
 \[
 f(s,t)=\frac1{16\pi}\exp\Bigl(-\frac1{128}\bigl(25(s-2)^2-12(s-2)(t-3)+4(t-3)^2\bigr)\Bigr)
 \]
-(b) By Proposition~\ref{r14-prop-bivariate}(d), given \(u\), \(v\sim N\bigl(3+\frac35\cdot\frac52(u-2),\ 25\cdot\frac{16}{25}\bigr)=N\bigl(3+\frac32(u-2),\ 16\bigr)\);
-with the roles exchanged (\((v,u)'\) has the bivariate normal distribution with means \(\mu_v,\mu_u\), variances \(\sigma_v^2,\sigma_u^2\) and correlation \(\rho\), by Theorem~\ref{r14-thm-mvn-linear} with the permutation matrix with the rows \(e_2',e_1'\)), given \(v\), \(u\sim N\bigl(2+\frac35\cdot\frac25(v-3),\ 4\cdot\frac{16}{25}\bigr)=N\bigl(2+\frac6{25}(v-3),\ \frac{64}{25}\bigr)\).
+(b) By Proposition~\ref{r14-prop-bivariate}(d) (\(\lvert\rho\rvert<1\)), the conditional distribution of \(v\) given \(u=a\) is
+\[
+N\Bigl(3+\frac35\cdot\frac52(a-2),\ 25\cdot\frac{16}{25}\Bigr)=N\Bigl(3+\frac32(a-2),\ 16\Bigr)
+\]
+with the roles exchanged (\((v,u)'\) has the bivariate normal distribution with means \(\mu_v,\mu_u\), variances \(\sigma_v^2,\sigma_u^2\) and correlation \(\rho\), by Theorem~\ref{r14-thm-mvn-linear} with the permutation matrix with the rows \(e_2',e_1'\), which swaps the entries of the mean and the rows and the columns of \(\Sigma\), giving the covariance matrix \(\left(\begin{smallmatrix}\sigma_v^2&\rho\sigma_v\sigma_u\\\rho\sigma_v\sigma_u&\sigma_u^2\end{smallmatrix}\right)\)), that of \(u\) given \(v=b\) is
+\[
+N\Bigl(2+\frac35\cdot\frac25(b-3),\ 4\cdot\frac{16}{25}\Bigr)=N\Bigl(2+\frac6{25}(b-3),\ \frac{64}{25}\Bigr)
+\]
 
 (c) If \(x\sim N(m,s^2)\) with \(s>0\), then \((x-m)/s\sim N(0,1)\) (Theorem~\ref{r14-thm-mvn-linear} with \(A=1/s\), \(b=-m/s\)), and
-\(\prb(x>c)=1-\Phi\bigl((c-m)/s\bigr)\). As \(v\sim N(3,25)\), \(\prb(v>10)=1-\Phi(\frac{10-3}5)=1-\Phi(\frac75)\). Given \(u=4\), \(v\) has
-the distribution \(N(3+3,16)=N(6,16)\), so the conditional probability is \(1-\Phi(\frac{10-6}4)=1-\Phi(1)\). It is the larger
+\(\prb(x>c)=1-\Phi\bigl((c-m)/s\bigr)\). As \(v\sim N(3,25)\), \(\prb(v>10)=1-\Phi(\frac{10-3}5)=1-\Phi(\frac75)\). By (b), the conditional distribution of \(v\) given
+\(u=4\) is \(N(3+3,16)=N(6,16)\), and \(\prb(v>10\mid u=4)\) is the probability of \(v>10\) under it
+(Definition~\ref{r14-def-conditional}): \(1-\Phi(\frac{10-6}4)=1-\Phi(1)\). It is the larger
 one: \(\Phi(\frac75)-\Phi(1)=\prb(1<y\leqslant\frac75)>0\), as \(N(0,1)\) has a positive density
 (Theorem~\ref{r14-thm-mvn-density}). Knowing that \(u=4\), one standard deviation of \(u\) above its mean, makes the probability
 larger.
@@ -30658,17 +30692,16 @@ attained exactly at \(b=b^*\), \(a=a^*\).
 \end{itemize}
 \end{proof}
 
-If \((x',y)'\sim N_{k+1}(\mu,\Sigma)\) with
-\(\Sigma_{xx}\) PD, Theorem~\ref{r14-thm-mvn-conditional} with \(z_1=x\) and \(z_2=y\) gives the conditional distribution of \(y\)
-given \(x\) as
+If \((x',y)'\sim N_{k+1}(\mu,\Sigma)\) with \(\Sigma\) PD, then \(\Sigma_{xx}\) is PD (Theorem~\ref{r8-thm-principal-sub}), and
+Theorem~\ref{r14-thm-mvn-conditional}(b) with \(z_1=x\), \(z_2=y\), \(\mu_1=\mu_x\), \(\mu_2=\mu_y\), \(\Sigma_{11}=\Sigma_{xx}\), \(\Sigma_{21}=\sigma_{yx}\), \(\Sigma_{12}=\sigma_{xy}\) and \(\Sigma_{22}=\sigma_{yy}\) (the blocks of \(\var\bigl((x',y)'\bigr)=\Sigma\), Definition~\ref{r14-def-mvn}) gives the conditional distribution of \(y\) given \(x=t\) as
 \[
-N\bigl(\mu_y+\sigma_{yx}\Sigma_{xx}^{-1}(x-\mu_x),\ \sigma_{yy}-\sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}\bigr)
-=N\bigl(a^*+b^{*\prime}x,\ \sigma_{yy}-\sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}\bigr)
+N\bigl(\mu_y+\sigma_{yx}\Sigma_{xx}^{-1}(t-\mu_x),\ \sigma_{yy}-\sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}\bigr)
+=N\bigl(a^*+b^{*\prime}t,\ \sigma_{yy}-\sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}\bigr)
 \]
-in the sense of that theorem: the conditional mean is the best linear predictor of Theorem~\ref{r11-thm-blp}, and the
-conditional variance is its mean squared prediction error. Likewise, for \(z\sim N_n(\mu,\Sigma)\) partitioned as in
+(\(\sigma_{yx}\Sigma_{xx}^{-1}=\sigma_{xy}'(\Sigma_{xx}^{-1})'=(\Sigma_{xx}^{-1}\sigma_{xy})'=b^{*\prime}\), as \(\Sigma_{xx}^{-1}\) is symmetric (Theorems~\ref{r2-thm-inverse-props}(c) and~\ref{r1-thm-transpose}), and \(\mu_y-b^{*\prime}\mu_x=a^*\)). So the conditional mean is the value at \(x=t\) of the best linear predictor \(a^*+b^{*\prime}x\) of
+Theorem~\ref{r11-thm-blp}, and the conditional variance is its mean squared prediction error. Likewise, for \(z\sim N_n(\mu,\Sigma)\) partitioned as in
 Theorem~\ref{r14-thm-mvn-conditional}, entry \(j\) of \(w=z_2-\mu_2-\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)\) is the prediction error of
-the best linear predictor of entry \(j\) of \(z_2\) from \(z_1\) (row \(j\) of \(\Sigma_{21}\Sigma_{11}^{-1}\) is \(b^{*\prime}\)); so the
+the best linear predictor of entry \(j\) of \(z_2\) from \(z_1\) (Theorem~\ref{r11-thm-blp} with \(x=z_1\), \(y=(z_2)_j\), \(\Sigma_{xx}=\Sigma_{11}\) PD and \(\sigma_{xy}=\cov\bigl(z_1,(z_2)_j\bigr)=\col_j(\Sigma_{12})\): as \(\Sigma_{11}^{-1}\) is symmetric and \(\Sigma_{12}'=\Sigma_{21}\), \(b^{*\prime}=\col_j(\Sigma_{12})'\Sigma_{11}^{-1}=\row_j(\Sigma_{21})\Sigma_{11}^{-1}=\row_j(\Sigma_{21}\Sigma_{11}^{-1})\) (Theorem~\ref{r1-thm-views}(c)), and the prediction error is \((z_2)_j-a^*-b^{*\prime}z_1=(z_2)_j-(\mu_2)_j-b^{*\prime}(z_1-\mu_1)\)); so the
 partial correlations of the entries of \(z_2\) given \(z_1\) (the paragraph after Theorem~\ref{r14-thm-mvn-conditional}) are the
 correlations of these prediction errors. This uses only the covariance matrix.
 
@@ -33208,10 +33241,11 @@ same theorem gives equality at \(\alpha=\Sigma^{-1}u\ne0\); if \(u=0\), both sid
 \end{proof}
 If \((x',y)'\) is normal with mean \((\mu',\tau)'\) and the PD covariance matrix
 \(\left(\begin{smallmatrix}\Sigma&u\\u'&\sigma^2\end{smallmatrix}\right)\) (the entries of \(V\) rearranged), then by
-Theorem~\ref{r14-thm-mvn-conditional} with \(z_1=x\) and \(z_2=y\), the conditional distribution of \(y\) given \(x\) is
-\(N\bigl(\tau+u'\Sigma^{-1}(x-\mu),\ \sigma^2-u'\Sigma^{-1}u\bigr)\). Its variance is \(\sigma^2(1-r_{y(x)}^2)\), and its mean
-contains \(u'\Sigma^{-1}x\), the combination \(\alpha'x\) of maximum correlation in (a); this is also the best linear
-predictor of Theorem~\ref{r11-thm-blp} up to the constant term (\(b^*=\Sigma^{-1}u\)). So \(r_{y(x)}^2\) is the population
+Theorem~\ref{r14-thm-mvn-conditional}(b) with \(z_1=x\) and \(z_2=y\), the conditional distribution of \(y\) given \(x=t\) is
+\(N\bigl(\tau+u'\Sigma^{-1}(t-\mu),\ \sigma^2-u'\Sigma^{-1}u\bigr)\). Its variance is \(\sigma^2(1-r_{y(x)}^2)\), and its mean
+contains \(u'\Sigma^{-1}t\), the value at \(x=t\) of the combination \(\alpha'x=u'\Sigma^{-1}x\) (\(\alpha=\Sigma^{-1}u\), and \(\alpha'=u'\Sigma^{-1}\) as \(\Sigma^{-1}\) is symmetric, Theorem~\ref{r2-thm-inverse-props}(c)) of maximum correlation
+in (a); this combination is also the best linear predictor of Theorem~\ref{r11-thm-blp} up to the constant term
+(\(b^*=\Sigma^{-1}u\)). So \(r_{y(x)}^2\) is the population
 counterpart of \(R^2=\cor(y,\hat y)^2\) (Proposition~\ref{r11-prop-r2-corr}).
 
 \subsection*{The minimax principle}

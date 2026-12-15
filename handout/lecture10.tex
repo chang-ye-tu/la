@@ -367,93 +367,7 @@ A&=(1,1,0,0),\ B=(1,-1,0,0)\colon\quad A\Sigma=(4,1,6,2),\quad A\Sigma B'=4-1=3\
 So \(z_1+z_2\) and \(z_1-z_2\) are not independent.
 \end{board}
 
-\subsection*{3. Conditional distributions}
-
-\begin{theorem}\label{h-thm-conditional}
-Let \(z\sim N_n(\mu,\Sigma)\) be partitioned as in Corollary~\ref{h-cor-marginal}(a), with \(\Sigma_{11}\) PD (\lec{8},
-\lit{Definition~13}: \(x'\Sigma_{11}x>0\) for \(x\ne0\)), and \(\Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\).
-Then \(\Sigma_{22\cdot1}\) is PSD, and
-\[
-w=z_2-\mu_2-\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)\sim N_q(0,\Sigma_{22\cdot1}),\qquad w\text{ and }z_1\text{ independent}
-\]
-So \(z_2=\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)+w\). For \(a\in\R^p\),
-\(N_q\bigl(\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1),\ \Sigma_{22\cdot1}\bigr)\) is the \textbf{conditional
-distribution of \(z_2\) given \(z_1=a\)}.
-\end{theorem}
-\begin{proof}
-\begin{board}[\(\Sigma'=\Sigma\) (Definition~\ref{h-def-mvn}), so \(\Sigma_{11}'=\Sigma_{11}\) and
-\(\Sigma_{21}'=\Sigma_{12}\) (\lec{5}, \lit{Theorem~2}(b)); \(\Sigma_{11}^{-1}\) exists (\lec{8}, \lit{Theorem~14}(c): PD
-\(\Rightarrow\) invertible) and is symmetric (\lec{2}, \lit{Corollary~12}); \(A=[I_p\ \ 0]\in\R^{p\times n}\),
-\(B=[-\Sigma_{21}\Sigma_{11}^{-1}\ \ I_q]\in\R^{q\times n}\),
-\(B'=\left(\begin{smallmatrix}-\Sigma_{11}^{-1}\Sigma_{12}\\I_q\end{smallmatrix}\right)\);
-blocks (\lec{5}, \lit{Theorem~2}(b),(c): transposed and multiplied block by block):]
-\boardtop
-\begin{align*}
-Az&=z_1,\qquad B(z-\mu)=-\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)+z_2-\mu_2=w\\
-\Sigma B'&=\begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\\Sigma_{21}&\Sigma_{22}\end{pmatrix}
-\begin{pmatrix}-\Sigma_{11}^{-1}\Sigma_{12}\\I_q\end{pmatrix}
-=\begin{pmatrix}-\Sigma_{11}\Sigma_{11}^{-1}\Sigma_{12}+\Sigma_{12}\\-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}+\Sigma_{22}\end{pmatrix}
-=\begin{pmatrix}0\\\Sigma_{22\cdot1}\end{pmatrix}\\
-A\Sigma B'&=[I_p\ \ 0]\begin{pmatrix}0\\\Sigma_{22\cdot1}\end{pmatrix}=0,\qquad
-B\Sigma B'=[-\Sigma_{21}\Sigma_{11}^{-1}\ \ I_q]\begin{pmatrix}0\\\Sigma_{22\cdot1}\end{pmatrix}=\Sigma_{22\cdot1}
-\end{align*}
-\end{board}
-\begin{board}[\(w=Bz-B\mu\), \(z_1=Az\):]
-\boardtop
-\begin{align*}
-w&\sim N_q(B\mu-B\mu,\ B\Sigma B')=N_q(0,\Sigma_{22\cdot1})&&\text{(Theorem~\ref{h-thm-linear})}\\
-\Sigma_{22\cdot1}&=\var(w)\text{ is PSD}&&\text{(Proposition~\ref{h-prop-moments}; \lec{9}, \lit{Theorem~3}(c))}\\
-A\Sigma B'&=0\implies Az,\ Bz\text{ independent}&&\text{(Theorem~\ref{h-thm-indep}(c))}\\
-&\implies z_1,\ w\text{ independent}&&\text{(\ref{f-indep})}
-\end{align*}
-\end{board}
-\nopagebreak
-\end{proof}
-The conditional mean is an affine function of \(a\), and \(\Sigma_{22\cdot1}\) does not depend on \(a\). With
-\(K=\Sigma_{11}^{-1}\Sigma_{12}\), \(K'\Sigma_{11}K=\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{11}\Sigma_{11}^{-1}\Sigma_{12}
-=\Sigma_{22}-\Sigma_{22\cdot1}\) is PSD (\lec{8}, \lit{Theorem~15}(a): \(M\) PSD \(\Rightarrow\) \(K'MK\) PSD); so
-\(c'\Sigma_{22}c-c'\Sigma_{22\cdot1}c=c'(\Sigma_{22}-\Sigma_{22\cdot1})c\geqslant0\) for \(c\in\R^q\). With
-\(\var(w)=\Sigma_{22\cdot1}\) and \(\var(z_2)=\Sigma_{22}\) (Proposition~\ref{h-prop-moments}; Theorem~\ref{h-thm-conditional},
-Corollary~\ref{h-cor-marginal}(a)), \(\var(c'w)=c'\Sigma_{22\cdot1}c\leqslant c'\Sigma_{22}c=\var(c'z_2)\)
-(\lec{9}, \lit{Theorem~3}(b)):
-knowing \(z_1\) can only reduce the variance.
-
-\begin{example}\label{h-exm-conditional}
-For \(z\) of Example~\ref{h-exm-marginal}, find the conditional distribution of \((z_3,z_4)'\) given \(z_1=a_1\),
-\(z_2=a_2\).
-\end{example}
-\textit{Solution.}
-\begin{board}[Theorem~\ref{h-thm-conditional} with \((z_1,z_2)'\), \((z_3,z_4)'\) as its \(z_1\), \(z_2\), \(p=q=2\): the
-blocks of \(\mu\) and \(\Sigma\):]
-\boardtop
-\begin{align*}
-\mu_1&=\begin{pmatrix}1\\0\end{pmatrix},\quad\mu_2=\begin{pmatrix}2\\2\end{pmatrix},\quad
-\Sigma_{11}=\begin{pmatrix}4&0\\0&1\end{pmatrix}\\
-\Sigma_{12}&=\begin{pmatrix}4&0\\2&2\end{pmatrix},\quad
-\Sigma_{21}=\begin{pmatrix}4&2\\0&2\end{pmatrix},\quad\Sigma_{22}=\begin{pmatrix}9&6\\6&9\end{pmatrix}
-\end{align*}
-\end{board}
-\begin{board}[\(x'\Sigma_{11}x=4x_1^2+x_2^2>0\) for \(x\ne0\): \(\Sigma_{11}\) is PD; \(\Sigma_{11}^{-1}\) by \lec{1},
-\lit{Proposition~13}(b) and \lec{2}, \lit{Theorem~15}; \(\Sigma_{21}\Sigma_{11}^{-1}\): the columns of \(\Sigma_{21}\) times
-\(\frac14\), \(1\) (\lec{1}, \lit{Proposition~13}(a)); \(\Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\):]
-\boardtop
-\begin{align*}
-\Sigma_{11}^{-1}&=\diag(\tfrac14,1),\qquad\Sigma_{21}\Sigma_{11}^{-1}=\begin{pmatrix}1&2\\0&2\end{pmatrix}\\
-\Sigma_{22\cdot1}&=\begin{pmatrix}9&6\\6&9\end{pmatrix}-\begin{pmatrix}1&2\\0&2\end{pmatrix}\begin{pmatrix}4&0\\2&2\end{pmatrix}
-=\begin{pmatrix}9&6\\6&9\end{pmatrix}-\begin{pmatrix}8&4\\4&4\end{pmatrix}=\begin{pmatrix}1&2\\2&5\end{pmatrix}
-\end{align*}
-\end{board}
-\begin{board}[The conditional mean \(\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1)\), \(a=(a_1,a_2)'\)
-(Theorem~\ref{h-thm-conditional}):]
-\[
-\begin{pmatrix}2\\2\end{pmatrix}+\begin{pmatrix}1&2\\0&2\end{pmatrix}\begin{pmatrix}a_1-1\\a_2\end{pmatrix}
-=\begin{pmatrix}a_1+2a_2+1\\2a_2+2\end{pmatrix},\qquad
-N_2\left(\begin{pmatrix}a_1+2a_2+1\\2a_2+2\end{pmatrix},\begin{pmatrix}1&2\\2&5\end{pmatrix}\right)
-\]
-Knowing \(z_1\), \(z_2\) reduces the variances of \(z_3\), \(z_4\) from \(\sigma_{33}=9\), \(\sigma_{44}=9\) to \(1\), \(5\).
-\end{board}
-
-\subsection*{4. The \(t\) and \(F\) distributions}
+\subsection*{3. The \(t\) and \(F\) distributions}
 
 \begin{facts}[start=6]
 \item\label{f-chisq} \(\chi^2_r\) (\textbf{chi-square}), \(t_\nu\), \(F_{a,b}\) (\(r,\nu,a,b\geqslant1\)): the
@@ -500,7 +414,7 @@ T^2&=(Z^2/1)/(V/\nu)\sim F_{1,\nu}&&\text{(\ref{f-chisq})}\\
 \nopagebreak
 \end{proof}
 
-\subsection*{5. Standardization, the density and quadratic forms}
+\subsection*{4. Standardization and the density}
 
 \begin{proposition}\label{h-prop-sqrt}
 Let \(\Sigma\) be PD, \(\Sigma=Q\Lambda Q'\) with \(Q\) orthogonal and \(\Lambda=\diag(\lambda_1,\dots,\lambda_n)\)
@@ -593,6 +507,173 @@ x=\exp(t'\mu+\frac12t'\Sigma t)\) (\ref{f-density}; (a) for \(\mu+\Sigma t\)): \
 \(\det(\sigma^2)=\sigma^2\), \((\sigma^2)^{-1}=1/\sigma^2\).
 \end{proof}
 
+\subsection*{5. Conditional distributions}
+
+\begin{facts}[start=12]
+\item\label{f-marginal} If \((u',v')'\) (\(u\in\R^p\), \(v\in\R^q\)) has the density \(f\) (\(f(a,b)\): its value at
+\((a',b')'\)), then \(u\) has the density \(f_u(a)=\int_{\R^q}f(a,b)\,\mathrm{d}b\), the \textbf{marginal density}, and
+\(\prb(u=a)=0\) (\(a\in\R^p\)).
+\end{facts}
+
+For \(u\), \(v\) with finitely many values and \(\prb(u=a)>0\), the conditional probability
+\(\prb(B\mid A)=\prb(A\cap B)/\prb(A)\) with \(A=\{u=a\}\), \(B=\{v=b\}\) is
+\(\prb(v=b\mid u=a)=\prb(u=a,\ v=b)/\prb(u=a)\). If \((u',v')'\) has a density, then \(\prb(u=a)=0\)
+(\ref{f-marginal}), and the densities take the place of the probabilities:
+\begin{definition}\label{h-def-conditional}
+Let \((u',v')'\) (\(u\in\R^p\), \(v\in\R^q\)) have the density \(f\), and let \(a\in\R^p\) with \(f_u(a)>0\)
+(\ref{f-marginal}). The \textbf{conditional density} of \(v\) given \(u=a\) is the function
+\[
+f(b\mid a)=\frac{f(a,b)}{f_u(a)}\qquad(b\in\R^q)
+\]
+It is a density: \(f(b\mid a)\geqslant0\) and \(\int_{\R^q}f(b\mid a)\,\mathrm{d}b=f_u(a)/f_u(a)=1\) (\ref{f-marginal},
+\ref{f-density}). The distribution with this density is the \textbf{conditional distribution} of \(v\) given \(u=a\); its
+mean vector and covariance matrix are the \textbf{conditional mean} and the \textbf{conditional covariance matrix} of
+\(v\) given \(u=a\).
+\end{definition}
+
+\begin{theorem}\label{h-thm-conditional}
+Let \(z\sim N_n(\mu,\Sigma)\) be partitioned as in Corollary~\ref{h-cor-marginal}(a), with \(\Sigma_{11}\) PD (\lec{8},
+\lit{Definition~13}: \(x'\Sigma_{11}x>0\) for \(x\ne0\); so \(\Sigma_{11}\) is invertible, \lec{8}, \lit{Theorem~14}(c)),
+\(\Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\), and
+\(m(a)=\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1)\) for \(a\in\R^p\).
+\begin{enumerate}
+\item \(\Sigma_{22\cdot1}\) is PSD, and \(w=z_2-m(z_1)\sim N_q(0,\Sigma_{22\cdot1})\) is independent of \(z_1\).
+\item If \(\Sigma_{22\cdot1}\) is PD, then \(\Sigma\) is PD, and for every \(a\in\R^p\) the conditional distribution of
+\(z_2\) given \(z_1=a\) (Definition~\ref{h-def-conditional}) is \(N_q\bigl(m(a),\Sigma_{22\cdot1}\bigr)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{board}[(a) \(\Sigma'=\Sigma\) (Definition~\ref{h-def-mvn}), so \(\Sigma_{11}'=\Sigma_{11}\) and
+\(\Sigma_{21}'=\Sigma_{12}\) (\lec{5}, \lit{Theorem~2}(b)); \(\Sigma_{11}^{-1}\) is symmetric (\lec{2},
+\lit{Corollary~12}); \(A=[I_p\ \ 0]\in\R^{p\times n}\), \(B=[-\Sigma_{21}\Sigma_{11}^{-1}\ \ I_q]\in\R^{q\times n}\),
+\(B'=\left(\begin{smallmatrix}-\Sigma_{11}^{-1}\Sigma_{12}\\I_q\end{smallmatrix}\right)\) (\lec{1}, \lit{Theorem~8});
+blocks (\lec{5}, \lit{Theorem~2}(b),(c): transposed and multiplied block by block):]
+\boardtop
+\begin{align*}
+Az&=z_1,\qquad B(z-\mu)=-\Sigma_{21}\Sigma_{11}^{-1}(z_1-\mu_1)+z_2-\mu_2=z_2-m(z_1)=w\\
+\Sigma B'&=\begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\\Sigma_{21}&\Sigma_{22}\end{pmatrix}
+\begin{pmatrix}-\Sigma_{11}^{-1}\Sigma_{12}\\I_q\end{pmatrix}
+=\begin{pmatrix}-\Sigma_{11}\Sigma_{11}^{-1}\Sigma_{12}+\Sigma_{12}\\-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}+\Sigma_{22}\end{pmatrix}
+=\begin{pmatrix}0\\\Sigma_{22\cdot1}\end{pmatrix}\\
+A\Sigma B'&=[I_p\ \ 0]\begin{pmatrix}0\\\Sigma_{22\cdot1}\end{pmatrix}=0,\qquad
+B\Sigma B'=[-\Sigma_{21}\Sigma_{11}^{-1}\ \ I_q]\begin{pmatrix}0\\\Sigma_{22\cdot1}\end{pmatrix}=\Sigma_{22\cdot1}
+\end{align*}
+\end{board}
+\begin{board}[\(w=Bz-B\mu\), \(z_1=Az\):]
+\boardtop
+\begin{align*}
+w&\sim N_q(B\mu-B\mu,\ B\Sigma B')=N_q(0,\Sigma_{22\cdot1})&&\text{(Theorem~\ref{h-thm-linear})}\\
+\Sigma_{22\cdot1}&=\var(w)\text{ is PSD}&&\text{(Proposition~\ref{h-prop-moments}; \lec{9}, \lit{Theorem~3}(c))}\\
+A\Sigma B'&=0\implies Az,\ Bz\text{ independent}&&\text{(Theorem~\ref{h-thm-indep}(c))}\\
+&\implies z_1,\ w\text{ independent}&&\text{(\ref{f-indep})}
+\end{align*}
+\end{board}
+\begin{board}[(b) \(L=\left(\begin{smallmatrix}A\\B\end{smallmatrix}\right)
+=\left(\begin{smallmatrix}I_p&0\\-\Sigma_{21}\Sigma_{11}^{-1}&I_q\end{smallmatrix}\right)\),
+\(L'=[A'\ \ B']=\left(\begin{smallmatrix}I_p&-\Sigma_{11}^{-1}\Sigma_{12}\\0&I_q\end{smallmatrix}\right)\)
+(\lec{5}, \lit{Theorem~2}(b)); \(A\Sigma=[\Sigma_{11}\ \ \Sigma_{12}]\), so \(A\Sigma A'=\Sigma_{11}\);
+\(B\Sigma A'=(A\Sigma B')'=0\) (\(\Sigma'=\Sigma\); \lec{1}, \lit{Theorem~8}); \(A\Sigma B'\), \(B\Sigma B'\) from (a);
+blocks by \lec{5}, \lit{Theorem~2}(c):]
+\[
+L\Sigma L'=\begin{pmatrix}A\Sigma A'&A\Sigma B'\\B\Sigma A'&B\Sigma B'\end{pmatrix}
+=\begin{pmatrix}\Sigma_{11}&0\\0&\Sigma_{22\cdot1}\end{pmatrix}
+\]
+\end{board}
+\begin{board}[\(\Sigma\) is PD: for \(x=(s',t')'\ne0\) (\(s\in\R^p\), \(t\in\R^q\)), let
+\(y_1=s+\Sigma_{11}^{-1}\Sigma_{12}t\), \(y_2=t\), \(y=(y_1',y_2')'\); then
+\(L'y=\left(\begin{smallmatrix}y_1-\Sigma_{11}^{-1}\Sigma_{12}y_2\\y_2\end{smallmatrix}\right)=x\), so \(y\ne0\)
+(\(L'0=0\)): \(y_1\ne0\) or \(y_2\ne0\); \(\Sigma_{11}\), \(\Sigma_{22\cdot1}\) PD (\lec{8}, \lit{Definition~13}):]
+\boardtop
+\begin{align*}
+x'\Sigma x&=(L'y)'\Sigma L'y=y'L\Sigma L'y&&\text{(\lec{1}, \lit{Theorem~8})}\\
+&=y_1'\Sigma_{11}y_1+y_2'\Sigma_{22\cdot1}y_2&&\text{(\lec{5}, \lit{Theorem~2}(c))}\\
+&>0&&\text{(the term with \(y_i\ne0\) is \(>0\), the other \(\geqslant0\))}
+\end{align*}
+\end{board}
+\begin{board}[\(\Sigma_{22\cdot1}\) is invertible (\lec{8}, \lit{Theorem~14}(c)); \lec{5}, \lit{Corollary~4} and
+\lit{Theorem~19}(a) with \(\Sigma_{11}\), \(\Sigma_{12}\), \(\Sigma_{21}\), \(\Sigma_{22}\), \(\Sigma_{22\cdot1}\) for
+their \(A\), \(B\), \(C\), \(D\), \(S\), whose outer factors in Corollary~4 are \(L'\), \(L\); for \(x=(a',b')'\) (\(a\in\R^p\),
+\(b\in\R^q\)), \(L(x-\mu)\) as \(Az\), \(B(z-\mu)\) in (a); blocks by \lec{5}, \lit{Theorem~2}(c):]
+\boardtop
+\begin{align*}
+\Sigma^{-1}&=L'\begin{pmatrix}\Sigma_{11}^{-1}&0\\0&\Sigma_{22\cdot1}^{-1}\end{pmatrix}L,\qquad
+\det\Sigma=\det\Sigma_{11}\det\Sigma_{22\cdot1}\\
+L(x-\mu)&=\begin{pmatrix}a-\mu_1\\b-m(a)\end{pmatrix}\\
+(x-\mu)'\Sigma^{-1}(x-\mu)&=\bigl(L(x-\mu)\bigr)'\begin{pmatrix}\Sigma_{11}^{-1}&0\\0&\Sigma_{22\cdot1}^{-1}\end{pmatrix}L(x-\mu)
+&&\text{(\lec{1}, \lit{Theorem~8})}\\
+&=(a-\mu_1)'\Sigma_{11}^{-1}(a-\mu_1)+\bigl(b-m(a)\bigr)'\Sigma_{22\cdot1}^{-1}\bigl(b-m(a)\bigr)
+\end{align*}
+\end{board}
+\begin{board}[\(f\), \(f_1\), \(g_a\): the densities of \(N_n(\mu,\Sigma)\), \(N_p(\mu_1,\Sigma_{11})\),
+\(N_q(m(a),\Sigma_{22\cdot1})\) in Theorem~\ref{b10.8} (\(\Sigma\), \(\Sigma_{11}\), \(\Sigma_{22\cdot1}\) PD); \(z\)
+has the density \(f\) (Theorem~\ref{b10.8}(c)); \(n=p+q\), \(\det\Sigma_{11}>0\), \(\det\Sigma_{22\cdot1}>0\) (\lec{8},
+\lit{Theorem~14}(c)), and the previous board:]
+\boardtop
+\begin{align*}
+f(a,b)&=\frac1{(2\pi)^{n/2}(\det\Sigma)^{1/2}}\exp\Bigl(-\frac12(x-\mu)'\Sigma^{-1}(x-\mu)\Bigr)\quad(x=(a',b')')
+&&\text{(Theorem~\ref{b10.8})}\\
+&=\frac1{(2\pi)^{p/2}(\det\Sigma_{11})^{1/2}}\exp\Bigl(-\frac12(a-\mu_1)'\Sigma_{11}^{-1}(a-\mu_1)\Bigr)\\*
+&\qquad\cdot\frac1{(2\pi)^{q/2}(\det\Sigma_{22\cdot1})^{1/2}}
+\exp\Bigl(-\frac12\bigl(b-m(a)\bigr)'\Sigma_{22\cdot1}^{-1}\bigl(b-m(a)\bigr)\Bigr)\\*
+&=f_1(a)\,g_a(b)\\
+f_{z_1}(a)&=\int_{\R^q}f(a,b)\,\mathrm{d}b=f_1(a)\int_{\R^q}g_a(b)\,\mathrm{d}b=f_1(a)>0
+&&\text{(\ref{f-marginal}; Theorem~\ref{b10.8}(a))}\\
+f(b\mid a)&=f(a,b)/f_{z_1}(a)=g_a(b)&&\text{(Definition~\ref{h-def-conditional})}
+\end{align*}
+The conditional distribution of \(z_2\) given \(z_1=a\) is the distribution with the density \(g_a\)
+(Definition~\ref{h-def-conditional}), which is \(N_q(m(a),\Sigma_{22\cdot1})\) (Theorem~\ref{b10.8}(b)).
+\end{board}
+\nopagebreak
+\end{proof}
+In (b), the conditional mean \(m(a)=(\mu_2-\Sigma_{21}\Sigma_{11}^{-1}\mu_1)+\Sigma_{21}\Sigma_{11}^{-1}a\) is a constant vector plus a constant matrix times \(a\), and the conditional covariance matrix
+\(\Sigma_{22\cdot1}\) does not depend on \(a\) (Definition~\ref{h-def-conditional}, Proposition~\ref{h-prop-moments}). With
+\(K=\Sigma_{11}^{-1}\Sigma_{12}\), \(K'=\Sigma_{12}'(\Sigma_{11}^{-1})'=\Sigma_{21}\Sigma_{11}^{-1}\) (\lec{1},
+\lit{Theorem~8}; \(\Sigma_{12}'=\Sigma_{21}\), \lec{5}, \lit{Theorem~2}(b) with \(\Sigma'=\Sigma\); \lec{2},
+\lit{Corollary~12}), and \(K'\Sigma_{11}K=\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{11}\Sigma_{11}^{-1}\Sigma_{12}
+=\Sigma_{22}-\Sigma_{22\cdot1}\) is PSD (\(\Sigma_{11}\) PD, so PSD, \lec{8}, \lit{Definition~13}; \lec{8}, \lit{Theorem~15}(a): \(M\) PSD \(\Rightarrow\) \(K'MK\) PSD); so
+\(c'\Sigma_{22}c-c'\Sigma_{22\cdot1}c=c'(\Sigma_{22}-\Sigma_{22\cdot1})c\geqslant0\) for \(c\in\R^q\). For \(y_a\sim N_q(m(a),\Sigma_{22\cdot1})\) (Theorem~\ref{b10.8}(b)), the conditional distribution of (b),
+\(\var(y_a)=\Sigma_{22\cdot1}\) and \(\var(z_2)=\Sigma_{22}\) (Proposition~\ref{h-prop-moments};
+Corollary~\ref{h-cor-marginal}(a)); so \(\var(c'y_a)=c'\Sigma_{22\cdot1}c\leqslant c'\Sigma_{22}c=\var(c'z_2)\)
+(\lec{9}, \lit{Theorem~3}(c)): knowing \(z_1=a\) can only reduce the variance of \(c'z_2\).
+
+\begin{example}\label{h-exm-conditional}
+For \(z\) of Example~\ref{h-exm-marginal}, find the conditional distribution of \((z_3,z_4)'\) given \(z_1=a_1\),
+\(z_2=a_2\).
+\end{example}
+\textit{Solution.}
+\begin{board}[Theorem~\ref{h-thm-conditional} with \((z_1,z_2)'\), \((z_3,z_4)'\) as its \(z_1\), \(z_2\), \(p=q=2\): the
+blocks of \(\mu\) and \(\Sigma\):]
+\boardtop
+\begin{align*}
+\mu_1&=\begin{pmatrix}1\\0\end{pmatrix},\quad\mu_2=\begin{pmatrix}2\\2\end{pmatrix},\quad
+\Sigma_{11}=\begin{pmatrix}4&0\\0&1\end{pmatrix}\\
+\Sigma_{12}&=\begin{pmatrix}4&0\\2&2\end{pmatrix},\quad
+\Sigma_{21}=\begin{pmatrix}4&2\\0&2\end{pmatrix},\quad\Sigma_{22}=\begin{pmatrix}9&6\\6&9\end{pmatrix}
+\end{align*}
+\end{board}
+\begin{board}[\(x'\Sigma_{11}x=4x_1^2+x_2^2>0\) for \(x\ne0\): \(\Sigma_{11}\) is PD; \(\Sigma_{11}^{-1}\) by \lec{1},
+\lit{Proposition~13}(b) and \lec{2}, \lit{Theorem~15}; \(\Sigma_{21}\Sigma_{11}^{-1}\): the columns of \(\Sigma_{21}\) times
+\(\frac14\), \(1\) (\lec{1}, \lit{Proposition~13}(a)); \(\Sigma_{22\cdot1}=\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\):]
+\boardtop
+\begin{align*}
+\Sigma_{11}^{-1}&=\diag(\tfrac14,1),\qquad\Sigma_{21}\Sigma_{11}^{-1}=\begin{pmatrix}1&2\\0&2\end{pmatrix}\\
+\Sigma_{22\cdot1}&=\begin{pmatrix}9&6\\6&9\end{pmatrix}-\begin{pmatrix}1&2\\0&2\end{pmatrix}\begin{pmatrix}4&0\\2&2\end{pmatrix}
+=\begin{pmatrix}9&6\\6&9\end{pmatrix}-\begin{pmatrix}8&4\\4&4\end{pmatrix}=\begin{pmatrix}1&2\\2&5\end{pmatrix}
+\end{align*}
+\end{board}
+\begin{board}[\(x'\Sigma_{22\cdot1}x=x_1^2+4x_1x_2+5x_2^2=(x_1+2x_2)^2+x_2^2>0\) for \(x\ne0\): \(\Sigma_{22\cdot1}\) is PD;
+the conditional mean \(m(a)=\mu_2+\Sigma_{21}\Sigma_{11}^{-1}(a-\mu_1)\), \(a=(a_1,a_2)'\)
+(Theorem~\ref{h-thm-conditional}(b)):]
+\[
+\begin{pmatrix}2\\2\end{pmatrix}+\begin{pmatrix}1&2\\0&2\end{pmatrix}\begin{pmatrix}a_1-1\\a_2\end{pmatrix}
+=\begin{pmatrix}a_1+2a_2+1\\2a_2+2\end{pmatrix},\qquad
+N_2\left(\begin{pmatrix}a_1+2a_2+1\\2a_2+2\end{pmatrix},\begin{pmatrix}1&2\\2&5\end{pmatrix}\right)
+\]
+Knowing \(z_1\), \(z_2\) reduces the variances of \(z_3\), \(z_4\) from \(\sigma_{33}=9\), \(\sigma_{44}=9\) to \(1\), \(5\).
+\end{board}
+
+\subsection*{6. Quadratic forms}
+
 \begin{theorem}\label{h-thm-quadratic-chisq}
 Let \(z\sim N_n(\mu,\sigma^2I_n)\) (\(\sigma>0\)), and \(A\in\R^{n\times n}\) symmetric, \(A^2=A\), \(\rank A=r\geqslant1\),
 \(A\mu=0\). Then \(z'Az/\sigma^2\sim\chi^2_r\).
@@ -635,7 +716,7 @@ K(\sigma^2I_n)A'=\sigma^2KA=0\implies Kz,\ Az\text{ independent}\implies Kz,\ z'
 \nopagebreak
 \end{proof}
 
-\subsection*{6. One normal sample}
+\subsection*{7. One normal sample}
 
 \begin{theorem}\label{h-thm-one-sample}
 Let \(n\geqslant2\), \(x_1,\dots,x_n\) independent \(N(\mu,\sigma^2)\) variables (\(\sigma>0\)),
@@ -724,7 +805,7 @@ So \([(n-1)s^2/c_2,\ (n-1)s^2/c_1]\) is a confidence interval for \(\sigma^2\) w
 
 \bigskip
 \textbf{Practice.} The Exercises and Problems of the textbook, Chapters~\bookex{10}{10} and~\bookex{11}{11}: normal vectors, linear
-transformations and marginal distributions, independence, conditional distributions, the density, the chi-square,
-\(t\) and \(F\) distributions, quadratic forms in normal vectors, and one normal sample.
+transformations and marginal distributions, independence, the chi-square, \(t\) and \(F\) distributions, the density,
+conditional distributions, quadratic forms in normal vectors, and one normal sample.
 
 \end{document}

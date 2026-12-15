@@ -312,7 +312,7 @@ of \(y\): \(H_0\) is rejected if the observed \(y\) lies in \(\mathcal R\). The 
 \textbf{test statistic} \(T\) computed from \(y\), as \(\{T>c\}\) or \(\{\lvert T\rvert>c\}\). When \(H_0\) is rejected at
 level \(\alpha\), the departure from \(H_0\) is \textbf{significant} at level \(\alpha\). A \textbf{confidence interval}
 of level \(1-\alpha\) for \(\theta\in\R\) is an interval \([L,U]\) computed from \(y\) with
-\(\prb(L\leqslant\theta\leqslant U)=1-\alpha\) for all parameter values (\lec{10}, \lit{Definition~18}). The distributions
+\(\prb(L\leqslant\theta\leqslant U)=1-\alpha\) for all parameter values (\lec{10}, \lit{Definition~19}). The distributions
 \(\chi^2_r\), \(t_\nu\), \(F_{a,b}\) and their quantiles \(t_{\nu,\tau}\), \(F_{a,b,\tau}\) are those of \ref{f-chisq},
 \ref{f-quantile}.
 \end{definition}
@@ -341,17 +341,17 @@ THX\beta&=TX\beta=K\beta,\qquad THH'T'=THT'=TXGX'T'=KGK'&&\text{(\lec{11}, \lit{
 \(X'X\) is invertible and \((X'X)^{-1}\) is its only g-inverse (\lec{11}, \lit{Theorem~2}(b), \lit{Definition~8}), every \(a'\beta\)
 is estimable (Theorem~\ref{h-thm-estimable}(a)), and \(K=I_p\) gives \(\hat\beta\).
 \begin{board}[(b) \(y\sim N_n(X\beta,\sigma^2I_n)\); \lec{11}, \lit{Theorem~10}(c)--(e); \(z\sim N_n(\mu,\sigma^2I_n)\),
-\(A'=A=A^2\), \(\rank A=d\geqslant1\), \(A\mu=0\) \(\Rightarrow\) \(z'Az/\sigma^2\sim\chi^2_d\) (\lec{10}, \lit{Theorem~15}):]
+\(A'=A=A^2\), \(\rank A=d\geqslant1\), \(A\mu=0\) \(\Rightarrow\) \(z'Az/\sigma^2\sim\chi^2_d\) (\lec{10}, \lit{Theorem~16}):]
 \boardtop
 \begin{align*}
 \mathrm{SSE}&=y'My,\quad M'=M=M^2\\
 \rank M&=n-r\geqslant1,\quad MX\beta=0\\
-\mathrm{SSE}/\sigma^2&\sim\chi^2_{n-r}&&\text{(\lec{10}, \lit{Theorem~15}, \(z=y\), \(A=M\))}\\
+\mathrm{SSE}/\sigma^2&\sim\chi^2_{n-r}&&\text{(\lec{10}, \lit{Theorem~16}, \(z=y\), \(A=M\))}\\
 \prb(\mathrm{SSE}=0)&=\prb(\mathrm{SSE}/\sigma^2=0)=0&&\text{(\ref{f-quantile})}
 \end{align*}
 \end{board}
 \begin{board}[(c) \(K\beta^0=(TH)y\) ((a)); for \(z\sim N_n(\mu,\sigma^2I_n)\), \(A'=A=A^2\) and \(BA=0\), \(Bz\) and
-\(z'Az\) are independent (\lec{10}, \lit{Theorem~16}(b)); here \(z=y\), and \(TH\), \(M\) for \(B\), \(A\):]
+\(z'Az\) are independent (\lec{10}, \lit{Theorem~17}(b)); here \(z=y\), and \(TH\), \(M\) for \(B\), \(A\):]
 \[
 (TH)M=T(HM)=0\implies K\beta^0\text{ and }\mathrm{SSE}=y'My\text{ independent}\qquad\text{(\lec{11}, \lit{Theorem~10}(c))}
 \]
@@ -392,11 +392,11 @@ T&=\frac z{s/\sigma}=\frac z{\sqrt{v/(n-r)}}\sim t_{n-r}&&\text{(\ref{f-chisq})}
 \end{align*}
 \end{board}
 \begin{board}[(b) For \(T\sim t_\nu\): \(t_{\nu,1-\alpha/2}>0\) and
-\(\prb(-t_{\nu,1-\alpha/2}\leqslant T\leqslant t_{\nu,1-\alpha/2})=1-\alpha\) (\lec{10}, \lit{Theorem~11}(a));
+\(\prb(-t_{\nu,1-\alpha/2}\leqslant T\leqslant t_{\nu,1-\alpha/2})=1-\alpha\) (\lec{10}, \lit{Theorem~9}(a));
 \(\SE=\SE(a'\beta^0)>0\) with probability \(1\):]
 \boardtop
 \begin{align*}
-\prb(\lvert T\rvert\leqslant t^*)&=1-\alpha\quad(T\sim t_{n-r}\text{ by (a)})&&\text{(\lec{10}, \lit{Theorem~11}(a))}\\
+\prb(\lvert T\rvert\leqslant t^*)&=1-\alpha\quad(T\sim t_{n-r}\text{ by (a)})&&\text{(\lec{10}, \lit{Theorem~9}(a))}\\
 \lvert T\rvert\leqslant t^*&\iff a'\beta^0-t^*\SE\leqslant a'\beta\leqslant a'\beta^0+t^*\SE&&(\SE>0)\\
 &\implies\prb(a'\beta\text{ in the interval})=1-\alpha\text{ for all }\beta,\sigma^2&&\text{(row 1; Definition~\ref{h-def-normal})}\\
 H_0&\colon a'\beta=m_0\implies T_0=T\\
@@ -468,12 +468,12 @@ rejects exactly when that of Theorem~\ref{h-thm-t}(b) does.
 Definition~\ref{h-def-testable}), nor does \(s^2=y'My/(n-r)\) (\lec{11}, \lit{Theorem~10}(b),(e)).
 \begin{board}[\(H_0\) holds: \(K\beta=m\); \(Q=(K\beta^0-m)'V^{-1}(K\beta^0-m)\); \(V\) is PD (the lines after
 Definition~\ref{h-def-testable}); for \(z\sim N_q(\mu,\Sigma)\) with \(\Sigma\) PD,
-\((z-\mu)'\Sigma^{-1}(z-\mu)\sim\chi^2_q\) (\lec{10}, \lit{Theorem~13}):]
+\((z-\mu)'\Sigma^{-1}(z-\mu)\sim\chi^2_q\) (\lec{10}, \lit{Theorem~11}):]
 \boardtop
 \begin{align*}
 K\beta^0&\sim N_q(m,\sigma^2V)&&\text{(Theorem~\ref{h-thm-sampling}(a); \(H_0\))}\\
 \tfrac1\sigma(K\beta^0-m)&\sim N_q(0,V)&&\text{(\lec{10}, \lit{Theorem~3})}\\
-Q/\sigma^2&=\bigl[\tfrac1\sigma(K\beta^0-m)\bigr]'V^{-1}\bigl[\tfrac1\sigma(K\beta^0-m)\bigr]\sim\chi^2_q&&\text{(\lec{10}, \lit{Theorem~13})}\\
+Q/\sigma^2&=\bigl[\tfrac1\sigma(K\beta^0-m)\bigr]'V^{-1}\bigl[\tfrac1\sigma(K\beta^0-m)\bigr]\sim\chi^2_q&&\text{(\lec{10}, \lit{Theorem~11})}\\
 \mathrm{SSE}/\sigma^2&\sim\chi^2_{n-r},\text{ independent of }Q/\sigma^2\text{ (a function of }K\beta^0)&&\text{(Theorem~\ref{h-thm-sampling}(b),(c); \ref{f-prob})}\\
 F&=\frac{Q/q}{s^2}=\frac{(Q/\sigma^2)/q}{(\mathrm{SSE}/\sigma^2)/(n-r)}\sim F_{q,n-r}&&\text{(\ref{f-chisq})}\\
 \prb(F&>F_{q,n-r,1-\alpha})=1-(1-\alpha)=\alpha&&\text{(\ref{f-quantile}, \ref{f-prob})}
@@ -483,7 +483,7 @@ F&=\frac{Q/q}{s^2}=\frac{(Q/\sigma^2)/q}{(\mathrm{SSE}/\sigma^2)/(n-r)}\sim F_{q
 \[
 F=\frac{(a'\beta^0-m)^2}{s^2a'Ga}=\Bigl(\frac{a'\beta^0-m}{\SE(a'\beta^0)}\Bigr)^2=T_0^2
 \]
-and \(F>F_{1,n-r,1-\alpha}\iff T_0^2>(t^*)^2\iff\lvert T_0\rvert>t^*\) (\lec{10}, \lit{Theorem~11}(a),(b):
+and \(F>F_{1,n-r,1-\alpha}\iff T_0^2>(t^*)^2\iff\lvert T_0\rvert>t^*\) (\lec{10}, \lit{Theorem~9}(a),(b):
 \(t_{\nu,1-\alpha/2}>0\), \(t_{\nu,1-\alpha/2}^2=F_{1,\nu,1-\alpha}\)).
 \end{proof}
 
@@ -601,9 +601,9 @@ y'My&=e'e=\mathrm{SSE}&&\text{(\lec{11}, \lit{Theorem~10}(e))}
 \boardtop
 \begin{align*}
 AX_1\beta&=\mu_1A(d_1+\dots+d_g)=\mu_1(H\one_n-\bar J_n\one_n)=\mu_1(\one_n-\one_n)=0&&\text{(\(H_0\))}\\
-\mathrm{SSR}/\sigma^2&=y'Ay/\sigma^2\sim\chi^2_{g-1}&&\text{(\lec{10}, \lit{Theorem~15})}\\
+\mathrm{SSR}/\sigma^2&=y'Ay/\sigma^2\sim\chi^2_{g-1}&&\text{(\lec{10}, \lit{Theorem~16})}\\
 \mathrm{SSE}/\sigma^2&=y'My/\sigma^2\sim\chi^2_{n-g}&&\text{(Theorem~\ref{h-thm-sampling}(b), \(r=g\))}\\
-\mathrm{SSR}&\text{ and }\mathrm{SSE}\text{ are independent }(AM=0)&&\text{(\lec{10}, \lit{Theorem~16}(a))}\\
+\mathrm{SSR}&\text{ and }\mathrm{SSE}\text{ are independent }(AM=0)&&\text{(\lec{10}, \lit{Theorem~17}(a))}\\
 F&=\frac{(\mathrm{SSR}/\sigma^2)/(g-1)}{(\mathrm{SSE}/\sigma^2)/(n-g)}\sim F_{g-1,n-g},\ \prb(F>F_{g-1,n-g,1-\alpha})=\alpha&&\text{(\ref{f-prob}--\ref{f-quantile})}
 \end{align*}
 \end{board}
