@@ -25235,14 +25235,17 @@ Let \(A\in\R^{p\times p}\) be PD. Then \(\log\det A\leqslant\tr A-p\), with equa
 \end{proof}
 
 \begin{definition}[\citeat{casella-berger}{Definitions~5.1.1, 7.2.4, (7.2.3)}, \citeat{tu-mc}{\S13}]\label{r14-def-likelihood}
-Let \(x_1,\dots,x_n\in\R^p\) be independent random vectors, each \(N_p(\mu,\Sigma)\) with \(\Sigma\) PD: a \textbf{random sample} from
-\(N_p(\mu,\Sigma)\). Each \(x_i\) has the density \(f(\cdot\,;\mu,\Sigma)\) of Theorem~\ref{r14-thm-mvn-density}, and
-\((x_1',\dots,x_n')'\) has the density \(f(x_1;\mu,\Sigma)\cdots f(x_n;\mu,\Sigma)\). For observed values \(x_1,\dots,x_n\), the function
+Let the distribution of a random vector \(y\) depend on unknown parameters \(\vartheta\), and let \(y\) have the density
+\(f(\cdot\,;\vartheta)\), or, if \(y\) is discrete, the probabilities \(f(x;\vartheta)=\prb(y=x)\). For the observed value of \(y\), the function \(\vartheta\mapsto f(y;\vartheta)\) is the
+\textbf{likelihood}, its logarithm is the \textbf{log-likelihood}, and values of \(\vartheta\) at which the likelihood
+is largest are \textbf{maximum likelihood estimates} (MLE) of \(\vartheta\). A random vector \(g(y)\), with \(g\) involving no unknown parameters, whose value at the observed \(y\) is an MLE whenever an MLE exists, is a \textbf{maximum likelihood estimator} of \(\vartheta\); its entries are estimators of the entries of \(\vartheta\) (Definition~\ref{r11-def-estimator}). Let \(x_1,\dots,x_n\in\R^p\) be independent
+random vectors, each \(N_p(\mu,\Sigma)\) with \(\Sigma\) PD: a \textbf{random sample} from \(N_p(\mu,\Sigma)\). Each \(x_i\)
+has the density \(f(\cdot\,;\mu,\Sigma)\) of Theorem~\ref{r14-thm-mvn-density}, and \(y=(x_1',\dots,x_n')'\) has the density
+\(f(x_1;\mu,\Sigma)\cdots f(x_n;\mu,\Sigma)\) (independent random vectors with densities: the paragraph before Theorem~\ref{r14-thm-mvn-density}). So for observed values \(x_1,\dots,x_n\) the likelihood of
+\(\vartheta=(\mu,\Sigma)\) is
 \[
 L(\mu,\Sigma)=\prod_{i=1}^nf(x_i;\mu,\Sigma)\qquad(\mu\in\R^p,\ \Sigma\in\R^{p\times p}\text{ PD})
 \]
-is the \textbf{likelihood}, and values \(\hat\mu\), \(\hat\Sigma\) at which \(L\) is largest are \textbf{maximum likelihood estimates}
-of \(\mu\) and \(\Sigma\).
 \end{definition}
 
 \begin{theorem}[\citeat{abadir-magnus}{Exercises~13.61, 12.20}, \citeat{tu-mc}{\S13}, \citeat{casella-berger}{\S7.2.2, Example~7.2.11}]\label{r14-thm-mle}
@@ -30097,14 +30100,26 @@ and (A3), \(\cov(\hat\beta,e)=\cov(A\varepsilon,M\varepsilon)=A(\sigma^2I_n)M'=\
 \end{itemize}
 \end{proof}
 
+\begin{definition}[\citeat{tu-clm}{Theorem~3.5}, \citeat{searle-khuri}{Theorems~11.1, 12.3}]\label{r11-def-blue}
+Let \(y\) be a random vector in \(\R^n\) with \(\expc(y)=X\beta\), where \(X\in\R^{n\times p}\) is known and
+\(\beta\in\R^p\) is unknown, and let \(K\in\R^{m\times p}\) be constant. A \textbf{linear estimator} of \(K\beta\) is a
+random vector \(Cy\) with a known constant \(C\in\R^{m\times n}\) (its entries are estimators, Definition~\ref{r11-def-estimator}: \(C\) involves no unknown parameter); it is a \textbf{linear unbiased estimator} of \(K\beta\)
+if \(\expc(Cy)=K\beta\) for every \(\beta\in\R^p\). If \(y\) has a covariance matrix (Definition~\ref{r11-def-random}),
+a linear unbiased estimator \(T\) of \(K\beta\) is a \textbf{best linear unbiased estimator} (\textbf{BLUE}) of
+\(K\beta\) if \(\var(\tilde T)-\var(T)\) is positive semidefinite (Definition~\ref{r8-def-definite}) for every linear
+unbiased estimator \(\tilde T\) of \(K\beta\) and all values of the parameters. For \(m=1\), \(K=a'\) with \(a\in\R^p\), this says
+\(\var(\tilde T)\geqslant\var(T)\) (a \(1\times1\) matrix \(d\) is PSD if and only if \(x\,d\,x=x^2d\geqslant0\) for every \(x\in\R\), that is, \(d\geqslant0\)):
+\(T\) has the smallest variance among the linear unbiased estimators of \(a'\beta\).
+\end{definition}
+
 \needspace{14\baselineskip}
 \begin{theorem}[Gauss--Markov; \citeat{tu-clm}{Theorem~3.5}, \citeat{searle-khuri}{Theorem~11.1}]\label{r11-thm-gauss-markov}
 Assume (A1)--(A4), and let \(\hat\beta=(X'X)^{-1}X'y\). Let \(C\in\R^{(k+1)\times n}\) be constant, and let
-\(\tilde\beta=Cy\) be a \textbf{linear unbiased estimator} of \(\beta\): \(\expc(Cy)=\beta\) for every
-\(\beta\in\R^{k+1}\). Then \(\var(\tilde\beta)-\var(\hat\beta)\) is positive semidefinite, and it is \(0\)
+\(\tilde\beta=Cy\) be a linear unbiased estimator of \(\beta\) (Definition~\ref{r11-def-blue}: \(\expc(Cy)=\beta\) for every
+\(\beta\in\R^{k+1}\)). Then \(\var(\tilde\beta)-\var(\hat\beta)\) is positive semidefinite, and it is \(0\)
 only if \(\tilde\beta=\hat\beta\). Consequently \(\var(a'\tilde\beta)\geqslant\var(a'\hat\beta)\) for every
-\(a\in\R^{k+1}\); in particular \(\var(\tilde\beta_j)\geqslant\var(\hat\beta_j)\) for \(j=0,\dots,k\). We
-say that \(\hat\beta\) is the BLUE of \(\beta\).
+\(a\in\R^{k+1}\); in particular \(\var(\tilde\beta_j)\geqslant\var(\hat\beta_j)\) for \(j=0,\dots,k\). So
+\(\hat\beta\), a linear unbiased estimator of \(\beta\) (Theorem~\ref{r11-thm-unbiased}(a)), is a BLUE of \(\beta\).
 \end{theorem}
 \begin{proof}
 \begin{itemize}
@@ -30134,7 +30149,7 @@ In Example~\ref{r11-exm-running}, under (A1)--(A4), with \(X=[\one_4\ (2,0,2,0)'
 \]
 the rows \(x_1'=(1,2,3)\) and \(x_2'=(1,0,3)\) of \(X\) give \(\expc(y_1-y_2)=x_1'\beta-x_2'\beta=(0,2,0)\beta=2\beta_1\) by (A1). So
 \(c'y=\frac12(y_1-y_2)\), with \(c=\frac12(1,-1,0,0)'\), is a linear unbiased estimator of \(\beta_1\) (\(a=(0,1,0)'\)); its
-variance is \(\sigma^2c'c=\sigma^2/2\). The entry \(\hat\beta_1=\frac14(y_1-y_2+y_3-y_4)\) of the BLUE \(\hat\beta\), row \(2\) of
+variance is \(\sigma^2c'c=\sigma^2/2\). The entry \(\hat\beta_1=\frac14(y_1-y_2+y_3-y_4)\) of \(\hat\beta\), row \(2\) of
 \((X'X)^{-1}X'y\), has variance \(\sigma^2\cdot\frac14\), the \((2,2)\) entry of
 \(\sigma^2(X'X)^{-1}\) (Theorem~\ref{r11-thm-unbiased}(b)). As in the proof of Theorem~\ref{r11-thm-gauss-markov}, write
 \(c'=a'(X'X)^{-1}X'+d'\). Here \(X'c=\frac12(x_1-x_2)=\frac12(0,2,0)'=a\) (Theorem~\ref{r1-thm-views}(b): the columns of \(X'\) are the transposed
@@ -30219,7 +30234,7 @@ unknown. Then \(X'V^{-1}X\) is invertible. Put
 \begin{enumerate}
 \item \(\tilde\beta\) is the unique minimizer of \((y-X\beta)'V^{-1}(y-X\beta)\), \(\expc(\tilde\beta)=\beta\) and
 \(\var(\tilde\beta)=\sigma^2(X'V^{-1}X)^{-1}\).
-\item \(\tilde\beta\) is the BLUE of \(\beta\): for every linear unbiased estimator \(\check\beta=Cy\) of \(\beta\), with
+\item \(\tilde\beta\) is a BLUE of \(\beta\) (Definition~\ref{r11-def-blue}): for every linear unbiased estimator \(\check\beta=Cy\) of \(\beta\), with
 \(C\in\R^{p\times n}\) constant, \(\var(\check\beta)-\var(\tilde\beta)\) is PSD, and it is \(0\) only if \(\check\beta=\tilde\beta\);
 so \(\var(c'\check\beta)\geqslant\var(c'\tilde\beta)\) for every \(c\in\R^p\).
 \item \(\hat\beta=(X'X)^{-1}X'y\) is unbiased, and \(\var(\hat\beta)=\sigma^2(X'X)^{-1}X'VX(X'X)^{-1}\); the matrix
@@ -31503,11 +31518,9 @@ and~\ref{r6-thm-idempotent}(c)), gives \(\expc(\mathrm{SSR})=k\sigma^2+\beta'X'P
 
 \begin{definition}[\citeat{searle-khuri}{Definition~12.1}, \citeat{bapat}{\S7.2}]\label{r11-def-estimable}
 Consider the linear model \(y=X\beta+\varepsilon\) under (A1), with \(X\in\R^{n\times(k+1)}\) of any rank, and let
-\(a\in\R^{k+1}\). A \textbf{linear estimator} is a random variable \(c'y\) with a constant \(c\in\R^n\); it is a
-\textbf{linear unbiased estimator} of \(a'\beta\) if \(\expc(c'y)=a'\beta\) for every \(\beta\in\R^{k+1}\). The
-function \(a'\beta\) is \textbf{estimable} if it has a linear unbiased estimator. A linear unbiased estimator of
-\(a'\beta\) whose variance is the smallest among all linear unbiased estimators of \(a'\beta\) is a \textbf{best linear
-unbiased estimator} (\textbf{BLUE}) of \(a'\beta\).
+\(a\in\R^{k+1}\). The function \(a'\beta\) is \textbf{estimable} if it has a linear unbiased estimator
+(Definition~\ref{r11-def-blue} with \(K=a'\): a random variable \(c'y\), \(c\in\R^n\) a known constant, with
+\(\expc(c'y)=a'\beta\) for every \(\beta\in\R^{k+1}\)).
 \end{definition}
 
 \needspace{12\baselineskip}
@@ -31698,9 +31711,8 @@ so (A1) holds, and \(y_1,\dots,y_n\) are independent with \(y_i\sim N(x_i'\beta,
 (Theorem~\ref{r14-thm-mvn-iid}(a)). In general, let \(\alpha\in(0,1)\), and let the distribution of a random vector \(y\)
 depend on unknown parameters \(\vartheta\).
 \begin{itemize}
-\item The \textbf{likelihood} is the density \(f(y;\vartheta)\) of \(y\) at the observed \(y\), as a function of
-\(\vartheta\), and the \textbf{log-likelihood} is its logarithm; values of \(\vartheta\) at which the likelihood is largest
-are \textbf{maximum likelihood estimates} (MLE), as in Definition~\ref{r14-def-likelihood}.
+\item The likelihood, the log-likelihood and the maximum likelihood estimates (MLE) of \(\vartheta\) are those of
+Definition~\ref{r14-def-likelihood}.
 \item Confidence intervals of level \(1-\alpha\) for real functions of the parameters, such as \(a'\beta\), are those of
 Definition~\ref{r15-def-confidence}(a). For a further random variable \(y_0\) (a future observation), an interval
 \([L,U]\) whose endpoints are computed from \(y\) is a \textbf{prediction interval} of level \(1-\alpha\) for \(y_0\) if
@@ -38836,11 +38848,9 @@ responses are binary.
 \(\log\mu_i=\log t_i+x_i'\beta\), for known \textbf{exposures} \(t_i>0\) (offsets \(o_i=\log t_i\)), such as policy-years
 in insurance; \(\theta_i=\log\mu_i\), \(\phi=1\), \(b_i(\theta)=e^\theta\), \(c_i(k,\phi)=-\log k!\).
 \end{itemize}
-The likelihood and the maximum likelihood estimates (MLE) are those of Definition~\ref{r12-def-inference}: the likelihood
-is the density \(f(y;\vartheta)\) of \(y=(y_1,\dots,y_n)'\) at the observed \(y\), as a function of the parameters
-\(\vartheta\) (here \(\beta\) and \(\phi\)). For a discrete \(y\),
-\(f(y;\vartheta)\) is instead the probability that \(y\) takes the observed value. By independence (the paragraphs before
-Definition~\ref{r14-def-mvn} and before Theorem~\ref{r14-thm-mvn-density}), it is the product
+The likelihood and the maximum likelihood estimates (MLE) are those of Definition~\ref{r14-def-likelihood}, with the
+parameters \(\vartheta\) formed by \(\beta\) and \(\phi\). By independence (the paragraphs before
+Definition~\ref{r14-def-mvn} and before Theorem~\ref{r14-thm-mvn-density}), the likelihood is the product
 \(f_1(y_1;\theta_1,\phi)\cdots f_n(y_n;\theta_n,\phi)\).
 \end{definition}
 

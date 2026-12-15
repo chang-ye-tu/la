@@ -167,8 +167,8 @@ Here \(\varepsilon\), \(y\) are random vectors (\lec{9}, \lit{Definition~1}: vec
 \lit{Theorem~3}(b) (\(\expc(Az+b)=A\expc(z)+b\), \(\var(Az+b)=A\var(z)A'\); \(A=I_n\), \(b=X\beta\)):
 \(\expc(y)=X\beta+\expc(\varepsilon)\), \(\var(y)=\var(\varepsilon)\). So (A1) \(\iff\) (A2), and (A3) gives
 \(\var(y)=\sigma^2I_n\). (A4) needs \(n\geqslant p\) (\lec{4}, \lit{Theorem~12}(a): \(\rank X\leqslant\min\{n,p\}\)). An
-\textbf{estimator} \(T=g(y)\) of a parameter \(\theta\) is a random variable, \(g\) involving no unknown parameter; it is
-\textbf{unbiased} if \(\expc(T)=\theta\) for all values of the parameters (\lec{9}, \lit{Definition~7}).
+estimator \(T=g(y)\) of a parameter \(\theta\) is a random variable, \(g\) involving no unknown parameter; it is
+unbiased if \(\expc(T)=\theta\) for all values of the parameters (\lec{9}, \lit{Definition~7}).
 
 \begin{theorem}\label{h-thm-normal}
 Let \(X\in\R^{n\times p}\) and \(y\in\R^n\).
@@ -533,13 +533,12 @@ Assume (A4), and let \(\hat\beta=(X'X)^{-1}X'y\).
 \end{proof}
 
 \begin{theorem}[Gauss--Markov]\label{h-thm-gm}
-Assume (A1)--(A4), and let \(\hat\beta=(X'X)^{-1}X'y\). Let \(L\in\R^{p\times n}\) be constant, and \(\tilde\beta=Ly\) a
-\textbf{linear unbiased estimator} of \(\beta\): \(\expc(Ly)=\beta\) for every \(\beta\in\R^p\). Then
+Assume (A1)--(A4), and let \(\hat\beta=(X'X)^{-1}X'y\). Let \(L\in\R^{p\times n}\) be constant with
+\(\expc(Ly)=\beta\) for every \(\beta\in\R^p\), and \(\tilde\beta=Ly\). Then
 \(\var(\tilde\beta)-\var(\hat\beta)\) is PSD (\lec{8}, \lit{Definition~13}: symmetric, \(x'Ax\geqslant0\) for all \(x\)), and it
 is \(0\) only if \(\tilde\beta=\hat\beta\). So
 \(\var(a'\tilde\beta)\geqslant\var(a'\hat\beta)\) for every \(a\in\R^p\); in particular
-\(\var(\tilde\beta_j)\geqslant\var(\hat\beta_j)\) for each entry. \(\hat\beta\) is the \textbf{BLUE} (best linear unbiased
-estimator) of \(\beta\).
+\(\var(\tilde\beta_j)\geqslant\var(\hat\beta_j)\) for each entry.
 \end{theorem}
 \begin{proof}
 \begin{board}[\(LX=I_p\) (\lec{9}, \lit{Theorem~3}(b), (A1)); the difference \(D\):]
@@ -559,7 +558,9 @@ X'D'&=(DX)'=0&&\text{(\lec{1}, \lit{Theorem~8})}
 LL'&=(X'X)^{-1}X'X(X'X)^{-1}+(X'X)^{-1}X'D'\\*
 &\qquad+DX(X'X)^{-1}+DD'=(X'X)^{-1}+DD'&&\text{(\lec{1}, \lit{Theorems~3}(a), \lit{8})}\\
 \var(\tilde\beta)-\var(\hat\beta)&=\sigma^2DD'=\sigma^2(D')'D'\text{ is PSD}&&\text{(Theorem~\ref{h-thm-unbiased}(b))}\\
-\sigma^2DD'=0&\implies\tr\bigl((D')'D'\bigr)=0\implies D'=0\implies\tilde\beta=\hat\beta&&\text{(\lec{1}, \lit{Theorem~10}(c))}\\
+\sigma^2DD'=0&\implies(D')'D'=DD'=0\implies\tr\bigl((D')'D'\bigr)=0&&(\sigma^2>0)\\
+&\implies D'=0&&\text{(\lec{1}, \lit{Theorem~10}(c))}\\
+&\implies D=0,\ L=(X'X)^{-1}X'\implies\tilde\beta=Ly=\hat\beta&&\text{(\lec{1}, \lit{Theorem~8})}\\
 \var(a'\tilde\beta)-\var(a'\hat\beta)&=a'\var(\tilde\beta)a-a'\var(\hat\beta)a&&\text{(\lec{9}, \lit{Theorem~3}(c))}\\
 &=\sigma^2a'DD'a=\sigma^2\lVert D'a\rVert^2\geqslant0&&\text{(\lec{6}, \lit{Definition~1})}
 \end{align*}
@@ -573,11 +574,11 @@ In Example~\ref{h-exm-ls}, with \(X=[\one_4\ (2,0,2,0)'\ (3,3,1,1)']\),
 \((X'X)^{-1}=\frac14\left(\begin{smallmatrix}6&-1&-2\\-1&1&0\\-2&0&1\end{smallmatrix}\right)\) and
 \((X'X)^{-1}X'=\frac14\left(\begin{smallmatrix}-2&0&2&4\\1&-1&1&-1\\1&1&-1&-1\end{smallmatrix}\right)\), under
 (A1)--(A4): show that \(c'y=\frac12(y_1-y_2)\) has \(\expc(c'y)=\beta_1\) for every \(\beta\), and compare its variance
-with that of the entry \(\hat\beta_1\) of the BLUE \(\hat\beta\).
+with that of the entry \(\hat\beta_1\) of \(\hat\beta\).
 \end{example}
 \textit{Solution.}
 \begin{board}[\(x_1'=(1,2,3)\), \(x_2'=(1,0,3)\), \(c=\frac12(1,-1,0,0)'\), \(a=(0,1,0)'\); (A1), (A3), \lec{9},
-\lit{Theorem~3}(b); Theorem~\ref{h-thm-unbiased}(b) for \(\var(\hat\beta_1)\); \(M'=M\), \(MX=0\)
+\lit{Theorem~3}(b), (c); Theorem~\ref{h-thm-unbiased}(b) for \(\var(\hat\beta_1)\); \(M'=M\), \(MX=0\)
 (Theorem~\ref{h-thm-hat}(c)); \((X'X)^{-1}\) symmetric (\lec{2}, \lit{Corollary~12}):]
 \boardtop
 \begin{align*}
@@ -587,7 +588,10 @@ X'c&=a,\qquad Hc=X(X'X)^{-1}X'c=X(X'X)^{-1}a=\tfrac14(1,-1,1,-1)'\\
 u&=c-Hc=Mc=\tfrac14(1,-1,-1,1)'\\
 c'&=(Hc+u)'=a'(X'X)^{-1}X'+u'\qquad\text{(\lec{1}, \lit{Theorem~8})}\\
 u'X&=c'MX=0\\
-\var(c'y)-\var(\hat\beta_1)&=\frac{\sigma^2}2-\frac{\sigma^2}4=\sigma^2\lVert u\rVert^2=\sigma^2\cdot\tfrac4{16}
+c'c&=a'(X'X)^{-1}X'X(X'X)^{-1}a+2u'X(X'X)^{-1}a+u'u\qquad(c=X(X'X)^{-1}a+u)\\
+&=a'(X'X)^{-1}a+\lVert u\rVert^2\qquad(u'X=0)\\
+\var(c'y)-\var(\hat\beta_1)&=\sigma^2c'c-\sigma^2a'(X'X)^{-1}a=\sigma^2\lVert u\rVert^2\\
+&=\sigma^2\cdot\tfrac4{16}=\frac{\sigma^2}2-\frac{\sigma^2}4
 \end{align*}
 \(\hat\beta_1\) is row \(2\) of \((X'X)^{-1}X'y\). For \(y=(9,3,5,3)'\) the two estimates are \(\frac12(9-3)=3\) and
 \(\hat\beta_1=\frac14(9-3+5-3)=2\).

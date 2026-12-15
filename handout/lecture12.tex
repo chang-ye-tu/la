@@ -162,9 +162,9 @@ distributions of \(\sum_{i\leqslant r}w_i^2\), \(Z/\sqrt{Y/\nu}\), \((Y_1/a)/(Y_
 \begin{definition}\label{h-def-estimable}
 In the linear model \(y=X\beta+\varepsilon\) (\lec{11}, \lit{Definition~1}: \(X\in\R^{n\times p}\) known, \(\beta\in\R^p\)
 unknown, \(\varepsilon\in\R^n\) random), with \(X\) of any rank, assume (A1) \(\expc(y)=X\beta\), and let \(a\in\R^p\).
-A \textbf{linear estimator} is a random variable \(c'y\) with a constant \(c\in\R^n\); it is a \textbf{linear unbiased
+A \textbf{linear estimator} is a random variable \(c'y\) with a known constant \(c\in\R^n\) (so \(c'y\) is an estimator, \lec{9}, \lit{Definition~7}: \(c\) involves no unknown parameter); it is a \textbf{linear unbiased
 estimator} of \(a'\beta\) if \(\expc(c'y)=a'\beta\) for every \(\beta\in\R^p\). \(a'\beta\) is \textbf{estimable} if it
-has a linear unbiased estimator. A linear unbiased estimator of \(a'\beta\) with the smallest variance among all of them
+has a linear unbiased estimator. A linear unbiased estimator of \(a'\beta\) with the smallest variance among all of them, for all values of the parameters,
 is a \textbf{best linear unbiased estimator} (\textbf{BLUE}) of \(a'\beta\).
 \end{definition}
 
@@ -270,7 +270,7 @@ X'c&=a,\quad a'\hat\beta=c'Hy\ \text{is linear unbiased}&&\text{(Theorem~\ref{h-
 \end{proof}
 So \(\var(c'y)=\var(a'\hat\beta)+\sigma^2\lVert Mc\rVert^2\). Under (A4) \(\rank X=p\), every \(a'\beta\) is
 estimable (Theorem~\ref{h-thm-estimable}(a)): Theorem~\ref{h-thm-blue} gives \(\var(a'\tilde\beta)\geqslant\var(a'\hat\beta)\)
-for linear unbiased \(\tilde\beta=Ly\) of \(\beta\) (\lec{11}, \lit{Theorem~13}), as \(a'\tilde\beta=(L'a)'y\) has
+for \(\tilde\beta=Ly\), \(L\) a known constant, with \(\expc(Ly)=\beta\) for every \(\beta\) (\lec{11}, \lit{Theorem~13}), as \(a'\tilde\beta=(L'a)'y\) has
 \(\expc(a'\tilde\beta)=a'\expc(\tilde\beta)=a'\beta\) (\lec{9}, \lit{Theorem~3}(b)).
 
 \begin{example}\label{h-exm-solution}
@@ -310,9 +310,7 @@ N_n(X\beta,\sigma^2I_n)\) (\lec{10}, \lit{Theorem~3}: \(Az+b\sim N_m(A\mu+b,A\Si
 of \(y\): \(H_0\) is rejected if the observed \(y\) lies in \(\mathcal R\). The test has \textbf{level} \(\alpha\) if
 \(\prb(y\in\mathcal R)=\alpha\) for all parameter values that satisfy \(H_0\). Usually \(\mathcal R\) is described by a
 \textbf{test statistic} \(T\) computed from \(y\), as \(\{T>c\}\) or \(\{\lvert T\rvert>c\}\). When \(H_0\) is rejected at
-level \(\alpha\), the departure from \(H_0\) is \textbf{significant} at level \(\alpha\). A \textbf{confidence interval}
-of level \(1-\alpha\) for \(\theta\in\R\) is an interval \([L,U]\) computed from \(y\) with
-\(\prb(L\leqslant\theta\leqslant U)=1-\alpha\) for all parameter values (\lec{10}, \lit{Definition~19}). The distributions
+level \(\alpha\), the departure from \(H_0\) is \textbf{significant} at level \(\alpha\). The distributions
 \(\chi^2_r\), \(t_\nu\), \(F_{a,b}\) and their quantiles \(t_{\nu,\tau}\), \(F_{a,b,\tau}\) are those of \ref{f-chisq},
 \ref{f-quantile}.
 \end{definition}
@@ -368,7 +366,7 @@ nonzero with \(a'\beta\) estimable. Then \(a'Ga>0\); let \(\SE(a'\beta^0)=s\sqrt
 \begin{enumerate}
 \item \(T=(a'\beta^0-a'\beta)/\SE(a'\beta^0)\sim t_{n-r}\).
 \item \(\bigl[a'\beta^0-t^*\SE(a'\beta^0),\ a'\beta^0+t^*\SE(a'\beta^0)\bigr]\) is a confidence interval of level
-\(1-\alpha\) for \(a'\beta\). For \(m_0\in\R\), the test of \(H_0\colon a'\beta=m_0\) that rejects when
+\(1-\alpha\) for \(a'\beta\) (\lec{10}, \lit{Definition~19}). For \(m_0\in\R\), the test of \(H_0\colon a'\beta=m_0\) that rejects when
 \(\lvert T_0\rvert>t^*\), where \(T_0=(a'\beta^0-m_0)/\SE(a'\beta^0)\), has level \(\alpha\); it rejects exactly when
 \(m_0\) lies outside this interval.
 \end{enumerate}
