@@ -210,16 +210,20 @@ tz&\in\mathcal N(X)\ (X(tz)=tXz=0)\implies\hat\beta+tz\text{ is a solution }(t\i
 \nopagebreak
 \end{proof}
 
+For a least-squares estimate \(\hat\beta\), \(\hat y=X\hat\beta\) is the vector of \textbf{fitted values}, \(e=y-\hat y\) the
+vector of \textbf{residuals}, and \(\mathrm{SSE}=S(\hat\beta)=e'e\) the \textbf{error sum of squares}. The projection matrix
+\(H=P_{\mathcal C(X)}\) for \(\mathcal C(X)\) (\lec{8}, \lit{Theorem~4}(a)) is the \textbf{hat matrix} of \(X\), and
+\(M=I_n-H\) is the \textbf{residual maker}.
+
 \begin{theorem}\label{h-thm-ls}
 Let \(X\in\R^{n\times p}\) and \(y\in\R^n\).
 \begin{enumerate}
 \item \(\hat\beta\) is a least-squares estimate \(\iff\) \(X'X\hat\beta=X'y\). For every solution \(\hat\beta\) of the normal
 equations: \(S(\beta)=S(\hat\beta)+\lVert X(\hat\beta-\beta)\rVert^2\) (\(\beta\in\R^p\)).
-\item All least-squares estimates give the same vector of \textbf{fitted values} \(\hat y=X\hat\beta\), the orthogonal
-projection of \(y\) onto \(\mathcal C(X)\); the vector of \textbf{residuals} \(e=y-\hat y\) lies in \(\mathcal C(X)^\perp\).
-\item If \(\rank X=p\): \(\hat\beta=(X'X)^{-1}X'y\) is the only least-squares estimate, \(\hat y=Hy\) and \(e=My\), with the
-\textbf{hat matrix} \(H=X(X'X)^{-1}X'\) (\lec{8}, \lit{Theorem~3}: \(P=A(A'A)^{-1}A'\), here \(A=X\)) and the
-\textbf{residual maker} \(M=I_n-H\).
+\item All least-squares estimates give the same fitted values \(\hat y=X\hat\beta\), the orthogonal projection of \(y\)
+onto \(\mathcal C(X)\); the residuals \(e=y-\hat y\) lie in \(\mathcal C(X)^\perp\).
+\item If \(\rank X=p\): \(\hat\beta=(X'X)^{-1}X'y\) is the only least-squares estimate, \(H=X(X'X)^{-1}X'\), \(\hat y=Hy\)
+and \(e=My\).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -242,8 +246,9 @@ X'X\beta^*&=X'X\hat\beta=X'y
 of the first two lines; and \(e=y-X\hat\beta\perp\mathcal C(X)\), so \(e\in\mathcal C(X)^\perp\) (\lec{6}, \lit{Definition~4}:
 \(W^\perp=\{y:y\perp W\}\)).
 
-(c) By Theorem~\ref{h-thm-normal}(b) and (a), \((X'X)^{-1}X'y\) is the only least-squares estimate; then
-\(\hat y=X(X'X)^{-1}X'y=Hy\) and \(e=y-Hy=My\).
+(c) By Theorem~\ref{h-thm-normal}(b) and (a), \((X'X)^{-1}X'y\) is the only least-squares estimate;
+\(H=P_{\mathcal C(X)}=X(X'X)^{-1}X'\) (\lec{8}, \lit{Theorem~4}(a), \(A=X\)); so \(\hat y=X(X'X)^{-1}X'y=Hy\) and
+\(e=y-Hy=My\).
 \end{proof}
 
 \begin{proposition}\label{h-prop-residuals}
@@ -296,10 +301,13 @@ S((1,2,2)')&=4+\lVert X(0,0,-1)'\rVert^2=4+(9+9+1+1)=24
 
 \subsection*{2. Rank-deficient designs and generalized inverses}
 
+For \(n\) observations in \(g\) groups, the \textbf{indicator} \(d_l\in\R^n\) of group \(l\) has entry \(1\) in the rows
+of group \(l\) and \(0\) elsewhere. The design \([\one_n\ d_2\ \cdots\ d_g]\), with the indicator of group \(1\) dropped, is the
+\textbf{baseline coding} of the groups, with group \(1\) as the baseline.
+
 \begin{theorem}\label{h-thm-oneway}
 Let \(n_1,\dots,n_g\geqslant1\), \(n=n_1+\dots+n_g\); \(n\) observations in \(g\) groups (first the \(n_1\) of group
-\(1\), then the \(n_2\) of group \(2\), and so on); the \textbf{indicator} \(d_l\in\R^n\) of group \(l\) has entry \(1\) in
-the rows of group \(l\) and \(0\) elsewhere. The model \(y_i=\mu+\alpha_l+\varepsilon_i\) (observation \(i\) in group
+\(1\), then the \(n_2\) of group \(2\), and so on), with the indicators \(d_1,\dots,d_g\in\R^n\). The model \(y_i=\mu+\alpha_l+\varepsilon_i\) (observation \(i\) in group
 \(l\)) is \(y=X\beta+\varepsilon\), \(\beta=(\mu,\alpha_1,\dots,\alpha_g)'\), \(X=[\one_n\ d_1\ \cdots\ d_g]\in\R^{n\times(g+1)}\).
 Let \(X_1=[d_1\ \cdots\ d_g]\), \(X_2=[\one_n\ d_2\ \cdots\ d_g]\in\R^{n\times g}\).
 \begin{enumerate}
@@ -387,7 +395,7 @@ X_2'X_2\begin{pmatrix}6\\-2\\-4\end{pmatrix}=\begin{pmatrix}36-4-4\\12-4\\6-4\en
 \end{board}
 \((6,4,2)'\) and \((6,-2,-4)'\) are the coordinates of \(\hat y\) in the bases \(d_1,d_2,d_3\) and \(\one_6,d_2,d_3\) of
 \(\mathcal C(X)\) (Theorem~\ref{h-thm-oneway}(c): independent columns by \lec{4}, \lit{Theorem~12}(b), spanning
-\(\mathcal C(X_1)=\mathcal C(X_2)=\mathcal C(X)\); \lec{3}, \lit{Theorem~15}: the coordinates in a basis are unique). In this \textbf{baseline coding}, the coefficient of \(\one_6\) is the value of group
+\(\mathcal C(X_1)=\mathcal C(X_2)=\mathcal C(X)\); \lec{3}, \lit{Theorem~15}: the coordinates in a basis are unique). In this baseline coding, the coefficient of \(\one_6\) is the value of group
 \(1\), and those of \(d_2\), \(d_3\) are the differences of groups \(2\), \(3\) from it. \(T_1(6,4,2)'=(0,6,4,2)'\) and
 \(T_2(6,-2,-4)'=(6,0,-2,-4)'\) are the solutions with \(t=0\) and \(t=-6\).
 
@@ -431,16 +439,16 @@ The case \(A_*=A_{11}\) is \(i_s=j_s=s\) (\(s=1,\dots,r\)). So: pick an invertib
 matrix.
 
 \begin{theorem}\label{h-thm-hat}
-Let \(X\in\R^{n\times p}\), \(r=\rank X\), \(G\) a g-inverse of \(X'X\), and \(H=XGX'=X(X'X)^-X'\), \(M=I_n-H\) (the
-\textbf{hat matrix} and the \textbf{residual maker}).
+Let \(X\in\R^{n\times p}\), \(r=\rank X\), \(G\) a g-inverse of \(X'X\), and \(H\), \(M\) the hat matrix and the residual
+maker of \(X\).
 \begin{enumerate}
 \item \(XGX'X=X\) and \(X'XGX'=X'\); \(\beta^0=GX'y\) is a solution of the normal equations.
-\item For every \(y\in\R^n\), \(Hy\) is the orthogonal projection of \(y\) onto \(\mathcal C(X)\). So \(H\) does not depend
-on the choice of \(G\), and \(H=X(X'X)^{-1}X'\) if \(r=p\).
+\item For every \(y\in\R^n\), \(XGX'y\) is the orthogonal projection of \(y\) onto \(\mathcal C(X)\). So
+\(H=XGX'=X(X'X)^-X'\) for every g-inverse \(G\) of \(X'X\), and \(H=X(X'X)^{-1}X'\) if \(r=p\).
 \item \(H'=H=H^2\), \(HX=X\), \(X'H=X'\); \(M'=M=M^2\), \(MX=0\), \(HM=MH=0\).
 \item \(\rank H=\tr H=r\) and \(\rank M=\tr M=n-r\).
-\item For every least-squares estimate \(\hat\beta\): \(\hat y=Hy\), \(e=My\), and the \textbf{error sum of squares} is
-\(\mathrm{SSE}=S(\hat\beta)=e'e=y'My=y'y-\hat\beta'X'y\).
+\item For every least-squares estimate \(\hat\beta\): \(\hat y=Hy\), \(e=My\), and
+\(\mathrm{SSE}=e'e=y'My=y'y-\hat\beta'X'y\).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -458,9 +466,9 @@ of \(\R^n\), exactly one \(P_W\in\R^{n\times n}\) is such that \(P_Wy\) is the o
 every \(y\in\R^n\):]
 \boardtop
 \begin{align*}
-Hy&=X(GX'y)\in\mathcal C(X),\qquad X'(y-Hy)=X'y-X'XGX'y=0\\
-&\implies Hy\text{ is the projection of }y\text{ onto }\mathcal C(X)\\
-&\implies H=P_W\text{ with }W=\mathcal C(X),\text{ for every g-inverse }G
+XGX'y&=X(GX'y)\in\mathcal C(X),\qquad X'(y-XGX'y)=X'y-X'XGX'y=0\\
+&\implies XGX'y\text{ is the projection of }y\text{ onto }\mathcal C(X)\\
+&\implies XGX'=P_W=H\text{ with }W=\mathcal C(X),\text{ for every g-inverse }G
 \end{align*}
 If \(r=p\): \(X'X\) is invertible (Theorem~\ref{h-thm-normal}(b)), \((X'X)^{-1}\) is its only g-inverse
 (Definition~\ref{h-def-ginverse}), and \(H=X(X'X)^{-1}X'\).
@@ -597,11 +605,14 @@ c'c&=a'(X'X)^{-1}X'X(X'X)^{-1}a+2u'X(X'X)^{-1}a+u'u\qquad(c=X(X'X)^{-1}a+u)\\
 \(\hat\beta_1=\frac14(9-3+5-3)=2\).
 \end{board}
 
+For \(X\in\R^{n\times p}\), \(y\in\R^n\) and a PD \(W\in\R^{n\times n}\) (\lec{8}, \lit{Definition~13}: symmetric,
+\(x'Wx>0\) for \(x\ne0\)), a minimizer of \(Q(\beta)=(y-X\beta)'W(y-X\beta)\) (\(\beta\in\R^p\)) is a \textbf{weighted
+least-squares estimate}.
+
 \begin{proposition}\label{b13.21}
-Let \(X\in\R^{n\times p}\), \(y\in\R^n\), and \(W\in\R^{n\times n}\) PD (\lec{8}, \lit{Definition~13}: symmetric,
-\(x'Wx>0\) for \(x\ne0\)). The minimizers of \(Q(\beta)=(y-X\beta)'W(y-X\beta)\) (\(\beta\in\R^p\)) are the solutions of
-\(X'WX\beta=X'Wy\). If \(\rank X=p\), then \(X'WX\) is PD, and the unique minimizer of \(Q\) is the \textbf{weighted
-least-squares estimate} \(\hat\beta_W=(X'WX)^{-1}X'Wy\). For \(W=\diag(w_1,\dots,w_n)\) with all \(w_i>0\),
+Let \(X\in\R^{n\times p}\), \(y\in\R^n\), and \(W\in\R^{n\times n}\) PD. The minimizers of \(Q(\beta)=(y-X\beta)'W(y-X\beta)\) (\(\beta\in\R^p\)) are the solutions of
+\(X'WX\beta=X'Wy\). If \(\rank X=p\), then \(X'WX\) is PD, and the unique weighted least-squares estimate is
+\(\hat\beta_W=(X'WX)^{-1}X'Wy\). For \(W=\diag(w_1,\dots,w_n)\) with all \(w_i>0\),
 \(Q(\beta)=\sum_iw_i(y_i-x_i'\beta)^2\).
 \end{proposition}
 \begin{proof}
@@ -629,11 +640,15 @@ For \(W=\diag(w_1,\dots,w_n)\), all \(w_i>0\): \(W'=W\), \(x'Wx=\sum_iw_ix_i^2>0
 
 \subsection*{4. Estimating \(\sigma^2\); sums of squares}
 
+Under (A4) and \(n>p\), \(s^2=\mathrm{SSE}/(n-p)\) (\(=\mathrm{SSE}/(n-k-1)\) in multiple regression) is the \textbf{mean squared error},
+also written \(\mathrm{MSE}\). In regression the name means this average of the squared residuals, with divisor \(n-p\);
+it is not the mean squared error \(\expc(\hat\theta-\theta)^2\) of an estimator \(\hat\theta\).
+
 \begin{theorem}\label{h-thm-sigma}
-Assume (A2), (A3), and \(\rank X=r<n\); let \(G\) be a g-inverse of \(X'X\) and \(M=I_n-XGX'\) (Theorem~\ref{h-thm-hat}).
+Assume (A2), (A3), and \(\rank X=r<n\); let \(M\) be the residual maker of \(X\).
 Then \(\expc(\mathrm{SSE})=(n-r)\sigma^2\), so
 \(\hat\sigma^2=\mathrm{SSE}/(n-r)\) is an unbiased estimator of \(\sigma^2\). Under (A4), \(r=p\), and \(\hat\sigma^2\) is
-the \textbf{mean squared error} \(s^2=\mathrm{MSE}=\mathrm{SSE}/(n-p)\) (\(=\mathrm{SSE}/(n-k-1)\) in multiple regression).
+the mean squared error \(s^2=\mathrm{MSE}\).
 \end{theorem}
 \begin{proof}
 \begin{board}[\(y=X\beta+\varepsilon\); \lec{9}, \lit{Theorem~6}: \(\expc(z'Az)=\tr(A\Sigma)+\mu'A\mu\) for \(\expc(z)=\mu\),
@@ -654,8 +669,8 @@ Example~\ref{h-exm-ls}: \(\mathrm{SSE}=S(\hat\beta)=4\), \(n-r=4-3=1\), so \(s^2
 (Theorem~\ref{h-thm-unbiased}(b)). Example~\ref{h-exm-ginverse}: \(\hat\sigma^2=4/(6-3)=\frac43\).
 
 \begin{definition}\label{h-def-ss}
-For a least-squares fit, with \(\hat y\) and \(e=y-\hat y\): the \textbf{total}, \textbf{regression} and \textbf{error sums
-of squares} are \(\mathrm{SST}=\sum_i(y_i-\bar y)^2\), \(\mathrm{SSR}=\sum_i(\hat y_i-\bar y)^2\),
+For a least-squares fit, with \(\hat y\) and \(e=y-\hat y\): the \textbf{total} and \textbf{regression sums of squares}
+and the error sum of squares are \(\mathrm{SST}=\sum_i(y_i-\bar y)^2\), \(\mathrm{SSR}=\sum_i(\hat y_i-\bar y)^2\),
 \(\mathrm{SSE}=\sum_i(y_i-\hat y_i)^2=e'e\). If \(\one_n\in\mathcal C(X)\) and \(\mathrm{SST}>0\), the
 \textbf{coefficient of determination} is \(R^2=\mathrm{SSR}/\mathrm{SST}\).
 \end{definition}

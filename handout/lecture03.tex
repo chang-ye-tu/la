@@ -182,11 +182,14 @@ A \textbf{subspace} of a vector space \(V\) is a subset \(W\subseteq V\) that is
 the scalar multiplication of \(V\).
 \end{definition}
 
+A subset \(W\) of a vector space \(V\) is \textbf{closed} under addition and scalar multiplication if \(u+v\in W\) and
+\(cu\in W\) for all \(u,v\in W\), \(c\in\R\).
+
 \begin{theorem}\label{b3.4}
 For a subset \(W\) of a vector space \(V\), the following are equivalent:
 \begin{enumerate}
 \item \(W\) is a subspace of \(V\);
-\item \(0\in W\), and \(u+v\in W\), \(cu\in W\) for all \(u,v\in W\), \(c\in\R\) (\(W\) is \textbf{closed} under
+\item \(0\in W\), and \(u+v\in W\), \(cu\in W\) for all \(u,v\in W\), \(c\in\R\) (\(W\) is closed under
 addition and scalar multiplication);
 \item \(0\in W\), and \(cu+v\in W\) for all \(u,v\in W\), \(c\in\R\).
 \end{enumerate}
@@ -211,12 +214,15 @@ v=0&:\ cu=cu+0\in W;\qquad c=1:\ u+v=1u+v\in W&&\text{((V3), (V5))}\\
 \nopagebreak
 \end{proof}
 
+A vector \(x\in\R^n\) is \textbf{centered} if \(\one'x=0\) (\(\one=(1,\dots,1)'\), \lec{1}, \lit{Definition~14}), that is,
+if its entries add up to \(0\).
+
 \begin{proposition}\label{b3.5}
 \begin{enumerate}
 \item The symmetric \(n\times n\) matrices form a subspace of \(\R^{n\times n}\).
 \item For \(A\in\R^{m\times n}\), \(\{x\in\R^n:Ax=0\}\) is a subspace of \(\R^n\); for \(b\ne0\), \(\{x\in\R^n:Ax=b\}\)
 is not.
-\item The \textbf{centered} vectors \(W_0=\{x\in\R^n:\one'x=0\}\) form a subspace of \(\R^n\), and \(Cx\in W_0\) for
+\item The centered vectors \(W_0=\{x\in\R^n:\one'x=0\}\) form a subspace of \(\R^n\), and \(Cx\in W_0\) for
 every \(x\in\R^n\) (\(\one=(1,\dots,1)'\), \(C=I_n-\frac1n\one\one'\); \lec{1}, \lit{Definition~14}).
 \item \(\{(x,y,z)'\in\R^3:xy=0\}\), the union of the subspaces \(\{x=0\}\) and \(\{y=0\}\), is not a subspace of
 \(\R^3\).
@@ -448,7 +454,7 @@ of \(\R^{m\times n}\), as \(A=\sum_i\sum_ja_{ij}E_{ij}\), and \(\sum_i\sum_jc_{i
 
 \begin{theorem}\label{b3.18}
 If \(v_1,\dots,v_k\) form a basis of \(W\), each \(w\in W\) is \(w=c_1v_1+\dots+c_kv_k\) for exactly one
-\((c_1,\dots,c_k)\): the \textbf{coordinates} of \(w\) in this basis.
+\((c_1,\dots,c_k)\).
 \end{theorem}
 \begin{proof}
 \begin{board}[Existence: \(v_1,\dots,v_k\) span \(W\). Uniqueness:]
@@ -458,6 +464,8 @@ If \(v_1,\dots,v_k\) form a basis of \(W\), each \(w\in W\) is \(w=c_1v_1+\dots+
 \end{board}
 \nopagebreak
 \end{proof}
+For a basis \(v_1,\dots,v_k\) of \(W\) and \(w\in W\), the numbers \(c_1,\dots,c_k\) with \(w=c_1v_1+\dots+c_kv_k\)
+(unique by Theorem~\ref{b3.18}) are the \textbf{coordinates} of \(w\) in this basis.
 
 \begin{example}\label{b3.19}
 If \(P\in\R^{n\times n}\) is invertible, its columns \(p_1,\dots,p_n\) form a basis of \(\R^n\), and the coordinates of

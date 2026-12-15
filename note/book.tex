@@ -566,12 +566,15 @@ C^2=(I-\bar J)(I-\bar J)=I\cdot I-I\bar J-\bar JI+\bar J^2=I-2\bar J+\bar J=I-\b
 \end{itemize}
 \end{proof}
 
+For \(x=(x_1,\dots,x_n)'\in\R^n\), the number \(\bar x=\frac1n(x_1+\dots+x_n)=\frac1n\one'x\) is the \textbf{mean} of
+\(x\), and \(x_1-\bar x,\dots,x_n-\bar x\) are the \textbf{deviations} from the mean; \(\sum_{i=1}^n(x_i-\bar x)^2\) is the \textbf{sum of squares about the mean}.
+
 \begin{proposition}[\citeat{searle-khuri}{Example~5.6}]\label{r1-exm-centering}
-Let \(x=(x_1,\dots,x_n)'\), \(C=C_n\), and let \(\bar x=\frac1n\one'x\) be the \textbf{mean} of \(x\). Then
+Let \(x=(x_1,\dots,x_n)'\) with mean \(\bar x=\frac1n\one'x\), and let \(C=C_n\). Then
 \[
 Cx=x-\bar x\one=(x_1-\bar x,\ \dots,\ x_n-\bar x)'
 \]
-the vector of \textbf{deviations} from the mean, and the sum of squares about the mean is
+the vector of deviations from the mean, and
 \[
 \sum_{i=1}^n(x_i-\bar x)^2=x'x-n\bar x^2=x'Cx
 \]
@@ -593,6 +596,11 @@ Expanding each square and using \(\sum_ix_i=n\bar x\),
 \]
 \end{proof}
 
+For a data matrix \(X_0=(x_{ij})\in\R^{n\times k}\), where \(x_{ij}\) is the value of variable \(j\) on unit \(i\), and
+\(C=C_n\): the vector \(\bar x=(\bar x_1,\dots,\bar x_k)'\) of the column means \(\bar x_j=\frac1n\sum_ix_{ij}\) is the
+\textbf{mean vector}, \(CX_0\) is the \textbf{centered data matrix}, and \(X_0'CX_0\) is the matrix of
+\textbf{corrected sums of squares and products}.
+
 \begin{example}[cf.\ \citeat{searle-khuri}{Example~11.1}]\label{r1-exm-data}
 Four units (\(n=4\)) are measured on two variables (\(k=2\)); \(x_{ij}\) is the value of
 variable \(j\) on unit \(i\):
@@ -601,8 +609,7 @@ X_0=(x_{ij})=\begin{pmatrix}2&3\\0&3\\2&1\\0&1\end{pmatrix}\in\R^{4\times2},\qqu
 \one'X_0=(4,\ 8),\qquad
 \bar x=\tfrac14X_0'\one=\begin{pmatrix}1\\2\end{pmatrix}
 \]
-The vector \(\bar x=(\bar x_1,\bar x_2)'\) of column means \(\bar x_j=\frac1n\sum_ix_{ij}\) is
-the \textbf{mean vector}. By Theorem~\ref{r1-thm-views}(a),
+By Theorem~\ref{r1-thm-views}(a),
 \(\col_j(CX_0)=C\col_j(X_0)\), which by Proposition~\ref{r1-exm-centering} is the vector of
 deviations of variable \(j\) from its mean \(\bar x_j\). In matrix form, by
 Theorem~\ref{r1-thm-rules} and \(\one'X_0=(X_0'\one)'=n\bar x'\)
@@ -612,7 +619,7 @@ CX_0=X_0-\tfrac1n\one(\one'X_0)=X_0-\one\bar x'
 \]
 By Proposition~\ref{r1-prop-centering}, \(C=C^2=C'C\), so
 \(X_0'CX_0=X_0'C'CX_0=(CX_0)'(CX_0)\) (Theorem~\ref{r1-thm-transpose}). The centered data
-matrix and the matrix of \textbf{corrected sums of squares and products} are therefore
+matrix and the matrix of corrected sums of squares and products are therefore
 \[
 CX_0=\begin{pmatrix}2-1&3-2\\0-1&3-2\\2-1&1-2\\0-1&1-2\end{pmatrix}=\begin{pmatrix}1&1\\-1&1\\1&-1\\-1&-1\end{pmatrix},\qquad
 X_0'CX_0=(CX_0)'(CX_0)=\begin{pmatrix}4&0\\0&4\end{pmatrix}
@@ -734,16 +741,19 @@ A matrix \(A\in\R^{n\times n}\) is \textbf{nilpotent} if \(A^k=0\) for some inte
 For instance, the matrix \(X\) of Remark~\ref{r1-rem-noncomm} is nilpotent (\(X^2=0\)), and \(I_n\), \(-I_n\) and
 \(\diag(1,-1,1,-1)\) are involutory.
 
+A matrix \(A=(a_{ij})\in\R^{n\times n}\) is \textbf{strictly upper triangular} if \(a_{ij}=0\) for \(i\geqslant j\), and
+\textbf{strictly lower triangular} if \(a_{ij}=0\) for \(i\leqslant j\).
+
 \needspace{12\baselineskip}
 \begin{proposition}[\citeat{harville-solutions}{Ch.~1, Exercise~8}]\label{r1-prop-strictly-triangular}
-Let \(A\in\R^{n\times n}\) be \textbf{strictly upper triangular}, that is, \(a_{ij}=0\) for \(i\geqslant j\), and let
+Let \(A\in\R^{n\times n}\) be strictly upper triangular, and let
 \(p\geqslant1\) be an integer.
 \begin{enumerate}
 \item The \((i,j)\) entry of \(A^p\) is \(0\) for \(1\leqslant i\leqslant n\) and \(1\leqslant j\leqslant\min(n,i+p-1)\).
 \item For \(i\geqslant n-p+1\), the \(i\)th row of \(A^p\) is zero.
 \item \(A^p=0\) for \(p\geqslant n\); so \(A\) is nilpotent.
 \end{enumerate}
-The same holds for a \textbf{strictly lower triangular} \(A\) (\(a_{ij}=0\) for \(i\leqslant j\)), with the
+The same holds for a strictly lower triangular \(A\), with the
 \((j,i)\) entry in (a) and the \(i\)th column in (b).
 \end{proposition}
 \begin{proof}
@@ -879,7 +889,7 @@ skew-symmetric; their sum is \(A\), since the terms \(\pm\frac12A'\) cancel.
 
 (d) \((P'BP)'=P'B'(P')'=P'BP\) (Theorem~\ref{r1-thm-transpose}).
 \end{proof}
-For instance, the matrix \(X_0'C_nX_0\) of corrected sums of squares and products (Example~\ref{r1-exm-data}) is
+For instance, the matrix \(X_0'C_nX_0\) of corrected sums of squares and products (the paragraph before Example~\ref{r1-exm-data}) is
 symmetric by (d), since \(C_n\) is symmetric (Proposition~\ref{r1-prop-centering}).
 
 \begin{example}\label{r1-exm-sym-skew}
@@ -1066,6 +1076,9 @@ columns of \(Z\).
 and \(b=a\) gives the second identity.
 \end{proof}
 
+A linear combination \(b_1u_1+\dots+b_ku_k\) whose coefficients add up to \(0\), \(b_1+\dots+b_k=0\), is a
+\textbf{contrast}.
+
 \begin{example}\label{r1-exm-lincomb}
 Four students take three tests; \(x_{ij}\) is the score of student \(i\) on test \(j\):
 \[
@@ -1091,7 +1104,7 @@ Proposition~\ref{r1-prop-lincomb}(c), \(\bar z=\one_3'\bar x=12\), \(\bar w=b'\b
 \]
 (\(\one_3'M=(10,4,12)\), the column sums of \(M\), and \(Mb=(2,-4,8)'\)). Directly,
 \(z-\bar z\one_4=(3,-3,2,-2)'\) and \(w-\bar w\one_4=(0,-2,1,1)'\) give \(9+9+4+4=26\), \(0+4+1+1=6\) and
-\(0+6+2-2=6\). The coefficients of \(w\) add up to \(0\) (\(\one_3'b=0\)): \(w\) is a \textbf{contrast} of the tests,
+\(0+6+2-2=6\). The coefficients of \(w\) add up to \(0\) (\(\one_3'b=0\)): \(w\) is a contrast of the tests,
 and it does not change if the same number \(t_i\) is added to the three scores of each student \(i\), since
 \((X_0+t\one_3')b=X_0b+t(\one_3'b)=X_0b\) for every \(t\in\R^4\).
 \end{example}
@@ -2472,10 +2485,14 @@ Check: \(-2+3+1-2=0\), \(-2+3+2-3=0\), \(-4+3+5-4=0\).
 
 \subsection*{Reading off the solutions}
 
+If row operations take \([A\mid b]\) (\(A\in\R^{m\times n}\)) to \([H\mid d]\) with \(H\) in echelon form (for instance in
+RREF), the unknown \(x_j\) is a \textbf{pivot unknown} if column \(j\) of \(H\) is a pivot column, and a
+\textbf{free unknown} otherwise.
+
 \begin{proposition}[\citeat{hoffman-kunze}{\S1.4}]\label{r2-prop-solutions}
 Let row operations take \([A\mid b]\) (\(A\in\R^{m\times n}\)) to \([R\mid z]\) with \(R\) in
-RREF, nonzero rows \(1,\dots,r\) and pivot columns \(k_1<\dots<k_r\). Call \(x_{k_1},\dots,x_{k_r}\)
-the \textbf{pivot unknowns} and the other \(n-r\) unknowns the \textbf{free unknowns}.
+RREF, nonzero rows \(1,\dots,r\) and pivot columns \(k_1<\dots<k_r\), so that \(x_{k_1},\dots,x_{k_r}\) are the
+pivot unknowns and the other \(n-r\) unknowns are free.
 \begin{enumerate}
 \item \(Ax=b\) is consistent if and only if \(z_i=0\) for every \(i>r\), that is, no row of
 \([R\mid z]\) reads \((0\ \cdots\ 0\mid z_i)\) with \(z_i\ne0\).
@@ -2496,8 +2513,7 @@ values of the free unknowns, \(x\) is a solution exactly when \(x_{k_i}=z_i-\sum
 \end{proof}
 
 \begin{theorem}[\citeat{hefferon}{One.III.2, Theorem~2.6}]\label{r2-thm-rref-unique}
-For every matrix \(A\), exactly one matrix in RREF is row-equivalent to \(A\); it is called \textbf{the RREF of
-\(A\)}.
+For every matrix \(A\), exactly one matrix in RREF is row-equivalent to \(A\).
 \end{theorem}
 \begin{proof}
 By Definition~\ref{r2-def-gauss-jordan}, for every \(A\in\R^{m\times n}\) some matrix in RREF is row-equivalent to
@@ -2524,6 +2540,7 @@ column \(n\) lies in row \(r+1\), and column \(n\) of \(R\) is \(e_{r+1}\) (Defi
 holds for \(S\). So \(R=S\ \contradiction\)\qedhere
 \end{itemize}
 \end{proof}
+The matrix in RREF that is row-equivalent to \(A\) (unique by Theorem~\ref{r2-thm-rref-unique}) is \textbf{the RREF of \(A\)}.
 In particular, the pivot columns, and hence the free unknowns of \(Ax=b\), do not depend on the row operations used to
 reach the RREF.
 
@@ -3011,16 +3028,17 @@ consistent exactly when \((Py)_4=\row_4(P)\,y=y_1-y_2-y_3+y_4=0\) (Theorem~\ref{
 
 \subsection*{Solving \(Ax=b\)}
 
+For \([H\mid d]\) in echelon form, solving the equations of its nonzero rows, from the last one up, for their pivot
+unknowns is \textbf{back substitution}. It is done in the same way, dividing by the first nonzero entry of each row, when these entries are not yet scaled to \(1\).
+
 \begin{theorem}[\citeat{hoffman-kunze}{\S1.4}]\label{thm:r2-consistency}
 Let \(A\in\R^{m\times n}\) and \(b\in\R^m\), and let row operations take \([A\mid b]\) to a
 matrix \([H\mid d]\) in echelon form (\(H\in\R^{m\times n}\), \(d\in\R^m\)). Then \(Ax=b\) is
 consistent if and only if \([H\mid d]\) has no row \((0\ \cdots\ 0\mid c)\) with \(c\ne0\),
 that is, if and only if the last column of \([H\mid d]\) is not a pivot column. Moreover, if row operations take
 \([A\mid b]\) to any matrix, in echelon form or not, with a row \((0\ \cdots\ 0\mid c)\), \(c\ne0\), then \(Ax=b\)
-has no solution. If \([H\mid d]\) has no such row, call \(x_j\) a pivot unknown when column \(j\) of \(H\) is a
-pivot column and a free unknown otherwise, as in Proposition~\ref{r2-prop-solutions}; then each choice of values of
-the free unknowns gives, by \textbf{back substitution} (solving the equations of the nonzero rows of \(H\), from the
-last one up, for their pivot unknowns), exactly one solution, and every solution arises in this way.
+has no solution. If \([H\mid d]\) has no such row, each choice of values of the free unknowns gives, by back substitution, exactly one
+solution, and every solution arises in this way.
 \end{theorem}
 \begin{proof}
 \begin{itemize}
@@ -3046,10 +3064,12 @@ solution.\qedhere
 \end{itemize}
 \end{proof}
 
+Any one solution \(x_p\) of \(Ax=b\) is a \textbf{particular solution} of \(Ax=b\).
+
 \begin{theorem}[\citeat{harville}{Theorem~11.2.3}, \citeat{bapat}{\S2.3, Ch.~2, Exercise~13}, \citeat{abadir-magnus}{Exercise~6.45}]\label{thm:r2-solution-structure}
 Let \(A\in\R^{m\times n}\) and \(b\in\R^m\).
 \begin{enumerate}
-\item If \(x_p\) is one solution of \(Ax=b\) (a \textbf{particular solution}), then the
+\item If \(x_p\) is a particular solution of \(Ax=b\), then the
 solutions of \(Ax=b\) are exactly the vectors \(x_p+z\) with \(Az=0\).
 \item \(Ax=b\) has no solution, exactly one solution, or infinitely many solutions. If it is
 consistent, it has exactly one solution if and only if there are no free unknowns, that is,
@@ -3170,6 +3190,8 @@ coefficient matrix \(A\) has \(\row_3(A)=3\row_2(A)-2\row_1(A)\), while
 
 \subsection*{Triangular matrices}
 
+A triangular matrix with all diagonal entries \(1\) is \textbf{unit triangular} (unit upper or unit lower triangular).
+
 \begin{theorem}[\citeat{hoffman-kunze}{\S1.6, Exercise~9}, \citeat{harville}{Corollaries~8.5.6, 8.5.8, 8.5.9}, \citeat{shakarchi}{Ch.~VI, \S5, Exercise~2}, \citeat{abadir-magnus}{Exercise~7.60(a)}]\label{r2-thm-triangular}
 Let \(A=(a_{ij})\in\R^{n\times n}\) be upper triangular or lower triangular.
 \begin{enumerate}
@@ -3178,8 +3200,7 @@ Let \(A=(a_{ij})\in\R^{n\times n}\) be upper triangular or lower triangular.
 \(1/a_{11},\dots,1/a_{nn}\).
 \end{enumerate}
 In particular, \(\diag(d_1,\dots,d_n)\) is invertible if and only if every \(d_i\ne0\), and the inverse of a
-\textbf{unit triangular} matrix (a triangular matrix with all diagonal entries \(1\)) is unit triangular of the
-same kind.
+unit triangular matrix is unit triangular of the same kind.
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
@@ -3333,13 +3354,16 @@ differencing.
 
 \subsection*{Column operations}
 
-\begin{theorem}[\citeat{abadir-magnus}{Exercises~6.4(a), 6.10}]\label{r2-thm-column-ops}
-The \textbf{elementary column operations} on matrices with \(n\) columns are, for column indices \(r\ne s\):
-multiply column \(s\) by \(c\ne0\), written \(\col_s\leftarrow c\col_s\); add \(c\) times column \(r\) to column \(s\)
+The \textbf{elementary column operations} on matrices with \(n\) columns are, for column indices \(r\ne s\): multiply
+column \(s\) by \(c\ne0\), written \(\col_s\leftarrow c\col_s\); add \(c\) times column \(r\) to column \(s\)
 (\(c\in\R\)), written \(\col_s\leftarrow\col_s+c\col_r\); and interchange columns \(r\) and \(s\), written
-\(\col_r\leftrightarrow\col_s\). Let \(\gamma\) be one of them and \(F=\gamma(I_n)\).
+\(\col_r\leftrightarrow\col_s\).
+
+\begin{theorem}[\citeat{abadir-magnus}{Exercises~6.4(a), 6.10}]\label{r2-thm-column-ops}
+Let \(\gamma\) be an elementary column operation on matrices with \(n\) columns, and \(F=\gamma(I_n)\).
 \begin{enumerate}
-\item \(F\) is \(D_s(c)\), \(T_{rs}(c)\) or \(P_{rs}\), respectively. Moreover \(D_s(c)'=D_s(c)\),
+\item \(F\) is \(D_s(c)\), \(T_{rs}(c)\) or \(P_{rs}\) for \(\col_s\leftarrow c\col_s\), \(\col_s\leftarrow\col_s+c\col_r\) or
+\(\col_r\leftrightarrow\col_s\), respectively. Moreover \(D_s(c)'=D_s(c)\),
 \(T_{sr}(c)'=T_{rs}(c)\) and \(P_{rs}'=P_{rs}\).
 \item \(\gamma(A)=AF\) for every \(A\in\R^{m\times n}\): a column operation is a right multiplication.
 \item If column operations \(\gamma_1,\dots,\gamma_l\) (in this order) take \(A\) to \(B\), then \(B=AQ\) with
@@ -4813,12 +4837,15 @@ A \textbf{subspace} of a vector space \(V\) is a subset \(W\subseteq V\) that is
 vector space with the addition and scalar multiplication of \(V\).
 \end{definition}
 
+A subset \(W\) of a vector space \(V\) is \textbf{closed under addition and scalar multiplication} if \(u+v\in W\) and
+\(cu\in W\) for all \(u,v\in W\) and \(c\in\R\).
+
 \begin{theorem}[\citeat{hoffman-kunze}{\S2.2, Theorem~1}]\label{r3-thm-subspace-test}
 For a subset \(W\) of a vector space \(V\) the following are equivalent:
 \begin{enumerate}
 \item \(W\) is a subspace of \(V\);
 \item \(0\in W\), and \(u+v\in W\) and \(cu\in W\) for all \(u,v\in W\) and \(c\in\R\)
-(\(W\) is \textbf{closed under addition and scalar multiplication});
+(\(W\) is closed under addition and scalar multiplication);
 \item \(0\in W\), and \(cu+v\in W\) for all \(u,v\in W\) and \(c\in\R\).
 \end{enumerate}
 \end{theorem}
@@ -4834,6 +4861,8 @@ so the operations of \(V\) give operations on \(W\). The rules (V1), (V2), (V5)-
 So, to show that \(W\) is a subspace, check that it contains \(0\) and is closed under the two
 operations; to show that it is not, exhibit one failure.
 
+A vector \(x\in\R^n\) is \textbf{centered} if \(\one'x=0\), that is, if its entries add up to \(0\).
+
 \begin{proposition}[\citeat{hoffman-kunze}{\S2.2, Examples~6, 7}, \citeat{searle-khuri}{\S1.1}, \citeat{abadir-magnus}{Exercise~3.10(b)}]\label{r3-exm-subspaces}
 \begin{enumerate}
 \item \(\{0\}\) and \(V\) itself are subspaces of \(V\).
@@ -4843,7 +4872,7 @@ operations; to show that it is not, exhibit one failure.
 (Definition~\ref{r1-def-skew}), those with \(A'=-A\).
 \item For \(A\in\R^{m\times n}\), the solution set \(\{x\in\R^n:Ax=0\}\) of a homogeneous system is a subspace of
 \(\R^n\). For \(b\ne0\), the solutions of \(Ax=b\) do not form a subspace.
-\item The \textbf{centered} vectors \(W_0=\{x\in\R^n:\one'x=0\}\), whose entries add up to \(0\), form a subspace of
+\item The centered vectors \(W_0=\{x\in\R^n:\one'x=0\}\) form a subspace of
 \(\R^n\), and the deviation vector \(Cx\) (Proposition~\ref{r1-exm-centering}) lies in \(W_0\) for every
 \(x\in\R^n\).
 \item The set \(\{(x,y,z)'\in\R^3:xy=0\}\), the union of the subspaces \(\{x=0\}\) and \(\{y=0\}\), is not a
@@ -5114,14 +5143,15 @@ they lie in \(W\), are linearly independent, and span \(W\).
 
 \begin{theorem}[\citeat{lang}{Ch.~I, Theorem~2.1}]\label{r3-thm-unique-coef}
 If \(v_1,\dots,v_k\) form a basis of \(W\), every \(w\in W\) can be written as
-\(w=c_1v_1+\dots+c_kv_k\) in exactly one way; the numbers \(c_1,\dots,c_k\) are the
-\textbf{coordinates} of \(w\) in this basis.
+\(w=c_1v_1+\dots+c_kv_k\) in exactly one way.
 \end{theorem}
 \begin{proof}
 Such an expression exists because the \(v_i\) span \(W\). If
 \(\sum_ix_iv_i=\sum_iy_iv_i\), then \(\sum_i(x_i-y_i)v_i=0\), and independence gives
 \(x_i=y_i\) for every \(i\).
 \end{proof}
+For a basis \(v_1,\dots,v_k\) of \(W\) and \(w\in W\), the numbers \(c_1,\dots,c_k\) with \(w=c_1v_1+\dots+c_kv_k\)
+(unique by Theorem~\ref{r3-thm-unique-coef}) are the \textbf{coordinates} of \(w\) in this basis.
 
 \begin{proposition}[\citeat{hoffman-kunze}{\S2.3, Example~14}]\label{r3-exm-invertible-basis}
 If \(P\in\R^{n\times n}\) is invertible, its columns \(p_1,\dots,p_n\) form a basis of \(\R^n\),
@@ -5256,6 +5286,10 @@ covariance matrix of four variables is determined by ten numbers, its variances 
 \]
 \end{example}
 
+For ordered bases \(\mathcal B=(v_1,\dots,v_k)\) and \(\tilde{\mathcal B}=(\tilde v_1,\dots,\tilde v_k)\) of a subspace
+\(W\), the matrix \(P\in\R^{k\times k}\) with \(j\)th column \([\tilde v_j]_{\mathcal B}\) (\(1\leqslant j\leqslant k\)) is
+the \textbf{change-of-basis matrix} from \(\tilde{\mathcal B}\) to \(\mathcal B\).
+
 \begin{theorem}[\citeat{hoffman-kunze}{\S2.4, Theorem~7}]\label{r3-thm-change-basis}
 Let \(\mathcal B=(v_1,\dots,v_k)\) and \(\tilde{\mathcal B}=(\tilde v_1,\dots,\tilde v_k)\) be ordered
 bases of a subspace \(W\), each with \(k\) vectors, and let \(P=(p_{ij})\in\R^{k\times k}\) have \(j\)th
@@ -5266,7 +5300,6 @@ column \([\tilde v_j]_{\mathcal B}\), that is, \(\tilde v_j=p_{1j}v_1+\dots+p_{k
 \(k\times k\) matrix with this property.
 \item \(P\) is invertible, and \([w]_{\tilde{\mathcal B}}=P^{-1}[w]_{\mathcal B}\) for every \(w\in W\).
 \end{enumerate}
-\(P\) is the \textbf{change-of-basis matrix} from \(\tilde{\mathcal B}\) to \(\mathcal B\).
 \end{theorem}
 \begin{proof}
 (a)
@@ -6522,9 +6555,12 @@ non-pivot column \(j\) equals \(\sum_{i=1}^rR_{ij}\col_{k_i}(R)\) (Theorem~\ref{
 the columns that are not combinations of the earlier ones; they do not depend on the row operations
 used.
 
+If a subspace \(W\) of \(\R^n\) has a basis and all bases of \(W\) have the same number of elements, this number is the
+\textbf{dimension} of \(W\), written \(\dim W\).
+
 \begin{theorem}[\citeat{hoffman-kunze}{\S2.3, Theorems~4, 5}]\label{thm:r4-dimension}
 Every subspace \(W\) of \(\R^n\) has a basis, and any two bases of \(W\) have the same number of
-elements. This number is the \textbf{dimension} of \(W\), written \(\dim W\). For example,
+elements. For example,
 \(\dim\R^n=n\) (standard basis) and \(\dim\{0\}=0\) (the empty list is a basis of \(\{0\}\)). Conversely,
 \(\dim W=0\) only for \(W=\{0\}\): a basis of \(W\) with no vectors is the empty list, which spans \(\{0\}\)
 (Definition~\ref{r3-def-span}). Moreover, if \(W\) is spanned by \(m\) vectors, then any \(k>m\) vectors of \(W\)
@@ -7074,10 +7110,11 @@ rank \(0\), as \(\mathcal C(0)=\{0\}\) and \(\dim\{0\}=0\) (Theorem~\ref{thm:r4-
 \end{itemize}
 \end{example}
 
+Let \(A\in\R^{m\times n}\) have rank \(r\geqslant1\). A product \(A=BC\) with \(B\in\R^{m\times r}\) of full column rank
+and \(C\in\R^{r\times n}\) of full row rank is a \textbf{full-rank factorization} of \(A\).
+
 \begin{theorem}[\citeat{bapat}{Results~2.3, 2.13}, \citeat{harville}{Theorem~4.4.8}, \citeat{searle-khuri}{(4.42)}]\label{thm:r4-full-rank-factorization}
-Let \(A\in\R^{m\times n}\) have rank \(r\). If \(r\geqslant1\), a product \(A=BC\) with
-\(B\in\R^{m\times r}\) of full column rank and \(C\in\R^{r\times n}\) of full row rank is a
-\textbf{full-rank factorization} of \(A\).
+Let \(A\in\R^{m\times n}\) have rank \(r\).
 \begin{enumerate}
 \item If \(r\geqslant1\), let \(R\) be the RREF of \(A\), with pivot columns \(k_1<\dots<k_r\); let
 \(B=[a_{k_1}\ \cdots\ a_{k_r}]\in\R^{m\times r}\) consist of the pivot columns of \(A\), and
@@ -7205,13 +7242,15 @@ subspace \(U+W\) (Theorem~\ref{r3-thm-sum}(a)) contains every \(x=x_1e_1+x_2e_2+
 With this direct computation of \(U+W\), \(\dim(U+W)+\dim(U\cap W)=4+2=3+3=\dim U+\dim W\).
 \end{example}
 
+A subspace \(V\) of \(\R^n\) with \(\R^n=W\oplus V\) is a \textbf{complement} of the subspace \(W\) in \(\R^n\).
+
 \begin{corollary}[\citeat{harville}{Corollary~17.1.6}, \citeat{bapat}{Ch.~1, Exercise~19}, \citeat{lang}{Ch.~I, Theorem~4.2}]\label{cor:r4-dim-sum}
 Let \(U\) and \(W\) be subspaces of \(\R^n\).
 \begin{enumerate}
 \item \(\dim(U+W)\leqslant\dim U+\dim W\), with equality if and only if \(U\cap W=\{0\}\). In particular
 \(\dim(U\oplus W)=\dim U+\dim W\).
 \item If \(\dim U+\dim W>n\), then \(U\cap W\ne\{0\}\).
-\item \(W\) has a \textbf{complement} in \(\R^n\), that is, a subspace \(V\) with \(\R^n=W\oplus V\); and every
+\item \(W\) has a complement in \(\R^n\), that is, a subspace \(V\) with \(\R^n=W\oplus V\); and every
 complement \(V\) of \(W\) has \(\dim V=n-\dim W\).
 \end{enumerate}
 \end{corollary}
@@ -7414,14 +7453,16 @@ solves \(AX=B_1\) (Theorem~\ref{r1-thm-views}(a),(b)).
 
 \subsection*{The normal form of a matrix}
 
+For \(A\in\R^{m\times n}\) of rank \(r\), the matrix \(N_r\in\R^{m\times n}\) whose first \(r\) columns are the unit
+vectors \(e_1,\dots,e_r\in\R^m\) and whose other \(n-r\) columns are \(0\) (\(N_0=0\)) is the \textbf{normal form} of
+\(A\).
+
 \begin{theorem}[\citeat{bapat}{Result~2.15}, \citeat{abadir-magnus}{Exercises~6.15--6.17}, \citeat{harville}{Theorem~4.4.9}]\label{thm:r4-normal-form}
-Let \(A\in\R^{m\times n}\) have rank \(r\), and let \(N_r\in\R^{m\times n}\) be the matrix whose first \(r\) columns
-are the unit vectors \(e_1,\dots,e_r\in\R^m\) and whose other \(n-r\) columns are \(0\) (\(N_0=0\)):
+Let \(A\in\R^{m\times n}\) have rank \(r\), and let \(N_r\in\R^{m\times n}\) be its normal form:
 \[
 N_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}
 \]
-There are invertible matrices \(P\in\R^{m\times m}\) and \(Q\in\R^{n\times n}\) such that \(PAQ=N_r\). This \(N_r\) is
-the \textbf{normal form} of \(A\). With \(R\), \(P\), the pivot columns \(k_1<\dots<k_r\), the free columns
+There are invertible matrices \(P\in\R^{m\times m}\) and \(Q\in\R^{n\times n}\) such that \(PAQ=N_r\). With \(R\), \(P\), the pivot columns \(k_1<\dots<k_r\), the free columns
 \(f_1<\dots<f_{n-r}\) and the special solutions \(s_1,\dots,s_{n-r}\) of Theorem~\ref{thm:r4-four-bases}, one may take
 this \(P\) and
 \[
@@ -9569,10 +9610,11 @@ c_{33}=(-1)^{3+3}\det A(3|3)=\det\begin{pmatrix}2&0&0\\1&3&2\\1&0&1\end{pmatrix}
 \(\det A=1\cdot(-1)+2\cdot6=11\).
 \end{example}
 
+For \(n\geqslant2\) and \(A\in\R^{n\times n}\) with cofactors \(c_{ij}\), the transpose of the matrix of cofactors,
+\(\operatorname{adj}A=(c_{ij})'\), that is, \((\operatorname{adj}A)_{ij}=c_{ji}\), is the \textbf{adjugate} of \(A\).
+
 \begin{theorem}[\citeat{hefferon}{Four.III.1, Definition~1.8, Theorem~1.9}, \citeat{searle-khuri}{\S3.3.3}, \citeat{harville}{Theorem~13.5.3, Corollary~13.5.4}]\label{r5d-thm-adjugate}
-Let \(A\in\R^{n\times n}\) with \(n\geqslant2\), and let \(c_{ij}\) be the cofactors of \(A\). The
-\textbf{adjugate} of \(A\) is the transpose of the matrix of cofactors: \(\operatorname{adj}A=(c_{ij})'\),
-that is, \((\operatorname{adj}A)_{ij}=c_{ji}\). Then
+Let \(A\in\R^{n\times n}\) with \(n\geqslant2\), cofactors \(c_{ij}\) and adjugate \(\operatorname{adj}A=(c_{ij})'\). Then
 \[
 A\operatorname{adj}A=(\det A)\,I_n
 \]
@@ -9814,11 +9856,13 @@ changes \(G'G\) into \(G'G+xx'\): by the block transpose and the block product f
 \((G'G+xx')^{-1}\) from \((G'G)^{-1}\) without a new inversion. The condition of (b) holds: with \(w=(G'G)^{-1}x\),
 \(x'(G'G)^{-1}x=(G'Gw)'w=(Gw)'(Gw)\geqslant0\) (Theorem~\ref{r1-thm-transpose}), so \(1+x'(G'G)^{-1}x\geqslant1\).
 
+For \(n\geqslant2\) and \(\rho\in\R\), the matrix \(R=(1-\rho)I_n+\rho J_n\in\R^{n\times n}\), with diagonal entries \(1\)
+and all other entries \(\rho\), is the \textbf{equicorrelation matrix}: if \(n\) variables have correlation \(\rho\) for
+every pair, the matrix of their correlations (entry \((i,j)\) the correlation of variables \(i\) and \(j\), which is \(1\) for \(i=j\)) is \(R\).
+
 \needspace{7\baselineskip}
 \begin{example}[\citeat{searle-khuri}{Example~10.1}]\label{r5d-exm-equicorrelation}
-Let \(n\geqslant2\) and \(\rho\in\R\). The \textbf{equicorrelation matrix} is
-\(R=(1-\rho)I_n+\rho J_n\in\R^{n\times n}\), with diagonal entries \(1\) and all other entries
-\(\rho\): if \(n\) variables have correlation \(\rho\) for every pair, their correlation matrix is \(R\).
+Let \(n\geqslant2\), \(\rho\in\R\), and \(R=(1-\rho)I_n+\rho J_n\in\R^{n\times n}\) the equicorrelation matrix.
 Find \(\det R\), the values of \(\rho\) for which \(R\) is invertible, and \(R^{-1}\) for these \(\rho\).
 
 \textit{Solution.}
@@ -12107,14 +12151,12 @@ So multiplying by an orthogonal matrix keeps inner products, lengths and distanc
 \(\lVert Qx-Qy\rVert=\lVert Q(x-y)\rVert=\lVert x-y\rVert\). It only changes the coordinates in which a data vector
 is written.
 
+For \(n\geqslant2\) and \(k=2,\dots,n\) let \(u_k=(1,\dots,1,-(k-1),0,\dots,0)'\in\R^n\): \(k-1\) entries \(1\), then
+\(-(k-1)\) in position \(k\), then zeros. The \textbf{Helmert matrix} of order \(n\) is the \(n\times n\) matrix \(K_n\)
+with rows \(p_1'=\frac1{\sqrt n}\,\one_n'\) and \(p_k'=\frac1{\sqrt{k(k-1)}}\,u_k'\) (\(k=2,\dots,n\)).
+
 \begin{proposition}[\citeat{harville}{\S8.4b; Ch.~8, Exercise~4(b)}, \citeat{searle-khuri}{\S5.4.1}]\label{r6-exm-helmert}
-Let \(n\geqslant2\). For \(k=2,\dots,n\) let \(u_k=(1,\dots,1,-(k-1),0,\dots,0)'\in\R^n\): \(k-1\) entries \(1\),
-then \(-(k-1)\) in position \(k\), then zeros. The \textbf{Helmert matrix} of order \(n\) is the \(n\times n\)
-matrix \(K_n\) with rows
-\[
-p_1'=\frac1{\sqrt n}\,\one_n',\qquad p_k'=\frac1{\sqrt{k(k-1)}}\,u_k'\quad(k=2,\dots,n)
-\]
-For instance
+Let \(n\geqslant2\), and let \(K_n\) be the Helmert matrix of order \(n\), with rows \(p_1',\dots,p_n'\). For instance
 \[
 K_4=\begin{pmatrix}1/2&1/2&1/2&1/2\\1/\sqrt2&-1/\sqrt2&0&0\\1/\sqrt6&1/\sqrt6&-2/\sqrt6&0\\
 1/\sqrt{12}&1/\sqrt{12}&1/\sqrt{12}&-3/\sqrt{12}\end{pmatrix}
@@ -12122,7 +12164,7 @@ K_4=\begin{pmatrix}1/2&1/2&1/2&1/2\\1/\sqrt2&-1/\sqrt2&0&0\\1/\sqrt6&1/\sqrt6&-2
 \begin{enumerate}
 \item \(K_n\) is orthogonal.
 \item For data \(y\in\R^n\) with mean \(\bar y\), the first entry of \(K_ny\) is \(p_1'y=\sqrt n\,\bar y\), and for
-\(k\geqslant2\) its \(k\)th entry is the \textbf{contrast} \(p_k'y=\bigl(y_1+\dots+y_{k-1}-(k-1)y_k\bigr)/\sqrt{k(k-1)}\), a
+\(k\geqslant2\) its \(k\)th entry is the contrast \(p_k'y=\bigl(y_1+\dots+y_{k-1}-(k-1)y_k\bigr)/\sqrt{k(k-1)}\), a
 combination of \(y_1,\dots,y_n\) whose coefficients add up to \(0\). The sum of squared deviations is the sum of the
 squares of the \(n-1\) contrasts,
 \[
@@ -12160,12 +12202,14 @@ p_2'y=\frac{5-3}{\sqrt2}=\sqrt2,\qquad p_3'y=\frac{5+3-2}{\sqrt6}=\sqrt6,\qquad 
 \]
 so the contrasts give \(2+6+12=20=1+1+9+9=\sum_i(y_i-4)^2\), and \(\lVert y\rVert^2=25+9+1+49=84=64+20\).
 
+For \(h\in\R^n\), \(h\ne0\), the matrix \(F_h=I_n-\frac2{h'h}\,hh'\) is the \textbf{reflection} along \(h\).
+
 \begin{example}[\citeat{harville-solutions}{Ch.~10, Exercise~3}]\label{r6-exm-reflection}
 \begin{enumerate}
 \item If \(A\in\R^{n\times n}\) is symmetric and idempotent, then \(I_n-2A\) is symmetric and orthogonal:
 \((I-2A)'(I-2A)=(I-2A)^2=I-4A+4A^2=I\).
 \item Let \(h\in\R^n\), \(h\ne0\). The matrix \(A=hh'/(h'h)\) is symmetric and idempotent, since \((hh')'=hh'\) and
-\(hh'hh'=h(h'h)h'\). So the \textbf{reflection}
+\(hh'hh'=h(h'h)h'\). So the reflection
 \[
 F_h=I_n-\frac2{h'h}\,hh'
 \]
@@ -12450,11 +12494,13 @@ Both matrices are idempotent (Theorem~\ref{r6-thm-hat}(b)), so their ranks equal
 
 \subsection*{Projection matrices}
 
+For a subspace \(W\) of \(\R^n\), a matrix \(P\in\R^{n\times n}\) such that \(Py\) is the orthogonal projection of \(y\) onto
+\(W\) for every \(y\in\R^n\) is an \textbf{(orthogonal) projection matrix} for \(W\).
+
 \begin{theorem}[\citeat{harville}{Theorem~12.3.1, Corollary~12.3.2, \S12.2a, Theorems~12.3.4, 12.3.8, Corollary~12.5.10}]\label{r6-thm-projection-matrix}
 Let \(W\) be a subspace of \(\R^n\).
 \begin{enumerate}
-\item There is exactly one matrix \(P\in\R^{n\times n}\) such that \(Py\) is the orthogonal projection of \(y\) onto
-\(W\) for every \(y\in\R^n\). It is the \textbf{(orthogonal) projection matrix} for \(W\), written \(P_W\). For
+\item There is exactly one projection matrix for \(W\); it is written \(P_W\). For
 \(W=\{0\}\), \(P_W=0\).
 \item If \(A\in\R^{n\times p}\) has full column rank and \(\mathcal C(A)=W\), then \(P_W=A(A'A)^{-1}A'\). If the
 columns of \(Q\in\R^{n\times k}\) form an orthonormal basis of \(W\), then \(P_W=QQ'\).
@@ -14162,7 +14208,7 @@ A+3I=\begin{pmatrix}2&2&3&-1\\2&2&1&1\\0&0&4&2\\0&0&2&4\end{pmatrix}
 \begin{pmatrix}2&2&3&-1\\0&0&-2&2\\0&0&0&6\\0&0&0&0\end{pmatrix}
 \end{gathered}
 \]
-An echelon form with three nonzero rows: \(\rank(A+3I)=3\) (Definition~\ref{def:r4-rank}), so
+Scaling its rows gives an echelon form with three nonzero rows: \(\rank(A+3I)=3\) (Definition~\ref{def:r4-rank}), so
 \(\dim\mathcal N(A+3I)=4-3=1\) (Theorem~\ref{thm:r4-rank-nullity}). Back substitution gives \(x_4=0\), \(x_3=0\) and
 \(x_1=-x_2\); so \((-1,1,0,0)'\) is a basis of \(\mathcal N(A+3I)\) (Theorem~\ref{thm:r4-counting}(d)).
 \item \(\lambda=-1\):
@@ -17388,7 +17434,6 @@ If no \(c_j\) is \(0\), then \(A\) is invertible and \(A^{-1}=c_1^{-1}E_1+\dots+
 \(F_1,\dots,F_r\in\R^{n\times n}\) are nonzero, symmetric and idempotent, with \(F_1+\dots+F_r=I_n\) and \(F_lF_m=0\)
 for \(l\ne m\). Then \(r=k\), and after renumbering \(b_j=c_j\) and \(F_j=E_j\) for every \(j\).
 \end{enumerate}
-The expression \(A=\sum_jc_jE_j\) is the \textbf{spectral decomposition} of \(A\).
 \end{theorem}
 \begin{proof}
 (a)
@@ -17445,6 +17490,8 @@ eigenvalue of \(A\), and \(\mathcal C(F_m)\subseteq\mathcal N(A-b_mI)\).
 \(\mathcal C(F_j)=W_j\) (Theorem~\ref{r6-thm-idempotent}(d)): \(F_j=E_j\).\qedhere
 \end{itemize}
 \end{proof}
+For a symmetric \(A\), the expression \(A=c_1E_1+\dots+c_kE_k\) of Theorem~\ref{r8-thm-spectral-decomp}(b), unique by
+(d), is the \textbf{spectral decomposition} of \(A\).
 
 \begin{example}[cf.\ \citeat{searle-khuri}{Example~6.13}]\label{r8-exm-decomp}
 For \(A=2J_3-I_3\), with the distinct eigenvalues \(c_1=5\) and \(c_2=-1\) and the orthonormal eigenvectors
@@ -17997,9 +18044,11 @@ Let \(A\in\R^{n\times n}\) be symmetric and \(P\in\R^{n\times m}\).
 \(P'AP\) and \(P^{-1}\): \(A=(P^{-1})'(P'AP)P^{-1}\) (Theorem~\ref{r2-thm-inverse-props}(c)).
 \end{proof}
 
+For \(a_1,\dots,a_p\in\R^n\) and \(A=[a_1\ \cdots\ a_p]\), the matrix \(A'A\), with the entries \(a_i'a_j\)
+(Theorem~\ref{r1-thm-views}(d)), is the \textbf{Gram matrix} of \(a_1,\dots,a_p\).
+
 \begin{theorem}[\citeat{harville}{Corollary~14.2.14}, \citeat{searle-khuri}{Theorem~5.3}]\label{r8-thm-XtX}
-Let \(A\in\R^{n\times p}\) have the columns \(a_1,\dots,a_p\). Then \(A'A\), the \textbf{Gram matrix} of \(a_1,\dots,a_p\),
-with the entries \(a_i'a_j\) (Theorem~\ref{r1-thm-views}(d)), is PSD, and it is PD if and only if \(\rank A=p\). Likewise
+Let \(A\in\R^{n\times p}\) have the columns \(a_1,\dots,a_p\). Then the Gram matrix \(A'A\) of \(a_1,\dots,a_p\) is PSD, and it is PD if and only if \(\rank A=p\). Likewise
 \(AA'\) is PSD, and PD if and only if \(\rank A=n\).
 \end{theorem}
 \begin{proof}
@@ -18420,12 +18469,15 @@ Theorem~\ref{r8-thm-eigen-criterion}(a), \(A\) is PD if and only if \(1+2a>0\) a
 \(1+2a\) and \(1-2a\) have opposite signs, and \(A\) is indefinite (Theorem~\ref{r8-thm-eigen-criterion}(b)).
 \end{example}
 
+A factorization \(A=LDU\) of \(A\in\R^{n\times n}\) with \(L\) unit lower triangular, \(D\) diagonal and \(U\) unit upper
+triangular is an \textbf{LDU decomposition} of \(A\).
+
 \needspace{12\baselineskip}
 \begin{corollary}[\citeat{harville}{Corollary~14.5.7, Lemma~14.5.8}, \citeat{hoffman-kunze}{\S9.3, (9-6)}]\label{r8-cor-ldu}
 Let \(A\in\R^{n\times n}\) with \(\Delta_k(A)\ne0\) for \(k=1,\dots,n-1\), and let \(P\) be as in Lemma~\ref{r8-lem-triangular}.
 \begin{enumerate}
 \item \(A=LDU\), where \(L\) is unit lower triangular, \(D=\diag(d_1,\dots,d_n)\) with \(d_k=\Delta_k(A)/\Delta_{k-1}(A)\), and
-\(U=P^{-1}\) is unit upper triangular: an \textbf{LDU decomposition} of \(A\).
+\(U=P^{-1}\) is unit upper triangular: an LDU decomposition of \(A\).
 \item It is the only one: if \(A=L_1D_1U_1\) with \(L_1\) unit lower triangular, \(D_1\) diagonal and \(U_1\) unit upper
 triangular, then \(L_1=L\), \(D_1=D\) and \(U_1=U\).
 \item If \(A\) is symmetric, then \(L=U'\); so \(A=U'DU\) and \(P'AP=D\).
@@ -18460,9 +18512,11 @@ and \(L\) are both \(e_n\). So \(L_1=L\).
 For a symmetric \(A\) with \(\Delta_k(A)\ne0\) (\(k\leqslant n-1\)), (c) writes the quadratic form as a combination of squares,
 \(q_A(x)=(Ux)'D(Ux)=d_1(Ux)_1^2+\dots+d_n(Ux)_n^2\); this is completing the squares.
 
-\begin{proposition}[\citeat{harville}{\S14.5b}]\label{r8-prop-lu}
-Let \(A\in\R^{n\times n}\). A factorization \(A=L_0U_0\) with \(L_0\) unit lower triangular and \(U_0\) upper triangular is an
+A factorization \(A=L_0U_0\) of \(A\in\R^{n\times n}\) with \(L_0\) unit lower triangular and \(U_0\) upper triangular is an
 \textbf{LU decomposition} of \(A\).
+
+\begin{proposition}[\citeat{harville}{\S14.5b}]\label{r8-prop-lu}
+Let \(A\in\R^{n\times n}\).
 \begin{enumerate}
 \item If \(\Delta_k(A)\ne0\) for \(k=1,\dots,n-1\), and \(A=LDU\) is the LDU decomposition of Corollary~\ref{r8-cor-ldu}, then
 \(A=L(DU)\) is an LU decomposition, and the diagonal entries of \(DU\) are \(d_1,\dots,d_n\).
@@ -18539,8 +18593,7 @@ and~\ref{r5d-thm-basic}(c)).
 \begin{theorem}[Cholesky decomposition; \citeat{harville}{Theorem~14.5.11}]\label{r8-thm-cholesky}
 Let \(A\in\R^{n\times n}\) be PD, and let \(A=U'DU\) as in Theorem~\ref{r8-thm-leading-minors}. There is exactly one upper
 triangular \(T\in\R^{n\times n}\) with positive diagonal entries such that \(A=T'T\), namely \(T=D^{1/2}U\), where
-\(D^{1/2}=\diag(\sqrt{d_1},\dots,\sqrt{d_n})\). This \(T\) is the \textbf{Cholesky factor} of \(A\), and \(A=T'T\) is the
-\textbf{Cholesky decomposition} of \(A\).
+\(D^{1/2}=\diag(\sqrt{d_1},\dots,\sqrt{d_n})\).
 \end{theorem}
 \begin{proof}
 \begin{itemize}
@@ -18554,6 +18607,9 @@ Then \(T=\diag(t_{11},\dots,t_{nn})\,U_*\) and \(A=U_*'D_*U_*\).
 Corollary~\ref{r8-cor-ldu}(b),(c), \(U_*=U\) and \(D_*=D\). So \(t_{kk}=\sqrt{d_k}\), and \(T=D^{1/2}U\).\qedhere
 \end{itemize}
 \end{proof}
+For a PD \(A\), the upper triangular \(T\) with positive diagonal entries and \(A=T'T\), unique by
+Theorem~\ref{r8-thm-cholesky}, is the \textbf{Cholesky factor} of \(A\), and \(A=T'T\) is the \textbf{Cholesky
+decomposition} of \(A\).
 
 \begin{remark}[\citeat{harville}{(14.5.16)--(14.5.19)}]\label{r8-rem-cholesky}
 For \(i\leqslant j\), the \((i,j)\) entry of \(T'T\) is \(\sum_{k\leqslant i}t_{ki}t_{kj}\), since \(t_{ki}=0\) for
@@ -18697,7 +18753,7 @@ as in Theorem~\ref{r8-thm-spectral}.
 A^{1/2}:=\sqrt{c_1}\,E_1+\dots+\sqrt{c_k}\,E_k=Q\Lambda^{1/2}Q',\qquad
 \Lambda^{1/2}=\diag(\sqrt{\lambda_1},\dots,\sqrt{\lambda_n})
 \]
-the \textbf{square root} of \(A\), which is \(f(A)\) for \(f(t)=\sqrt t\) (Definition~\ref{r8-def-matrix-function}).
+which is \(f(A)\) for \(f(t)=\sqrt t\) (Definition~\ref{r8-def-matrix-function}).
 \item \(A^{1/2}A=AA^{1/2}\), \(\rank A^{1/2}=\rank A\), and \(x'Ax=\lVert A^{1/2}x\rVert^2\) for \(x\in\R^n\).
 \item If \(A\) is PD, then \(A^{1/2}\) is PD, and \(A^{-1/2}:=(A^{1/2})^{-1}=\sum_jc_j^{-1/2}E_j=Q\Lambda^{-1/2}Q'\), with
 \(\Lambda^{-1/2}=\diag(\lambda_1^{-1/2},\dots,\lambda_n^{-1/2})\), satisfies
@@ -18738,6 +18794,8 @@ Theorem~\ref{r8-thm-spectral-decomp}(d), after renumbering \(d_m^2=c_m\) and \(F
 (Theorem~\ref{r2-thm-inverse-props}(b)); and \(A^{-1/2}=f(A)\) for \(f(t)=t^{-1/2}\), so \(A^{-1/2}=Q\Lambda^{-1/2}Q'\) (Proposition~\ref{r8-prop-function}(a)).\qedhere
 \end{itemize}
 \end{proof}
+For a PSD \(A\), the matrix \(A^{1/2}\) of Theorem~\ref{r8-thm-sqrt}(a), the only PSD matrix whose square is \(A\), is the
+\textbf{square root} of \(A\).
 
 \begin{example}\label{r8-exm-sqrt}
 For the spectral decomposition \(A=25E_1+9E_2+E_3\) of Example~\ref{r8-exm-spectral}, with \(E_1=\frac14J_4\),
@@ -18876,9 +18934,11 @@ and~\ref{r8-thm-det-monotone}); the inequality is strict, as \(A\ne B\).
 \needspace{12\baselineskip}
 \subsection*{Simultaneous diagonalization}
 
+A subspace \(W\) of \(\R^n\) is \textbf{invariant} under \(A\in\R^{n\times n}\) if \(Aw\in W\) for every \(w\in W\).
+
 \begin{lemma}[\citeat{lang}{Ch.~VIII, Theorem~4.3}, \citeat{abadir-magnus}{Exercise~7.51}]\label{r8-lem-invariant}
-Let \(A\in\R^{n\times n}\) be symmetric, and let \(W\ne\{0\}\) be a subspace of \(\R^n\) that is \textbf{invariant} under
-\(A\): \(Aw\in W\) for every \(w\in W\). Then \(W\) has an orthonormal basis consisting of eigenvectors of \(A\).
+Let \(A\in\R^{n\times n}\) be symmetric, and let \(W\ne\{0\}\) be a subspace of \(\R^n\) that is invariant under
+\(A\). Then \(W\) has an orthonormal basis consisting of eigenvectors of \(A\).
 \end{lemma}
 \begin{proof}
 \begin{itemize}
@@ -21247,7 +21307,7 @@ In Definition~\ref{r14-def-corr}:
 \begin{enumerate}
 \item \(-1\leqslant\rho_{ij}\leqslant1\) for all \(i,j\);
 \item \(\cor(z)=\var\bigl(D^{-1/2}(z-\mu)\bigr)\) is the covariance matrix of the
-\textbf{standardized variables} \((z_i-\mu_i)/\sqrt{\sigma_{ii}}\) (\(i=1,\dots,n\)), which have mean \(0\) and variance
+standardized variables \((z_i-\mu_i)/\sqrt{\sigma_{ii}}\) (\(i=1,\dots,n\)), which have mean \(0\) and variance
 \(1\); so \(\cor(z)\) is symmetric and PSD, with diagonal entries \(1\).
 \end{enumerate}
 \end{proposition}
@@ -21542,12 +21602,23 @@ d_S(x,y)=\bigl((x-y)'S^{-1}(x-y)\bigr)^{1/2}
 \(\sqrt{s_{jj}}\), the sample standard deviation when \(S\) is a sample covariance matrix
 (Definition~\ref{r12-def-correlation}).
 
+For a data matrix \(X\in\R^{n\times p}\) with rows \(x_1',\dots,x_n'\), mean vector \(\bar x\) and a PD sample covariance
+matrix \(S\) (Definition~\ref{r12-def-data}), passing from the \(x_i\) to the vectors \(w_i=S^{-1/2}(x_i-\bar x)\)
+(\(i=1,\dots,n\); Theorem~\ref{r8-thm-sqrt}(c)) is \textbf{whitening} the data.
+
+Let \(x_0\in\R^p\), let \(Q=[q_1\ \cdots\ q_p]\in\R^{p\times p}\) be orthogonal, and let \(\alpha_1,\dots,\alpha_p>0\). The points
+\(x=x_0+u_1q_1+\dots+u_pq_p\) with \(u_1^2/\alpha_1^2+\dots+u_p^2/\alpha_p^2=1\) form an \textbf{ellipsoid} (an \textbf{ellipse}
+for \(p=2\)) with \textbf{center} \(x_0\), \textbf{axes} along \(q_1,\dots,q_p\) and \textbf{semi-axes} \(\alpha_1,\dots,\alpha_p\);
+the points with \(u_1^2/\alpha_1^2+\dots+u_p^2/\alpha_p^2\leqslant1\) form the \textbf{solid ellipsoid} it bounds (for \(p=1\),
+the interval of the \(x_0+u_1q_1\) with \(\lvert u_1\rvert\leqslant\alpha_1\)). For \(p=2\), \(x_0=0\) and \(Q=I_2\) the
+ellipse is the familiar \(x_1^2/\alpha_1^2+x_2^2/\alpha_2^2=1\).
+
 \begin{proposition}[\citeat{haerdle-simar}{(3.23)--(3.26), Example~6.2, Theorem~2.7}]\label{r8-prop-whitening}
 Let \(X\in\R^{n\times p}\) be a data matrix with rows \(x_1',\dots,x_n'\), mean vector \(\bar x\) and a PD sample
 covariance matrix \(S\) (Definition~\ref{r12-def-data}).
 \begin{enumerate}
 \item The vectors \(w_i=S^{-1/2}(x_i-\bar x)\) (\(i=1,\dots,n\)) have the mean vector \(0\) and the sample covariance matrix
-\(I_p\). (Passing from the \(x_i\) to the \(w_i\) is called \textbf{whitening} the data.)
+\(I_p\).
 \item \(d_S(x_i,\bar x)=\lVert w_i\rVert\) for every \(i\), and \(\sum_{i=1}^nd_S(x_i,\bar x)^2=(n-1)p\).
 \item Let \(B\in\R^{p\times p}\) be invertible, \(b\in\R^p\), and \(y_i=Bx_i+b\) (\(i=1,\dots,n\)). The \(y_i\) have the
 mean vector \(\bar y=B\bar x+b\) and the PD sample covariance matrix \(S_Y=BSB'\), and \(d_{S_Y}(y_i,y_l)=d_S(x_i,x_l)\)
@@ -21558,8 +21629,8 @@ and \(d_{S_Y}(y_i,\bar y)=d_S(x_i,\bar x)\) for all \(i,l\).
 \[
 d_S(x,\bar x)^2=\frac{u_1^2}{\lambda_1}+\dots+\frac{u_p^2}{\lambda_p}
 \]
-So \(\{x\in\R^p:d_S(x,\bar x)\leqslant c\}\) is an ellipse for \(p=2\) (an interval for \(p=1\), an \textbf{ellipsoid} for
-\(p\geqslant3\)) with center \(\bar x\) and axes along \(q_1,\dots,q_p\): the point \(\bar x+tq_j\) lies in it if and only
+So \(\{x\in\R^p:d_S(x,\bar x)\leqslant c\}\) is the solid ellipsoid with center \(\bar x\), axes along \(q_1,\dots,q_p\)
+and semi-axes \(c\sqrt{\lambda_1},\dots,c\sqrt{\lambda_p}\): the point \(\bar x+tq_j\) lies in it if and only
 if \(\lvert t\rvert\leqslant c\sqrt{\lambda_j}\).
 \end{enumerate}
 \end{proposition}
@@ -21593,12 +21664,13 @@ and in the same way with \(y_i-\bar y=B(x_i-\bar x)\).
 \item \(QQ'=I_p\) (Proposition~\ref{r6-prop-orthonormal}(b)) gives \(x-\bar x=Qu=\sum_ju_jq_j\), and
 \(S^{-1}=Q\Lambda^{-1}Q'\), as \((Q\Lambda Q')(Q\Lambda^{-1}Q')=QQ'=I_p\) (Theorem~\ref{r2-thm-invertible}); so
 \(d_S(x,\bar x)^2=(x-\bar x)'Q\Lambda^{-1}Q'(x-\bar x)=u'\Lambda^{-1}u=\sum_ju_j^2/\lambda_j\).
+\item By the first item, \(d_S(x,\bar x)\leqslant c\) if and only if \(\sum_ju_j^2/(c\sqrt{\lambda_j})^2\leqslant1\), where
+\(x=\bar x+u_1q_1+\dots+u_pq_p\) and \(Q\) is orthogonal: the set is the solid ellipsoid with center \(\bar x\), axes along
+\(q_1,\dots,q_p\) and semi-axes \(c\sqrt{\lambda_1},\dots,c\sqrt{\lambda_p}\).
 \item For \(x=\bar x+tq_j\), \(u=tQ'q_j=te_j\), so \(d_S(x,\bar x)^2=t^2/\lambda_j\), which is \(\leqslant c^2\) if and only
 if \(\lvert t\rvert\leqslant c\sqrt{\lambda_j}\).\qedhere
 \end{itemize}
 \end{proof}
-In the coordinates \(u\), the set in (d) is \(\bigl\{u:\sum_ju_j^2/(c\sqrt{\lambda_j})^2\leqslant1\bigr\}\), the standard
-form of an ellipse or ellipsoid with the semi-axes \(c\sqrt{\lambda_1},\dots,c\sqrt{\lambda_p}\).
 
 \begin{example}\label{r8-exm-mahalanobis}
 Nine students take four tests. Their scores \(x_i'\) are the rows of
@@ -21649,7 +21721,7 @@ length \(8\), so \(\frac18X_w'X_w=I_4\).
 \(36\), \(12\), \(12\), \(12\), \(12\), \(4\), \(4\), \(4\), \(0\). Student \(1\), three points above average on every test,
 follows the strong common pattern of the tests and is no more unusual than students \(6\), \(7\), \(8\), who are one
 point above or below average on each test, against the pattern.
-\item \(S\) has \(\lambda_1=9\) with \(q_1=\frac12\one\) and \(\lambda_2=\lambda_3=\lambda_4=1\). The ellipsoid
+\item \(S\) has \(\lambda_1=9\) with \(q_1=\frac12\one\) and \(\lambda_2=\lambda_3=\lambda_4=1\). The solid ellipsoid
 \(d_S(x,\bar x)\leqslant2\) has the semi-axis \(2\cdot3=6\) along \(q_1\) and \(2\cdot1=2\) in every direction orthogonal
 to \(q_1\) (Proposition~\ref{r8-prop-whitening}(d)). Student \(1\) lies at the end of the long axis:
 \(x_1=\bar x+3\one=\bar x+6q_1\).
@@ -22084,12 +22156,18 @@ Part (c) is Theorem~\ref{r9-thm-constrained} for \(S\). The loading vectors and 
 through \(S\), and the proofs of (c) and (e) use only that \(S\) is symmetric and PSD: for a PSD matrix given without the
 data, the principal components are found in the same way.
 
-\begin{proposition}[\citeat{tu-asm}{Proposition~5.21}, \citeat{bapat}{\S10.1}]\label{r12-prop-pve}
-Let \(X\), \(S\), \(\lambda_m\), \(z_m\) and \(r\) be as in Theorem~\ref{r12-thm-pca}. The \textbf{total variance}
-\(s_{11}+\dots+s_{pp}\) equals \(\tr S=\lambda_1+\dots+\lambda_p\), and the \textbf{proportion of variance explained} by
-the \(m\)th principal component is
+Let \(X\), \(S=(s_{ij})\), \(r\) and the score vectors \(z_1,\dots,z_p\) be as in Theorem~\ref{r12-thm-pca}. The
+\textbf{total variance} of the data is \(s_{11}+\dots+s_{pp}\), and
 \[
-\mathrm{PVE}_m=\frac{\lVert z_m\rVert^2}{\lVert C_nX\rVert_F^2}=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}\qquad(m=1,\dots,p)
+\mathrm{PVE}_m=\frac{\lVert z_m\rVert^2}{\lVert C_nX\rVert_F^2}\qquad(m=1,\dots,p)
+\]
+is the \textbf{proportion of variance explained} by the \(m\)th principal component (\(m\leqslant r\): by Theorem~\ref{r12-thm-pca}(c), \(v_m\) is an \(m\)th loading vector when \(v_1,\dots,v_{m-1}\) are the first \(m-1\)). The denominator is positive: \(S\ne0\), so \(C_nX\ne0\) (Proposition~\ref{r12-prop-data}(a)), and \(\lVert C_nX\rVert_F^2\) is the sum of its squared entries (Definition~\ref{r9-def-frobenius}).
+
+\begin{proposition}[\citeat{tu-asm}{Proposition~5.21}, \citeat{bapat}{\S10.1}]\label{r12-prop-pve}
+Let \(X\), \(S\), \(\lambda_m\), \(z_m\) and \(r\) be as in Theorem~\ref{r12-thm-pca}. The total variance
+\(s_{11}+\dots+s_{pp}\) equals \(\tr S=\lambda_1+\dots+\lambda_p\), and
+\[
+\mathrm{PVE}_m=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}\qquad(m=1,\dots,p)
 \]
 It is positive for \(m\leqslant r\) and \(0\) for \(m>r\), and \(\mathrm{PVE}_1\geqslant\mathrm{PVE}_2\geqslant\cdots\). The
 cumulative proportion \(\mathrm{PVE}_1+\dots+\mathrm{PVE}_M\) increases with \(M\leqslant r\) and equals \(1\) for
@@ -22780,6 +22858,8 @@ maximizes \(\var(a'x)\) over the unit vectors \(a\) for which \(a'x\) is uncorre
 \(0\) with) each of \(a_1'x,\dots,a_{m-1}'x\).
 \end{definition}
 
+For a random vector \(x=(x_1,\dots,x_p)'\), \(\var(x_1)+\dots+\var(x_p)\) is the \textbf{total variance} of \(x\).
+
 \begin{theorem}[\citeat{bapat}{\S10.1}]\label{r12-thm-pop-pca}
 Let \(x\) and \(\Sigma\) be as in Definition~\ref{r12-def-pop-pc}, and let \(\Sigma=V\Lambda V'\), where
 \(V=[v_1\ \cdots\ v_p]\) is orthogonal and \(\Lambda=\diag(\lambda_1,\dots,\lambda_p)\) with
@@ -22790,7 +22870,7 @@ Let \(x\) and \(\Sigma\) be as in Definition~\ref{r12-def-pop-pc}, and let \(\Si
 \item \(v_1'x\) is a first principal component, with variance \(\lambda_1\). Let \(m\geqslant2\) and \(\lambda_{m-1}>0\). If
 \(v_1'x,\dots,v_{m-1}'x\) are taken as the first \(m-1\) principal components, then \(v_m'x\) is an \(m\)th principal
 component, with variance \(\lambda_m\).
-\item \(v_1'x,\dots,v_p'x\) are pairwise uncorrelated, and the \textbf{total variance} of \(x\) is
+\item \(v_1'x,\dots,v_p'x\) are pairwise uncorrelated, and the total variance of \(x\) is
 \(\var(x_1)+\dots+\var(x_p)=\tr\Sigma=\lambda_1+\dots+\lambda_p\). So \(v_1'x,\dots,v_M'x\) (by (b), the first \(M\)
 principal components if \(M=1\) or \(\lambda_{M-1}>0\)) account for the proportion \((\lambda_1+\dots+\lambda_M)/\tr\Sigma\)
 of the total variance.
@@ -24820,7 +24900,7 @@ The density \(f\) of Theorem~\ref{r14-thm-mvn-density} depends on \(x\) only thr
 d_\Sigma(x,\mu)^2=u'\Lambda^{-1}u=\frac{u_1^2}{\lambda_1}+\dots+\frac{u_n^2}{\lambda_n}
 \]
 In the coordinates \(u\), the contour is \(\bigl\{u:\sum_ju_j^2/(c\sqrt{\lambda_j})^2=1\bigr\}\). As \(x=\mu+u_1q_1+\dots+u_nq_n\),
-the contour is an ellipse for \(n=2\) and an ellipsoid for \(n\geqslant3\), with center \(\mu\), axes along \(q_1,\dots,q_n\) and semi-axes
+the contour is an ellipse for \(n=2\) and an ellipsoid for \(n\geqslant3\) (the paragraph before Proposition~\ref{r8-prop-whitening}), with center \(\mu\), axes along \(q_1,\dots,q_n\) and semi-axes
 \(c\sqrt{\lambda_1},\dots,c\sqrt{\lambda_n}\)~\citeat{haerdle-simar}{\S4.4, (4.51), Example~4.14}.
 
 \needspace{20\baselineskip}
@@ -24884,9 +24964,12 @@ so \(\Sigma=(A')'A'\) is PD (Theorems~\ref{r5d-thm-product}(a) and~\ref{r8-thm-X
 (Theorem~\ref{r8-thm-cholesky}), and \(z_1=1+2w_1\), \(z_2=w_2\), \(z_3=2+2w_1+2w_2+w_3\), \(z_4=2+2w_2+2w_3+w_4\)
 defines a vector \(z\sim N_4(\mu,\Sigma)\) with \(\mu=(1,0,2,2)'\), by (c).
 
+Independent random variables \(z_1,\dots,z_n\) with a common distribution are a \textbf{random sample} from that
+distribution; likewise for random vectors.
+
 \begin{proposition}[\citeat{casella-berger}{Theorem~5.3.1, Example~5.2.8, Lemma~5.3.3}]\label{r14-exm-sample}
 Let \(\mu\in\R\), \(\sigma^2>0\) and \(z\sim N_n(\mu\one_n,\sigma^2I_n)\) (\(n\geqslant2\)). By Theorem~\ref{r14-thm-mvn-iid}(a),
-\(z_1,\dots,z_n\) are independent, each \(N(\mu,\sigma^2)\): a \textbf{random sample} from \(N(\mu,\sigma^2)\). Let
+\(z_1,\dots,z_n\) are independent, each \(N(\mu,\sigma^2)\): a random sample from \(N(\mu,\sigma^2)\). Let
 \(\bar z=\frac1n\one'z\).
 \begin{enumerate}
 \item \(\bar z\sim N(\mu,\sigma^2/n)\).
@@ -25215,7 +25298,7 @@ Let the distribution of a random vector \(y\) depend on unknown parameters \(\va
 \(f(\cdot\,;\vartheta)\), or, if \(y\) is discrete, the probabilities \(f(x;\vartheta)=\prb(y=x)\). For the observed value of \(y\), the function \(\vartheta\mapsto f(y;\vartheta)\) is the
 \textbf{likelihood}, its logarithm is the \textbf{log-likelihood}, and values of \(\vartheta\) at which the likelihood
 is largest are \textbf{maximum likelihood estimates} (MLE) of \(\vartheta\). A random vector \(g(y)\), with \(g\) involving no unknown parameters, whose value at the observed \(y\) is an MLE whenever an MLE exists, is a \textbf{maximum likelihood estimator} of \(\vartheta\); its entries are estimators of the entries of \(\vartheta\) (Definition~\ref{r11-def-estimator}). Let \(x_1,\dots,x_n\in\R^p\) be independent
-random vectors, each \(N_p(\mu,\Sigma)\) with \(\Sigma\) PD: a \textbf{random sample} from \(N_p(\mu,\Sigma)\). Each \(x_i\)
+random vectors, each \(N_p(\mu,\Sigma)\) with \(\Sigma\) PD: a random sample from \(N_p(\mu,\Sigma)\). Each \(x_i\)
 has the density \(f(\cdot\,;\mu,\Sigma)\) of Theorem~\ref{r14-thm-mvn-density}, and \(y=(x_1',\dots,x_n')'\) has the density
 \(f(x_1;\mu,\Sigma)\cdots f(x_n;\mu,\Sigma)\) (independent random vectors with densities: the paragraph before Theorem~\ref{r14-thm-mvn-density}). So for observed values \(x_1,\dots,x_n\) the likelihood of
 \(\vartheta=(\mu,\Sigma)\) is
@@ -26613,8 +26696,8 @@ By Theorem~\ref{r14-thm-mvn-linear} and the block product (Theorem~\ref{r5b-thm-
 (Theorem~\ref{r8-thm-eigen-criterion}(a)), and so is \(\frac1{16}\Sigma\), with the inverse \(16\Sigma^{-1}\). Here
 \(\Sigma^{-1}=\frac12(I_4-\frac15J_4)\) (Theorem~\ref{r2-thm-invertible}), as \(\Sigma\cdot\frac12(I_4-\frac15J_4)=(I_4+J_4)(I_4-\frac15J_4)=I_4+J_4-\frac15J_4-\frac45J_4=I_4\) (\(J_4^2=4J_4\),
 Proposition~\ref{r1-prop-centering}). By Corollary~\ref{r14-cor-standard}(a), \(q(\mu)=16(\bar x-\mu)'\Sigma^{-1}(\bar x-\mu)\sim\chi^2_4\),
-so \(\prb\bigl(q(\mu)\leqslant\chi^2_{4,1-\alpha}\bigr)=1-\alpha\) for every \(\mu\) (Definition~\ref{r15-def-t-F}(c)). Thus the ellipsoid
-\(\{m\in\R^4:16(\bar x-m)'\Sigma^{-1}(\bar x-m)\leqslant\chi^2_{4,1-\alpha}\}\), computed from the observations, is a confidence
+so \(\prb\bigl(q(\mu)\leqslant\chi^2_{4,1-\alpha}\bigr)=1-\alpha\) for every \(\mu\) (Definition~\ref{r15-def-t-F}(c)). Thus the solid ellipsoid
+\(\{m\in\R^4:16(\bar x-m)'\Sigma^{-1}(\bar x-m)\leqslant\chi^2_{4,1-\alpha}\}\) (the paragraph after Theorem~\ref{r14-thm-mvn-density}, with \(\frac1{16}\Sigma\) and the center \(\bar x\)), computed from the observations, is a confidence
 region for \(\mu\) with level \(1-\alpha\) (Definition~\ref{r15-def-confidence}(b)).
 \item By Theorem~\ref{r15-thm-chisq}(b), \(\chi^2_4\) has the density \(f_4(x)=\frac x4e^{-x/2}\) for \(x>0\), as
 \(\Gamma(2)=\Gamma(1)=1\) (D2). For \(w\sim\chi^2_4\) and \(c>0\), integrating by parts, as \(xe^{-x/2}\to0\) for \(x\to\infty\),
@@ -27403,7 +27486,7 @@ Let \(z\sim N_4(\mu,I_4)\) with \(\mu=(1,1,1,1)'\), and \(A=I_4+J_4\).
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-(a) \(I_4=\bar J_4+C_4\) and \(J_4=4\bar J_4\), so \(A=5\bar J_4+C_4\), a spectral decomposition (Proposition~\ref{r8-exm-patterned}(b)): the
+(a) \(I_4=\bar J_4+C_4\) and \(J_4=4\bar J_4\), so \(A=5\bar J_4+C_4\) (Proposition~\ref{r8-exm-patterned}(b)): the
 eigenvalues are \(5\) (once, eigenvector \(\one\)) and \(1\) (three times, eigenspace \(\Span\{\one\}^\perp\)).
 
 (b) Here \(\Sigma=I_4\) and \(B=A\). Take \(P_1=\one/2\) for \(\gamma_1=5\), and \(P_2=[p_2\ p_3\ p_4]\) for \(\gamma_2=1\), with the
@@ -28050,9 +28133,10 @@ in \(\mathcal R(GA)\) (Theorem~\ref{r1-thm-views}(c)); so \(\mathcal R(GA)=\math
 \(\rank(I_n-GA)=\tr(I_n-GA)=n-\tr(GA)=n-r\) (Theorem~\ref{r1-thm-trace}(a)), and likewise \(\rank(I_m-AG)=m-r\).
 \end{proof}
 
+A g-inverse \(G\) of \(A\in\R^{m\times n}\) with \(GAG=G\) is a \textbf{reflexive g-inverse} of \(A\).
+
 \begin{theorem}[\citeat{bapat}{\S4.1, Result~4.3}, \citeat{harville}{Lemma~20.3.2, Theorem~20.3.1}]\label{r10-thm-reflexive}
-Let \(A\in\R^{m\times n}\). A g-inverse \(G\) of \(A\) with \(GAG=G\) is a \textbf{reflexive g-inverse} of \(A\); then \(A\)
-is also a g-inverse of \(G\).
+Let \(A\in\R^{m\times n}\). If \(G\) is a reflexive g-inverse of \(A\), then \(A\) is a g-inverse of \(G\).
 \begin{enumerate}
 \item If \(G_1\) and \(G_2\) are g-inverses of \(A\), then \(G_1AG_2\) is a reflexive g-inverse of \(A\). In particular
 \(GAG\) is one, for every g-inverse \(G\).
@@ -28277,9 +28361,10 @@ Corollary~\ref{r10-cor-invariant-quadratic}, \(\lambda\notin\mathcal C(A')\).
 
 \subsection*{Minimum-norm and least-squares generalized inverses}
 
+A g-inverse \(G\) of \(A\in\R^{m\times n}\) with \((GA)'=GA\) is a \textbf{minimum-norm g-inverse} of \(A\).
+
 \begin{theorem}[\citeat{bapat}{Result~4.5}, \citeat{harville}{Theorem~20.3.6}]\label{r10-thm-min-norm}
-Let \(A\in\R^{m\times n}\). A g-inverse \(G\) of \(A\) with \((GA)'=GA\) is a \textbf{minimum-norm g-inverse} of
-\(A\). For \(G\in\R^{n\times m}\), the following are equivalent:
+Let \(A\in\R^{m\times n}\). For \(G\in\R^{n\times m}\), the following are equivalent:
 \begin{enumerate}[label=(\roman*)]
 \item \(G\) is a minimum-norm g-inverse of \(A\);
 \item for every \(y\in\mathcal C(A)\), \(x=Gy\) is a solution of \(Ax=y\), and \(\lVert Gy\rVert\leqslant\lVert x\rVert\) for
@@ -28317,9 +28402,10 @@ so \((GA)'(I-GA)=0\), that is, \((GA)'=(GA)'GA\). This matrix is symmetric, so
 \end{itemize}
 \end{proof}
 
+A g-inverse \(G\) of \(A\in\R^{m\times n}\) with \((AG)'=AG\) is a \textbf{least-squares g-inverse} of \(A\).
+
 \begin{theorem}[\citeat{bapat}{Result~4.6}, \citeat{harville}{Theorem~20.3.12}]\label{r10-thm-ls-ginverse}
-Let \(A\in\R^{m\times n}\). A g-inverse \(G\) of \(A\) with \((AG)'=AG\) is a \textbf{least-squares g-inverse} of
-\(A\). For \(G\in\R^{n\times m}\), the following are equivalent:
+Let \(A\in\R^{m\times n}\). For \(G\in\R^{n\times m}\), the following are equivalent:
 \begin{enumerate}[label=(\roman*)]
 \item \(G\) is a least-squares g-inverse of \(A\);
 \item \(\lVert AGy-y\rVert\leqslant\lVert Ax-y\rVert\) for all \(x\in\R^n\) and \(y\in\R^m\).
@@ -28341,7 +28427,7 @@ and then \(AGA=(AG)'A=G'A'A=A\).\qedhere
 \end{itemize}
 \end{proof}
 For \(A\in\R^{m\times n}\) and a g-inverse \(F\) of \(A'A\), \(G=FA'\) is a least-squares g-inverse of \(A\): with \(P=AFA'\),
-\(AGA=PA=A\), and \(AG=P\) is symmetric (Theorem~\ref{r10-thm-ata}(c))~\citeat{harville}{Theorem~20.3.17}. It is even reflexive (Theorem~\ref{r10-thm-reflexive}):
+\(AGA=PA=A\), and \(AG=P\) is symmetric (Theorem~\ref{r10-thm-ata}(c))~\citeat{harville}{Theorem~20.3.17}. It is even reflexive:
 \(GAG=F(A'AFA')=FA'P=FA'=G\), as \(A'P=A'\). On the other hand, for the matrix \(A\) of Example~\ref{r10-exm-ginverse} and its g-inverse \(G_1\) found there,
 \[
 A=\begin{pmatrix}1&2&1&3\\1&3&0&5\\2&5&1&8\end{pmatrix},\qquad G_1=\begin{pmatrix}3&-2&0\\-1&1&0\\0&0&0\\0&0&0\end{pmatrix}
@@ -28365,7 +28451,7 @@ Let \(A\in\R^{m\times n}\). A matrix \(G\in\R^{n\times m}\) is a \textbf{Moore--
 \item \((AG)'=AG\);
 \item \((GA)'=GA\).
 \end{enumerate}
-Thus a Moore--Penrose inverse of \(A\) is a reflexive g-inverse of \(A\) (Theorem~\ref{r10-thm-reflexive}) that is
+Thus, by (P1)--(P4), a Moore--Penrose inverse of \(A\) is a reflexive g-inverse of \(A\) that is
 both a least-squares and a minimum-norm g-inverse.
 \end{definition}
 
@@ -28554,8 +28640,7 @@ Let \(A\in\R^{m\times n}\) and \(y\in\R^m\).
 \begin{enumerate}
 \item \(A^+=(A'A)^+A'\), and \(AA^+=A(A'A)^-A'\), the matrix \(P\) of Theorem~\ref{r10-thm-ata}.
 \item A vector \(x\in\R^n\) minimizes \(\lVert Ax-y\rVert\) if and only if \(Ax=AA^+y\). The vector \(A^+y\) is one of them, and
-every other one has \(\lVert x\rVert>\lVert A^+y\rVert\): \(A^+y\) is the only shortest minimizer of \(\lVert Ax-y\rVert\), the
-\textbf{minimum-norm least-squares solution} of \(Ax=y\). It is also the only minimizer in \(\mathcal C(A')\).
+every other one has \(\lVert x\rVert>\lVert A^+y\rVert\): \(A^+y\) is the only shortest minimizer of \(\lVert Ax-y\rVert\). It is also the only minimizer in \(\mathcal C(A')\).
 \item If \(G\in\R^{n\times m}\) and \(Gy\) is the shortest minimizer of \(\lVert Ax-y\rVert\) for every \(y\in\R^m\), then
 \(G=A^+\).
 \end{enumerate}
@@ -28585,6 +28670,8 @@ If moreover \(x\in\mathcal C(A')\), then \(x-A^+y\in\mathcal C(A')\cap\mathcal C
 (c) For every \(y\), \(Gy\) and \(A^+y\) are shortest minimizers of \(\lVert Ax-y\rVert\), and by (b) there is only one; so
 \(Gy=A^+y\). Taking for \(y\) the columns of \(I_m\) gives \(G=A^+\) (Theorem~\ref{r1-thm-views}(b)).
 \end{proof}
+The shortest minimizer \(A^+y\) of \(\lVert Ax-y\rVert\) (Theorem~\ref{r10-thm-mp-shortest}(b)) is the
+\textbf{minimum-norm least-squares solution} of \(Ax=y\).
 
 \begin{example}[cf.\ \citeat{searle-khuri}{Example~8.1}]\label{r10-exm-mp-shortest}
 Let
@@ -28625,15 +28712,18 @@ x=\frac13\begin{pmatrix}-1\\1\\2\\0\end{pmatrix}+t_1\begin{pmatrix}1\\-1\\1\\0\e
 \needspace{14\baselineskip}
 \subsection*{Pearson's statistic}
 
+Let \(c_1,\dots,c_k\) be the counts of \(k\geqslant2\) categories in \(N\) independent trials, each trial resulting in category
+\(j\) with probability \(p_j>0\) (\(p_1+\dots+p_k=1\)). \textbf{Pearson's statistic} is
+\[
+X^2=\sum_{j=1}^k\frac{(c_j-Np_j)^2}{Np_j}
+\]
+where \(Np_j\) is the expected count of category \(j\).
+
 \begin{proposition}[\citeat{casella-berger}{Exercise~4.39}]\label{r10-exm-pearson}
 In \(N\) independent trials, each trial results in exactly one of \(k\geqslant2\) categories, category \(j\) with
 probability \(p_j>0\) (\(p_1+\dots+p_k=1\)). Let \(y_i\in\R^k\) record trial \(i\): \(y_i=e_j\) if trial \(i\) results in
 category \(j\). Let \(c=y_1+\dots+y_N\) be the vector of counts, \(p=(p_1,\dots,p_k)'\), \(D=\diag(p_1,\dots,p_k)\),
-\(V=D-pp'\) and \(u=(c-Np)/\sqrt N\). \textbf{Pearson's statistic} is
-\[
-X^2=\sum_{j=1}^k\frac{(c_j-Np_j)^2}{Np_j}
-\]
-where \(Np_j=\expc(c_j)\) is the expected count of cell \(j\). Then:
+\(V=D-pp'\), \(u=(c-Np)/\sqrt N\), and \(X^2\) Pearson's statistic. Then:
 \begin{enumerate}
 \item \(\expc(c)=Np\) and \(\var(c)=NV\); in particular \(\cov(c_i,c_j)=-Np_ip_j\) for \(i\ne j\);
 \item \(V\one=0\), \(\mathcal N(V)=\Span\{\one\}\) and \(\rank V=k-1\), so \(\var(c)\) is singular;
@@ -29547,6 +29637,11 @@ Let \(X\in\R^{n\times p}\) and \(c>0\). The matrix \(X'X+cI_p\), used in ridge r
 \(v'(X'X+cI_p)v=\lVert Xv\rVert^2+c\lVert v\rVert^2>0\) for \(v\ne0\). So it is PD and invertible
 (Proposition~\ref{r8-prop-pd-basic}(c)), even when \(\rank X<p\) and \(X'X\) is singular.
 
+For a least-squares estimate \(\hat\beta\), \(\hat y=X\hat\beta\) is the vector of \textbf{fitted values} and \(e=y-\hat y\)
+the vector of \textbf{residuals}. The projection matrix \(H=P_{\mathcal C(X)}\) for \(\mathcal C(X)\)
+(Theorem~\ref{r6-thm-projection-matrix}(a)) is the \textbf{hat matrix} of \(X\), and \(M=I_n-H\) is the \textbf{residual
+maker}.
+
 \begin{theorem}[\citeat{tu-clm}{Theorems~2.4, 2.5}, \citeat{harville}{Theorem~12.4.3}]\label{r10-thm-least-squares}
 Let \(X\in\R^{n\times(k+1)}\) and \(y\in\R^n\).
 \begin{enumerate}
@@ -29555,12 +29650,10 @@ Let \(X\in\R^{n\times(k+1)}\) and \(y\in\R^n\).
 \[
 S(\beta)=S(\hat\beta)+\lVert X(\hat\beta-\beta)\rVert^2\qquad(\beta\in\R^{k+1})
 \]
-\item All least-squares estimates give the same vector of \textbf{fitted values} \(\hat y=X\hat\beta\), the
-orthogonal projection of \(y\) onto \(\mathcal C(X)\); the vector of \textbf{residuals} \(e=y-\hat y\) lies in
-\(\mathcal C(X)^\perp\).
-\item If \(\rank X=k+1\), the least-squares estimate is unique, \(\hat\beta=(X'X)^{-1}X'y\), and
-\(\hat y=Hy\), \(e=My\), with the \textbf{hat matrix} \(H=X(X'X)^{-1}X'\) (the matrix \(P\) of
-Theorem~\ref{r6-thm-hat} for \(A=X\)) and the \textbf{residual maker} \(M=I_n-H\).
+\item All least-squares estimates give the same fitted values \(\hat y=X\hat\beta\), the orthogonal projection of
+\(y\) onto \(\mathcal C(X)\); the residuals \(e=y-\hat y\) lie in \(\mathcal C(X)^\perp\).
+\item If \(\rank X=k+1\), the least-squares estimate is unique, \(\hat\beta=(X'X)^{-1}X'y\), \(H=X(X'X)^{-1}X'\),
+\(\hat y=Hy\) and \(e=My\).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -29580,23 +29673,24 @@ estimate and \(\hat\beta\) a solution, then \(S(\beta^*)\leqslant S(\hat\beta)\)
 found in the first step; and \(e=y-X\hat\beta\perp\mathcal C(X)\).
 
 (c) By Theorem~\ref{r10-thm-normal-equations}(b) and (a), \((X'X)^{-1}X'y\) is the only least-squares
-estimate, and then \(\hat y=X(X'X)^{-1}X'y=Hy\) and \(e=y-Hy=My\).
+estimate; \(H=P_{\mathcal C(X)}=X(X'X)^{-1}X'\) (Theorem~\ref{r6-thm-projection-matrix}(b) with \(A=X\)); so
+\(\hat y=X(X'X)^{-1}X'y=Hy\) and \(e=y-Hy=My\).
 \end{proof}
 
-If \(\rank X=k+1\), Corollary~\ref{r6-cor-trace-hat} with \(p=k+1\) gives \(\tr H=k+1=\rank X\) and \(\tr M=n-k-1\)~\citeat{tu-clm}{Theorem~2.9}.
+If \(\rank X=k+1\), then \(H=X(X'X)^{-1}X'\) (Theorem~\ref{r10-thm-least-squares}(c)), and Corollary~\ref{r6-cor-trace-hat} with \(A=X\), \(p=k+1\) gives \(\tr H=k+1=\rank X\) and \(\tr M=n-k-1\)~\citeat{tu-clm}{Theorem~2.9}.
 
 \begin{theorem}[\citeat{harville}{Corollary~12.2.2, Theorems~12.3.1, 12.3.4}, \citeat{searle-khuri}{(12.13), (12.25)--(12.26)}, \citeat{tu-clm}{Definition~2.6}]\label{r10-thm-PX}\label{r11-prop-hat}
-Let \(X\in\R^{n\times(k+1)}\) have rank \(r\), let \(G\) be a g-inverse of \(X'X\) (Definition~\ref{r10-def-ginverse}), and put
+Let \(X\in\R^{n\times(k+1)}\) have rank \(r\), hat matrix \(H\) and residual maker \(M\), and let \(G\) be a g-inverse of
+\(X'X\) (Definition~\ref{r10-def-ginverse}). For every \(y\in\R^n\), \(XGX'y\) is the orthogonal projection of \(y\) onto
+\(\mathcal C(X)\); so
 \[
-H=XGX'=X(X'X)^-X',\qquad M=I_n-H
+H=XGX'=X(X'X)^-X'
 \]
-the \textbf{hat matrix} and the \textbf{residual maker} of \(X\). For every \(y\in\R^n\), \(Hy\) is the orthogonal projection of
-\(y\) onto \(\mathcal C(X)\), whatever g-inverse is used; so \(H\) does not depend on the choice of \(G\).
+whatever g-inverse is used.
 \begin{enumerate}
 \item \(H\) and \(M\) are symmetric and idempotent, \(HX=X\), \(X'H=X'\), \(MX=0\) and \(HM=MH=0\).
 \item \(\rank H=\tr H=r\) and \(\rank M=\tr M=n-r\).
-\item If \(r=k+1\), then \(X'X\) is invertible, its only g-inverse is \((X'X)^{-1}\), and \(H=X(X'X)^{-1}X'\) and \(M\) are the
-matrices of Theorem~\ref{r10-thm-least-squares}(c).
+\item If \(r=k+1\), then \(X'X\) is invertible, its only g-inverse is \((X'X)^{-1}\), and \(H=X(X'X)^{-1}X'\).
 \item For every \(y\in\R^n\) and every least-squares estimate \(\hat\beta\), the fitted values and the residuals are
 \(\hat y=X\hat\beta=Hy\) and \(e=y-\hat y=My\), and
 \[
@@ -29605,7 +29699,8 @@ S(\hat\beta)=e'e=y'My=y'y-\hat\beta'X'y
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The first statement and the independence of \(G\) are Theorem~\ref{r10-thm-ata}(b) with \(A=X\) (\(m=n\)).
+By Theorem~\ref{r10-thm-ata}(b) with \(A=X\) (\(m=n\)), \(XGX'y\) is the orthogonal projection of \(y\) onto
+\(\mathcal C(X)\) for every \(y\); so \(XGX'=P_{\mathcal C(X)}=H\) (Theorem~\ref{r6-thm-projection-matrix}(a)).
 
 (a) By Theorem~\ref{r10-thm-ata}(c),(d) with \(A=X\), \(H'=H=H^2\), \(HX=X\), \(X'H=X'\), and \(M=I_n-H\) is symmetric and
 idempotent. Then \(MX=X-HX=0\) and \(HM=H-H^2=0=MH\).
@@ -29628,9 +29723,9 @@ By Theorem~\ref{r10-thm-PX}(a),(b) and Theorem~\ref{r8-thm-idempotent-eigen}(a),
 multiplicity \(r\) and \(0\) with multiplicity \(n-r\), and \(M\) the reverse (each an eigenvalue only when this number is
 positive; both are eigenvalues when \(1\leqslant r<n\)); as \(Hy\) is the projection of \(y\) onto
 \(\mathcal C(X)\), \(Hy=y\) exactly for \(y\in\mathcal C(X)\) and \(Hy=0\) exactly for \(y\in\mathcal C(X)^\perp\). For \(X=\one_n\),
-\(H=\bar J_n\) and \(M=C_n\) (Corollary~\ref{r6-exm-centering}(a)). Under (A4), \(X'X\) is PD (Theorem~\ref{r8-thm-XtX}); and if
+\(H=\bar J_n\) and \(M=C_n\) (Theorem~\ref{r10-thm-least-squares}(c) with \(k=0\); Corollary~\ref{r6-exm-centering}(a)). Under (A4), \(X'X\) is PD (Theorem~\ref{r8-thm-XtX}); and if
 \(X=QR\) as in Theorem~\ref{r6-thm-qr}, then \(X'X=R'Q'QR=R'R\) with \(R\) invertible (it is triangular with positive
-diagonal entries, Theorem~\ref{r2-thm-triangular}(a)), so \((R'R)^{-1}=R^{-1}(R')^{-1}\) (Theorem~\ref{r2-thm-inverse-props}(b),(c)) and
+diagonal entries, Theorem~\ref{r2-thm-triangular}(a)), so \((R'R)^{-1}=R^{-1}(R')^{-1}\) (Theorem~\ref{r2-thm-inverse-props}(b),(c)), and, as \(H=X(X'X)^{-1}X'\) (Theorem~\ref{r10-thm-least-squares}(c)),
 \[
 H=QR(R'R)^{-1}R'Q'=QRR^{-1}(R')^{-1}R'Q'=QQ'
 \]
@@ -29732,10 +29827,13 @@ solution.
 
 \subsection*{Rank in regression}
 
+A matrix \(X\in\R^{n\times p}\) (\(p\geqslant2\)) has \textbf{exact collinearity} if some column of \(X\) is a linear
+combination of the other columns.
+
 \begin{proposition}[\citeat{tu-clm}{Remark~10.2}]\label{r11-prop-collinearity}
 Let \(X\in\R^{n\times p}\) with \(p\geqslant2\). Then \(X\) has full column rank if and only if no column of
 \(X\) is a linear combination of the other columns. If some column is such a combination
-(\textbf{exact collinearity}), then \(Xz=0\) for some \(z\ne0\), the matrix \(X'X\) is singular, and \(\beta\) and
+(exact collinearity), then \(Xz=0\) for some \(z\ne0\), the matrix \(X'X\) is singular, and \(\beta\) and
 \(\beta+tz\) give the same \(X\beta\) for every \(t\in\R\).
 \end{proposition}
 \begin{proof}
@@ -29768,11 +29866,15 @@ For instance, the design \(X=[\one_4\ X_{\cdot1}\ X_{\cdot2}]\) of Example~\ref{
 \(X=\tilde XT\) for \(T\) the first three columns of \(I_4\), and \(\rank\tilde X=\rank X=3\), as the last column of \(\tilde X\) lies in \(\mathcal C(X)\), so that \(\mathcal C(\tilde X)=\mathcal C(X)\). So \(\tilde X\) has the
 same fitted values \((8,4,6,2)'\), and \(T(1,2,1)'=(1,2,1,0)'\) is a least-squares estimate for \(\tilde X\).
 
+For \(n\) observations in \(g\) groups, the \textbf{indicator} \(d_l\in\R^n\) of group \(l\) has entry \(1\) in the rows of
+group \(l\) and \(0\) elsewhere. The design \([\one_n\ d_2\ \cdots\ d_g]\), with the indicator of group \(1\) dropped, is the
+\textbf{baseline coding} of the groups, with group \(1\) as the baseline.
+
 \needspace{20\baselineskip}
 \begin{theorem}[\citeat{searle-khuri}{\S12.1, \S12.2.1}, \citeat{tu-clm}{Remark~10.2, Proposition~11.2}]\label{r11-thm-oneway}
 Let \(n_1,\dots,n_g\geqslant1\) and \(n=n_1+\dots+n_g\). Arrange \(n\) observations in \(g\) groups (first the
-\(n_1\) observations of group \(1\), then the \(n_2\) of group \(2\), and so on), and let the
-\textbf{indicator} \(d_l\in\R^n\) of group \(l\) have entry \(1\) in the rows of group \(l\) and \(0\) elsewhere.
+\(n_1\) observations of group \(1\), then the \(n_2\) of group \(2\), and so on), with the indicators
+\(d_1,\dots,d_g\in\R^n\).
 The model \(y_i=\mu+\alpha_l+\varepsilon_i\) for an observation \(i\) of group \(l\) reads \(y=X\beta+\varepsilon\) with
 \(\beta=(\mu,\alpha_1,\dots,\alpha_g)'\) and
 \[
@@ -29883,7 +29985,7 @@ and \(t=-6\).
 \item The columns \(d_1,d_2,d_3\) of \(X_1\) form a basis of \(\mathcal C(X)\), the vectors that are constant within each group,
 and so do the columns \(\one_6,d_2,d_3\) of \(X_2\) (Theorem~\ref{r11-thm-oneway}(a),(c)). The estimates \((6,4,2)'\) and
 \((6,-2,-4)'\) are the coordinates of \(\hat y\) in these two bases: \(\hat y=6d_1+4d_2+2d_3=6\,\one_6-2d_2-4d_3\). In this
-\textbf{baseline coding}, the coefficient of \(\one_6\) is the value of group \(1\), and the coefficients of \(d_2\) and \(d_3\)
+baseline coding, the coefficient of \(\one_6\) is the value of group \(1\), and the coefficients of \(d_2\) and \(d_3\)
 are the differences between the other groups and group \(1\).
 \item A covariate \(x=(1,2,3,1,2,1)'\) measured on the six plants is not constant within group \(1\), so \(x\notin\mathcal C(X)\),
 and the four columns of \([\one_6\ d_2\ d_3\ x]\) are linearly independent (Proposition~\ref{r3-prop-adjoin}(b)): adding
@@ -29894,7 +29996,7 @@ the covariate gives a design of full column rank \(4\).
 \begin{theorem}[\citeat{harville}{Corollary~20.5.5, Theorem~20.6.1}]\label{r10-thm-mnls}
 Let \(X\in\R^{n\times(k+1)}\) and \(y\in\R^n\).
 \begin{enumerate}
-\item \(X^+=(X'X)^+X'\), and \(XX^+=H\), the hat matrix of Theorem~\ref{r10-thm-PX}.
+\item \(X^+=(X'X)^+X'\), and \(XX^+=H\), the hat matrix of \(X\).
 \item \(X^+y\) is a least-squares estimate, and every other least-squares estimate \(\hat\beta\) has
 \(\lVert\hat\beta\rVert>\lVert X^+y\rVert\): \(X^+y\) is the shortest least-squares estimate. It is also the only least-squares
 estimate in \(\mathcal C(X')\).
@@ -30050,7 +30152,7 @@ In (a) and (b), assume (A4), and let \(\hat\beta=(X'X)^{-1}X'y\).
 \begin{enumerate}
 \item \(\hat\beta=\beta+(X'X)^{-1}X'\varepsilon\); under (A2), \(\expc(\hat\beta)=\beta\).
 \item Under (A3), \(\var(\hat\beta)=\sigma^2(X'X)^{-1}\).
-\item For \(X\) of any rank, with \(H\) and \(M\) of Theorem~\ref{r10-thm-PX}, under (A2) and (A3): \(e=M\varepsilon\),
+\item For \(X\) of any rank, with the hat matrix \(H\) and the residual maker \(M\) of \(X\), under (A2) and (A3): \(e=M\varepsilon\),
 \(\expc(e)=0\) and \(\var(e)=\sigma^2M\); \(\expc(\hat y)=X\beta\) and \(\var(\hat y)=\sigma^2H\); and \(\cov(\hat y,e)=0\).
 Under (A4) also \(\cov(\hat\beta,e)=0\), with \(\hat\beta\) of (a).
 \end{enumerate}
@@ -30175,10 +30277,13 @@ entry.
 \end{itemize}
 \end{example}
 
+For \(X\in\R^{n\times p}\), a PD \(W\in\R^{n\times n}\) and \(y\in\R^n\), a minimizer of
+\(Q(\beta)=(y-X\beta)'W(y-X\beta)\) (\(\beta\in\R^p\)) is a \textbf{weighted least-squares estimate}.
+
 \begin{proposition}[\citeat{harville}{Theorem~14.12.20}, \citeat{tu-clm}{Exercise~B5}]\label{r12-prop-wls}
 Let \(X\in\R^{n\times p}\), let \(W\in\R^{n\times n}\) be PD, and let \(y\in\R^n\). The minimizers of
 \(Q(\beta)=(y-X\beta)'W(y-X\beta)\) (\(\beta\in\R^p\)) are the solutions of \(X'WX\beta=X'Wy\). If \(\rank X=p\),
-then \(X'WX\) is PD, and the unique minimizer of \(Q\) is the \textbf{weighted least-squares estimate}
+then \(X'WX\) is PD, and the unique weighted least-squares estimate is
 \[
 \hat\beta_W=(X'WX)^{-1}X'Wy
 \]
@@ -30205,7 +30310,7 @@ Let \(y=X\beta+\varepsilon\), where \(X\in\R^{n\times p}\) is known with \(\rank
 \(\var(\varepsilon)=\sigma^2V\) with \(V\in\R^{n\times n}\) known and PD, and \(\beta\) and \(\sigma^2>0\) are
 unknown. Then \(X'V^{-1}X\) is invertible. Put
 \[
-\tilde\beta=(X'V^{-1}X)^{-1}X'V^{-1}y\qquad\text{(the \textbf{generalized least-squares estimator})}
+\tilde\beta=(X'V^{-1}X)^{-1}X'V^{-1}y
 \]
 \begin{enumerate}
 \item \(\tilde\beta\) is the unique minimizer of \((y-X\beta)'V^{-1}(y-X\beta)\), \(\expc(\tilde\beta)=\beta\) and
@@ -30255,18 +30360,23 @@ claim.
 PSD.\qedhere
 \end{itemize}
 \end{proof}
+The estimator \(\tilde\beta\) of Theorem~\ref{r12-thm-gls} is the \textbf{generalized least-squares estimator} of \(\beta\).
 If the errors are uncorrelated with \(\var(\varepsilon_i)=\sigma^2v_i\) and known \(v_i>0\) (\textbf{heteroscedastic}
 errors), then \(V=\diag(v_1,\dots,v_n)\) and \(V^{-1}=\diag(1/v_1,\dots,1/v_n)\), and \(\tilde\beta\) is the weighted
 least-squares estimate with weights \(w_i=1/v_i\) (Proposition~\ref{r12-prop-wls}).
 
 \subsection*{Estimating \(\sigma^2\)}
 
+Under (A4) and \(n>k+1\), \(s^2=\mathrm{SSE}/(n-k-1)\) is the \textbf{mean squared error}, also written \(\mathrm{MSE}\). In regression the
+name means this average of the squared residuals, with divisor \(n-k-1\); it is not the mean squared error
+\(\expc(\hat\theta-\theta)^2\) of an estimator \(\hat\theta\).
+
 \begin{theorem}[\citeat{searle-khuri}{\S12.6}, \citeat{bapat}{Result~7.5}, \citeat{tu-clm}{Theorem~3.7}]\label{r11-thm-sigma}
 Assume (A2) and (A3), and let \(\rank X=r<n\). Then \(\expc(\mathrm{SSE})=(n-r)\sigma^2\). Hence
 \[
 \hat\sigma^2=\frac{\mathrm{SSE}}{n-r}
 \]
-is an unbiased estimator of \(\sigma^2\). Under (A4), \(r=k+1\), and \(\hat\sigma^2\) is the \textbf{mean squared error}
+is an unbiased estimator of \(\sigma^2\). Under (A4), \(r=k+1\), and \(\hat\sigma^2\) is the mean squared error
 \(s^2=\mathrm{MSE}=\mathrm{SSE}/(n-k-1)\).
 \end{theorem}
 \begin{proof}
@@ -30300,8 +30410,8 @@ with \((X'X)^{-1}\) of Example~\ref{r11-exm-running}: for instance \(\var(\hat\b
 \subsection*{Sums of squares and \(R^2\)}
 
 \begin{definition}[\citeat{tu-clm}{Definitions~3.1, 6.6}, \citeat{searle-khuri}{\S11.1.2}]\label{r11-def-sums-of-squares}
-For a least-squares fit, with fitted values \(\hat y\) and residuals \(e=y-\hat y\), the \textbf{total},
-\textbf{regression} and \textbf{error sums of squares} are
+For a least-squares fit, with fitted values \(\hat y\) and residuals \(e=y-\hat y\), the \textbf{total} and
+\textbf{regression sums of squares} and the error sum of squares are
 \[
 \mathrm{SST}=\sum_{i=1}^n(y_i-\bar y)^2,\qquad\mathrm{SSR}=\sum_{i=1}^n(\hat y_i-\bar y)^2,\qquad
 \mathrm{SSE}=\sum_{i=1}^n(y_i-\hat y_i)^2=e'e
@@ -30450,7 +30560,7 @@ particular \(\hat\delta=(X_2'M_1X_2)^{-1}X_2'M_1y\).
 \end{theorem}
 \begin{proof}
 The columns of \(X_1\) and of \(X_2\) are columns of \(X\), hence independent (Proposition~\ref{r3-prop-dependence}(b)); so
-\(H_2\), \(M_2\) and the hat matrix and the residual maker of \(X_1\) are as in Theorem~\ref{r6-thm-hat}.
+\(H_2\), \(M_2\) and the hat matrix and the residual maker of \(X_1\) are as in Theorem~\ref{r6-thm-hat} (Theorem~\ref{r10-thm-least-squares}(c) for the designs \(X_2\) and \(X_1\)).
 
 (a)
 \begin{itemize}
@@ -30498,7 +30608,7 @@ the centered data \(C_nX_0\), and \(\hat\beta_0=\bar y-\bar x'\hat\delta\).
 \end{corollary}
 \begin{proof}
 (a) In Theorem~\ref{r11-thm-fwl} take \(X_1=\one_n\) and \(X_2=X_0\), so that \(\gamma=\beta_0\) and
-\(\delta=(\beta_1,\dots,\beta_k)'\). The residual maker of \(\one_n\) is \(M_1=C_n\) (Corollary~\ref{r6-exm-centering}(a)), so
+\(\delta=(\beta_1,\dots,\beta_k)'\). The residual maker of \(\one_n\) is \(M_1=C_n\) (Theorem~\ref{r10-thm-least-squares}(c); Corollary~\ref{r6-exm-centering}(a)), so
 the theorem, with the roles of \(X_1\) and \(X_2\) exchanged, gives \(\hat\delta=(X_0'C_nX_0)^{-1}X_0'C_ny\) as the estimate of
 the fit of \(C_ny\) on \(C_nX_0\). The first normal equation, \(n\hat\beta_0+\one'X_0\hat\delta=\one'y\), gives
 \(\hat\beta_0=\bar y-\bar x'\hat\delta\).
@@ -30539,7 +30649,6 @@ and \(R_j^2\) the \(R^2\) of the least-squares fit of the response \(X_{\cdot j}
 \qquad\text{where}\qquad\mathrm{VIF}_j=\frac1{1-R_j^2}\geqslant1
 \]
 \end{enumerate}
-The number \(\mathrm{VIF}_j\) is the \textbf{variance inflation factor} of the \(j\)th variable.
 \end{corollary}
 \begin{proof}
 (a) By Theorem~\ref{r11-thm-fwl}(a), \(\hat\gamma=Ly\) with \(L=(X_1'M_2X_1)^{-1}X_1'M_2\). The matrix \((X_1'M_2X_1)^{-1}\) is
@@ -30572,6 +30681,8 @@ total sum of squares is \(S_{jj}\) and the residual vector is \(M_{(j)}X_{\cdot 
 is \(<1\) as \(\tilde x_j\ne0\). Hence \(\lVert\tilde x_j\rVert^2=S_{jj}(1-R_j^2)\), and \(\mathrm{VIF}_j\geqslant1\).\qedhere
 \end{itemize}
 \end{proof}
+The number \(\mathrm{VIF}_j=1/(1-R_j^2)\) of Corollary~\ref{r11-cor-vif}(b) is the \textbf{variance inflation factor} of
+the \(j\)th variable.
 So \(\var(\hat\beta_j)\) is large when \(\sigma^2\) is large, when the \(j\)th variable varies little (small
 \(S_{jj}\)), or when it is close to a linear combination of the other columns (\(R_j^2\) close to \(1\)); \(\mathrm{VIF}_j=1\)
 exactly when \(R_j^2=0\).
@@ -30588,7 +30699,7 @@ As \(X_0'C_4X_0\) is invertible, so is \(X'X\) (Proposition~\ref{r12-prop-xtx-in
 (Theorems~\ref{thm:r4-rank-ata}(b) and~\ref{thm:r4-rank-rules}(d)).
 \begin{itemize}
 \item Assume (A3). With \(X_1=\one_4\) and \(X_2=X_0\), the residual maker of \(X_1\) is \(M_1=C_4\)
-(Corollary~\ref{r6-exm-centering}(a)), and Corollary~\ref{r11-cor-vif}(a) gives
+(Theorem~\ref{r10-thm-least-squares}(c); Corollary~\ref{r6-exm-centering}(a)), and Corollary~\ref{r11-cor-vif}(a) gives
 \(\var\bigl((\hat\beta_1,\hat\beta_2)'\bigr)=\sigma^2(X_0'C_4X_0)^{-1}\): \(\var(\hat\beta_1)=\frac12\sigma^2\) and
 \(\var(\hat\beta_2)=\sigma^2\).
 \item The diagonal of \(X_0'C_4X_0\) holds \(S_{11}=4\) and \(S_{22}=2\). By Corollary~\ref{r11-cor-vif}(b),
@@ -30605,7 +30716,7 @@ least-squares estimate for the design \(X_1\) alone, which omits \(X_2\). Then
 \[
 \expc(\tilde\gamma)=\gamma+(X_1'X_1)^{-1}X_1'X_2\delta
 \]
-The \textbf{omitted variable bias} \((X_1'X_1)^{-1}X_1'X_2\delta\) is \(0\) if and only if \(X_1'X_2\delta=0\), for instance when
+The bias \(\expc(\tilde\gamma)-\gamma=(X_1'X_1)^{-1}X_1'X_2\delta\) of \(\tilde\gamma\), the omitted variable bias, is \(0\) if and only if \(X_1'X_2\delta=0\), for instance when
 \(X_1'X_2=0\) or \(\delta=0\); and it is \(0\) for every \(\delta\in\R^q\) if and only if \(X_1'X_2=0\).
 \end{theorem}
 \begin{proof}
@@ -30638,6 +30749,10 @@ With centered variables, \(X_0'\one=0\), there would be no bias for any \(\beta_
 \needspace{14\baselineskip}
 \subsection*{Best linear prediction}
 
+For a random variable \(y\), a random vector \(x\in\R^k\), \(a\in\R\) and \(b\in\R^k\), \(\expc(y-a-b'x)^2\) is the
+\textbf{mean squared prediction error} of the linear predictor \(a+b'x\) of \(y\); a linear predictor with the smallest
+mean squared prediction error is a \textbf{best linear predictor} of \(y\) from \(x\).
+
 \begin{theorem}[Best linear predictor]\label{r11-thm-blp}
 Let \(y\) be a random variable and \(x\in\R^k\) a random vector, with \(\expc y=\mu_y\), \(\expc x=\mu_x\),
 \(\var(y)=\sigma_{yy}\), \(\cov(x,y)=\sigma_{xy}\in\R^k\), \(\sigma_{yx}=\sigma_{xy}'\), and
@@ -30650,11 +30765,11 @@ Then for all \(a\in\R\) and \(b\in\R^k\),
 \expc(y-a-b'x)^2=\bigl(\sigma_{yy}-\sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}\bigr)+(b-b^*)'\Sigma_{xx}(b-b^*)
 +(\mu_y-a-b'\mu_x)^2
 \]
-So the \textbf{mean squared prediction error} \(\expc(y-a-b'x)^2\) is smallest exactly for \(a=a^*\), \(b=b^*\), with
+So the mean squared prediction error \(\expc(y-a-b'x)^2\) is smallest exactly for \(a=a^*\), \(b=b^*\), with
 minimum \(\sigma_{yy}-\sigma_{yx}\Sigma_{xx}^{-1}\sigma_{xy}\): the Schur complement of \(\Sigma_{xx}\) in
 \(\var\bigl((x',y)'\bigr)=\left(\begin{smallmatrix}\Sigma_{xx}&\sigma_{xy}\\\sigma_{yx}&\sigma_{yy}\end{smallmatrix}\right)\)
-(the paragraph before Theorem~\ref{r5b-thm-schur}). The random variable \(a^*+b^{*\prime}x\) is the \textbf{best linear
-predictor} of \(y\) from \(x\), and the prediction error \(u=y-a^*-b^{*\prime}x\) has mean \(0\) and is
+(the paragraph before Theorem~\ref{r5b-thm-schur}). So \(a^*+b^{*\prime}x\) is the only best linear
+predictor of \(y\) from \(x\), and the prediction error \(u=y-a^*-b^{*\prime}x\) has mean \(0\) and is
 uncorrelated with \(x\).
 \end{theorem}
 \begin{proof}
@@ -31266,7 +31381,7 @@ X_0'C_5y=(C_5X_0)'(C_5y)=\begin{pmatrix}6+1+0+3+6\\3+0+0+0+3\end{pmatrix}=\begin
 \]
 and \(\hat\beta_0=\bar y-\bar x'(\hat\beta_1,\hat\beta_2)'=4-(6-3)=1\).
 
-(b) The residual maker of \(X_1=\one_5\) is \(M_1=C_5\) (Corollary~\ref{r6-exm-centering}(a)). By Corollary~\ref{r11-cor-vif}(a), with \(X_1=\one_5\) and \(X_2=X_0\),
+(b) The residual maker of \(X_1=\one_5\) is \(M_1=C_5\) (Theorem~\ref{r10-thm-least-squares}(c); Corollary~\ref{r6-exm-centering}(a)). By Corollary~\ref{r11-cor-vif}(a), with \(X_1=\one_5\) and \(X_2=X_0\),
 \(\var\bigl((\hat\beta_1,\hat\beta_2)'\bigr)=\sigma^2(X_0'C_5X_0)^{-1}\): \(\var(\hat\beta_1)=\frac12\sigma^2\) and
 \(\var(\hat\beta_2)=\frac{10}4\sigma^2=\frac52\sigma^2\). The diagonal of \(X_0'C_5X_0\) holds \(S_{11}=10\) and \(S_{22}=2\);
 by Corollary~\ref{r11-cor-vif}(b), \(\mathrm{VIF}_j=S_{jj}\var(\hat\beta_j)/\sigma^2\): \(\mathrm{VIF}_1=10\cdot\frac12=5\),
@@ -31725,10 +31840,11 @@ estimate.
 \begin{itemize}
 \item Each row \(k_i'\) of \(K\) lies in \(\mathcal C(X')\) (Theorem~\ref{r11-thm-estimable}(a)): \(k_i'=t_i'X\) with
 \(t_i\in\R^n\). So \(K=TX\), where \(T\in\R^{q\times n}\) has the rows \(t_i'\) (Theorem~\ref{r1-thm-views}(c)).
-\item With \(H=XGX'\), \(K\beta^0=TXGX'y=THy\). By (A5), \(y\sim N_n(X\beta,\sigma^2I_n)\) (Definition~\ref{r12-def-inference}),
+\item The hat matrix is \(H=XGX'\) (Theorem~\ref{r10-thm-PX}), so \(K\beta^0=TXGX'y=THy\). By (A5), \(y\sim N_n(X\beta,\sigma^2I_n)\) (Definition~\ref{r12-def-inference}),
 so Theorem~\ref{r14-thm-mvn-linear} gives \(K\beta^0\sim N_q(THX\beta,\ \sigma^2THH'T')\). Here \(HX=X\) and \(HH'=H\)
 (Theorem~\ref{r10-thm-PX}(a)), so \(THX\beta=TX\beta=K\beta\) and \(THH'T'=THT'=TXGX'T'=KGK'\).
-\item \(H\) does not depend on \(G\) (Theorem~\ref{r10-thm-PX}), so neither do \(K\beta^0=THy\) and \(KGK'=THT'\).
+\item \(H=XGX'\) for every g-inverse \(G\) of \(X'X\) (Theorem~\ref{r10-thm-PX}), so neither \(K\beta^0=THy\) nor \(KGK'=THT'\)
+depends on \(G\).
 \item Under (A4), \(G=(X'X)^{-1}\) (Theorem~\ref{r10-thm-PX}(c)) and every \(a'\beta\) is estimable
 (Theorem~\ref{r11-thm-estimable}(a)); take \(K=I_{k+1}\).
 \end{itemize}
@@ -31767,7 +31883,7 @@ and \(s=\sqrt{s^2}\); by Theorem~\ref{r12-thm-sampling}(b), \(s>0\) with probabi
 \begin{theorem}[\citeat{searle-khuri}{\S12.11, (12.51)--(12.52)}, \citeat{tu-clm}{Theorems~7.1, 7.9, 9.1, 9.2, Proposition~7.13}]\label{r12-thm-t}
 In the normal linear model let \(\rank X=r<n\), let \(G\) be a g-inverse of \(X'X\) and \(\beta^0=GX'y\), and let
 \(a\in\R^{k+1}\) be nonzero with \(a'\beta\) estimable. Then \(a'Ga>0\), and we put
-\(\operatorname{SE}(a'\beta^0)=s\sqrt{a'Ga}\), the \textbf{standard error} of \(a'\beta^0\), and \(t^*=t_{n-r,1-\alpha/2}\).
+\(\operatorname{SE}(a'\beta^0)=s\sqrt{a'Ga}\), the standard error of \(a'\beta^0\), and \(t^*=t_{n-r,1-\alpha/2}\).
 \begin{enumerate}
 \item \(T=(a'\beta^0-a'\beta)/\operatorname{SE}(a'\beta^0)\sim t_{n-r}\).
 \item \(\bigl[a'\beta^0-t^*\operatorname{SE}(a'\beta^0),\ a'\beta^0+t^*\operatorname{SE}(a'\beta^0)\bigr]\) is a confidence
@@ -31844,6 +31960,9 @@ so \(V\) is PD, hence invertible (Proposition~\ref{r8-prop-pd-basic}(c)), and it
 \end{itemize}
 Under (A4), \(H_0\colon K\beta=m\) is testable for every \(K\) of rank \(q\) (Theorem~\ref{r11-thm-estimable}(a)).
 
+For \(X\in\R^{n\times(k+1)}\), \(y\in\R^n\), \(K\in\R^{q\times(k+1)}\) and \(m\in\R^q\), a minimizer of
+\(S(\beta)=\lVert y-X\beta\rVert^2\) subject to \(K\beta=m\) is a \textbf{constrained least-squares estimate}.
+
 \begin{theorem}[\citeat{bapat}{Result~7.6}, \citeat{tu-clm}{Theorem~10.3, Corollary~7.6}]\label{r12-thm-cls}
 Let \(X\in\R^{n\times(k+1)}\), \(y\in\R^n\), let \(G\) be a g-inverse of \(X'X\) and \(\beta^0=GX'y\), and let
 \(H_0\colon K\beta=m\) be testable, with \(K\in\R^{q\times(k+1)}\), so that \(V=KGK'\) is invertible
@@ -31854,8 +31973,8 @@ Let \(X\in\R^{n\times(k+1)}\), \(y\in\R^n\), let \(G\) be a g-inverse of \(X'X\)
 \begin{enumerate}
 \item \(K\tilde\beta=m\), and for every \(\beta\) with \(K\beta=m\),
 \(\lVert y-X\beta\rVert^2=\lVert y-X\tilde\beta\rVert^2+\lVert X(\tilde\beta-\beta)\rVert^2\).
-\item The minimum of \(S(\beta)=\lVert y-X\beta\rVert^2\) subject to \(K\beta=m\) is attained at \(\tilde\beta\), the
-\textbf{constrained least-squares estimate}; the minimizers are the \(\beta\) with \(K\beta=m\) and \(X\beta=X\tilde\beta\),
+\item The minimum of \(S(\beta)=\lVert y-X\beta\rVert^2\) subject to \(K\beta=m\) is attained at \(\tilde\beta\): the
+constrained least-squares estimates are the \(\beta\) with \(K\beta=m\) and \(X\beta=X\tilde\beta\),
 and under (A4) \(\tilde\beta\) is the only one.
 \item \(\mathrm{SSE}_K-\mathrm{SSE}=(K\beta^0-m)'V^{-1}(K\beta^0-m)\), where \(\mathrm{SSE}_K=\lVert y-X\tilde\beta\rVert^2\) and
 \(\mathrm{SSE}=\lVert y-X\beta^0\rVert^2\).
@@ -31905,7 +32024,7 @@ any \(q\) of the columns of \(X\), and \(X_2\) the others. If \(\one_n\in\mathca
 \[
 F=\frac{(R^2-R^2_2)/q}{(1-R^2)/(n-r)}
 \]
-In particular, under (A4), for the \textbf{overall \(F\) test} of \(H_0\colon\beta_1=\dots=\beta_k=0\), where
+In particular, under (A4), for \(H_0\colon\beta_1=\dots=\beta_k=0\), where
 \(X=[\one_n\ X_0]\) and \(k\geqslant1\), \(\mathrm{SSE}_K=\mathrm{SST}\), \(\mathrm{SSE}_K-\mathrm{SSE}=\mathrm{SSR}\) and
 \[
 F=\frac{\mathrm{SSR}/k}{\mathrm{SSE}/(n-k-1)}=\frac{R^2/k}{(1-R^2)/(n-k-1)}
@@ -31960,6 +32079,8 @@ under (A4), \(r=k+1\) and the hypothesis is testable (Definition~\ref{r11-def-te
 \(F=(a'\beta^0-m)^2/(s^2a'Ga)=T_0^2\). Hence \(F>F_{1,n-r,1-\alpha}\iff T_0^2>(t^*)^2\iff\lvert T_0\rvert>t^*\), as
 \(t^*>0\) and \((t^*)^2=F_{1,n-r,1-\alpha}\) (Theorem~\ref{r15-thm-t-symmetric}(a),(b)).
 \end{proof}
+For \(X=[\one_n\ X_0]\) with \(k\geqslant1\), the test of Theorem~\ref{r12-thm-f}(b) for \(H_0\colon\beta_1=\dots=\beta_k=0\) is
+the \textbf{overall \(F\) test}.
 
 \begin{definition}[\citeat{searle-khuri}{\S11.9, \S12.9, \S12.13}]\label{r11-def-reduction}
 Let \(X=[X_1\ X_2]\), with the columns in any order as in Theorem~\ref{r12-thm-f}(c), \(\beta=(\beta_1',\beta_2')'\)
@@ -32013,11 +32134,15 @@ interval for \(x_0'\beta\) is \([14-t^*\sqrt3,\ 14+t^*\sqrt3]\).
 \needspace{14\baselineskip}
 \subsection*{The one-way layout and the analysis of variance}
 
-\begin{theorem}[\citeat{tu-clm}{Proposition~11.2}, \citeat{searle-khuri}{\S12.12.1}, \citeat{bapat}{\S8.3}]\label{r11-thm-oneway-anova}
 In the one-way layout of Theorem~\ref{r11-thm-oneway}, let \(\mathcal I_l\) be the set of the observations (row indices) of
-group \(l\), let \(\bar y_l=n_l^{-1}\sum_{i\in\mathcal I_l}y_i\) be the \textbf{group mean} and \(\bar y\) the
-\textbf{grand mean} of all \(n\) observations, and let \(H\) and \(M\) be the hat matrix and the residual maker of \(X\)
-(Theorem~\ref{r10-thm-PX}).
+group \(l\). The \textbf{group mean} of group \(l\) is \(\bar y_l=n_l^{-1}\sum_{i\in\mathcal I_l}y_i\), and the
+\textbf{grand mean} \(\bar y\) is the mean of all \(n\) observations; \(\sum_ln_l(\bar y_l-\bar y)^2\) is the
+\textbf{between-group sum of squares}, and \(\sum_l\sum_{i\in\mathcal I_l}(y_i-\bar y_l)^2\) the \textbf{within-group sum
+of squares}.
+
+\begin{theorem}[\citeat{tu-clm}{Proposition~11.2}, \citeat{searle-khuri}{\S12.12.1}, \citeat{bapat}{\S8.3}]\label{r11-thm-oneway-anova}
+In the one-way layout of Theorem~\ref{r11-thm-oneway}, with the sets \(\mathcal I_l\), the group means \(\bar y_l\) and the
+grand mean \(\bar y\), let \(H\) and \(M\) be the hat matrix and the residual maker of \(X\).
 \begin{enumerate}
 \item \(H=\sum_ln_l^{-1}d_ld_l'=\diag(\bar J_{n_1},\dots,\bar J_{n_g})\), and \(\hat y=Hy=\bar y_1d_1+\dots+\bar y_gd_g\): the
 fitted value of each observation is the mean of its group.
@@ -32027,9 +32152,8 @@ up to \(y\); and
 \[
 \sum_{i=1}^n(y_i-\bar y)^2=\sum_{l=1}^gn_l(\bar y_l-\bar y)^2+\sum_{l=1}^g\sum_{i\in\mathcal I_l}(y_i-\bar y_l)^2
 \]
-that is, \(\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\), with the \textbf{between-group sum of squares}
-\(\mathrm{SSR}=\sum_ln_l(\bar y_l-\bar y)^2\) and the \textbf{within-group sum of squares}
-\(\mathrm{SSE}=\sum_l\sum_{i\in\mathcal I_l}(y_i-\bar y_l)^2\).
+that is, \(\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\): \(\mathrm{SSR}\) is the between-group and \(\mathrm{SSE}\) the
+within-group sum of squares.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -32037,10 +32161,8 @@ that is, \(\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}\), with the \textbf{between-gr
 \begin{itemize}
 \item No observation lies in two groups, so \(d_l'd_m=0\) for \(l\ne m\), and \(d_l'd_l=n_l\); these are the entries of
 \(X_1'X_1\) (Theorems~\ref{r1-thm-views}(d) and~\ref{r1-thm-transpose}), so \(X_1'X_1=\diag(n_1,\dots,n_g)\).
-\item \(\mathcal C(X_1)=\mathcal C(X)\) and \(X_1\) has full column rank (Theorem~\ref{r11-thm-oneway}(c)). For every \(y\),
-\(Hy\) and the hat matrix \(H_1=X_1(X_1'X_1)^{-1}X_1'\) of \(X_1\) give the orthogonal projection of \(y\) onto the same
-subspace (Theorem~\ref{r10-thm-PX}, and~(c) there for \(X_1\)), so \(H=H_1\) (Theorem~\ref{r1-thm-views}(b), with the
-columns of \(I_n\) for \(y\)).
+\item \(\mathcal C(X_1)=\mathcal C(X)\) and \(X_1\) has full column rank (Theorem~\ref{r11-thm-oneway}(c)), so
+\(H=P_{\mathcal C(X)}=P_{\mathcal C(X_1)}=H_1\) with \(H_1=X_1(X_1'X_1)^{-1}X_1'\) (Theorem~\ref{r6-thm-projection-matrix}(b)).
 \item By the outer product expansion (Theorem~\ref{r1-thm-views}(d)),
 \(H_1=X_1\diag(n_1^{-1},\dots,n_g^{-1})X_1'=\sum_ln_l^{-1}d_ld_l'\). The \((i,j)\) entry of \(d_ld_l'\) is \(1\) if
 \(i,j\in\mathcal I_l\) and \(0\) otherwise, which gives the block diagonal form; and
@@ -32089,8 +32211,8 @@ group \(l\), and \(u=\bar x_1d_1+\bar x_2d_2+\bar x_3d_3\in\mathcal C(X_1)\). Th
 and~\ref{thm:r4-rank-rules}(b)) and span \(\mathcal C(X_1)\) (Definition~\ref{def:r4-spaces}), so they form a basis of it.
 Hence \(d_1,d_2,d_3,f_1,f_2,f_3\) form a basis of \(\R^6\) (Theorem~\ref{r3-thm-direct-sum-basis}). By Theorem~\ref{r3-thm-direct-sum}, each
 \(x\) is in exactly one way the sum of a vector of \(\mathcal C(X_1)\) and a vector of \(W\): its
-\textbf{between-group part} \(u\), which replaces each entry by the mean of its group, and its
-\textbf{within-group part} \(x-u\), the deviations from the group means. By
+between-group part \(u\), which replaces each entry by the mean of its group, and its
+within-group part \(x-u\), the deviations from the group means. By
 Theorem~\ref{r11-thm-oneway-anova}(a), \(u=Hx\) and \(x-u=Mx\). Also \(W=\mathcal N(X_1')=\mathcal C(X_1)^\perp\) by
 Theorem~\ref{r6-thm-complement}(a), as the columns \(d_1,d_2,d_3\) of \(X_1\) span \(\mathcal C(X_1)\); and
 \(\mathcal C(X_1)=\mathcal C(X)\) (Theorem~\ref{r11-thm-oneway}(c)), so \(W=\mathcal C(X)^\perp\).
@@ -32457,8 +32579,8 @@ By (A1), \(\expc(y_1-y_2)=(\tilde x_1-\tilde x_2)'\beta=(0,2,0,2)\beta=2(\beta_1
 \end{solution}
 
 \begin{exercise}[cf.\ \citeat{bapat}{\S7.2}]\label{r10-dr-px}
-In a two-way layout with one observation in each of four cells, the additive model
-\(y_{ij}=\alpha_i+\gamma_j+\varepsilon_{ij}\) (\(i,j=1,2\)) reads \(y=X\beta+\varepsilon\) with
+With one observation \(y_{ij}\) for each level \(i\) of one factor and each level \(j\) of another, both with two levels, the
+additive model \(y_{ij}=\alpha_i+\gamma_j+\varepsilon_{ij}\) (\(i,j=1,2\)) reads \(y=X\beta+\varepsilon\) with
 \(y=(y_{11},y_{12},y_{21},y_{22})'\), \(\beta=(\alpha_1,\alpha_2,\gamma_1,\gamma_2)'\) and
 \[
 X=\begin{pmatrix}1&0&1&0\\1&0&0&1\\0&1&1&0\\0&1&0&1\end{pmatrix},\qquad y=\begin{pmatrix}5\\3\\7\\1\end{pmatrix}
@@ -33193,12 +33315,11 @@ where \(\sigma^2>0\), \(u\in\R^p\) and \(\Sigma\in\R^{p\times p}\) is PD. For \(
 the correlation of \(y\) and \(\alpha'x\) (Definition~\ref{r14-def-corr}).
 \begin{enumerate}
 \item \(\rho(\alpha)^2\leqslant u'\Sigma^{-1}u/\sigma^2\) for every \(\alpha\ne0\), with equality at \(\alpha=\Sigma^{-1}u\) if
-\(u\ne0\) (and at every \(\alpha\) if \(u=0\)). The number \(r_{y(x)}\geqslant0\) with
+\(u\ne0\) (and at every \(\alpha\) if \(u=0\)). So
 \[
-r_{y(x)}^2=\max_{\alpha\ne0}\rho(\alpha)^2=\frac{u'\Sigma^{-1}u}{\sigma^2}
+\max_{\alpha\ne0}\rho(\alpha)^2=\frac{u'\Sigma^{-1}u}{\sigma^2}
 \]
-is the \textbf{multiple correlation coefficient} of \(y\) and \(x_1,\dots,x_p\).
-\item If \(V\) is PD and \(Z=V^{-1}=(z_{ij})\), then \(r_{y(x)}^2=1-1/(\sigma^2z_{11})\).
+\item If \(V\) is PD and \(Z=V^{-1}=(z_{ij})\), then \(u'\Sigma^{-1}u/\sigma^2=1-1/(\sigma^2z_{11})\).
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -33222,10 +33343,13 @@ same theorem gives equality at \(\alpha=\Sigma^{-1}u\ne0\); if \(u=0\), both sid
 \item \(V(1|1)=\Sigma\) (Definition~\ref{r5d-def-cofactor}), so the \((1,1)\) entry of \(\operatorname{adj}V\) is
 \(\det\Sigma\), and \(z_{11}=\det\Sigma/\det V\) (Theorem~\ref{r5d-thm-adjugate}). Both determinants are positive, as
 \(V\) and \(\Sigma\) are PD (Theorem~\ref{r8-thm-eigen-criterion}(c)).
-\item Hence \(1/z_{11}=\det V/\det\Sigma=\sigma^2-u'\Sigma^{-1}u\), and by (a)
-\(r_{y(x)}^2=(\sigma^2-1/z_{11})/\sigma^2=1-1/(\sigma^2z_{11})\).\qedhere
+\item Hence \(1/z_{11}=\det V/\det\Sigma=\sigma^2-u'\Sigma^{-1}u\), and
+\(u'\Sigma^{-1}u/\sigma^2=(\sigma^2-1/z_{11})/\sigma^2=1-1/(\sigma^2z_{11})\).\qedhere
 \end{itemize}
 \end{proof}
+The number \(r_{y(x)}\geqslant0\) with \(r_{y(x)}^2=\max_{\alpha\ne0}\rho(\alpha)^2\) is the \textbf{multiple correlation
+coefficient} of \(y\) and \(x_1,\dots,x_p\). By Proposition~\ref{r9-prop-multiple-correlation}, \(r_{y(x)}^2=u'\Sigma^{-1}u/\sigma^2\),
+which is \(1-1/(\sigma^2z_{11})\) if \(V\) is PD.
 If \((x',y)'\) is normal with mean \((\mu',\tau)'\) and the PD covariance matrix
 \(\left(\begin{smallmatrix}\Sigma&u\\u'&\sigma^2\end{smallmatrix}\right)\) (the entries of \(V\) rearranged), then by
 Theorem~\ref{r14-thm-mvn-conditional}(b) with \(z_1=x\) and \(z_2=y\), the conditional distribution of \(y\) given \(x=t\) is
@@ -36296,6 +36420,9 @@ of these blocks (Definition~\ref{r13-def-kronecker}), so
 \((A\otimes B)^2=A^2\otimes B^2=A\otimes B\).
 \end{proof}
 
+In a \textbf{two-way layout} a response \(y_{ij}\) is observed once for each level \(i\) of a factor with \(a\) levels and
+each level \(j\) of a second factor with \(b\) levels.
+
 \begin{example}[cf.\ \citeat{harville}{\S16.1}, \citeat{bapat}{\S8.3}]\label{r13-exm-designs}
 (a) In the one-way model of Theorem~\ref{r11-thm-oneway} with \(g\) groups of \(m\) observations each (\(n=gm\)), the
 indicator of group \(l\) is \(e_l\otimes\one_m\), so \(X_1=[d_1\ \cdots\ d_g]=I_g\otimes\one_m\) and
@@ -36304,8 +36431,8 @@ Corollary~\ref{r13-cor-kron}(a),(b),
 \[
 X_1'X_1=(I_g\otimes\one_m')(I_g\otimes\one_m)=I_g\otimes(\one_m'\one_m)=mI_g
 \]
-and the hat matrix of \(X\) (Theorem~\ref{r10-thm-PX}), the orthogonal projection matrix onto
-\(\mathcal C(X)=\mathcal C(X_1)\) (Theorem~\ref{r11-thm-oneway}(c)), is (Theorem~\ref{r6-thm-hat})
+and the hat matrix of \(X\), the projection matrix for
+\(\mathcal C(X)=\mathcal C(X_1)\) (Theorem~\ref{r11-thm-oneway}(c)), is (Theorem~\ref{r6-thm-projection-matrix}(b))
 \[
 H=X_1(X_1'X_1)^{-1}X_1'=(I_g\otimes\one_m)\bigl(\tfrac1mI_g\bigr)(I_g\otimes\one_m')=I_g\otimes\bar J_m
 \]
@@ -36313,8 +36440,7 @@ So the hat matrix of the balanced one-way design is block diagonal with \(g\) bl
 \(I_n=I_g\otimes I_m=I_g\otimes(\bar J_m+C_m)\), the residual maker is \(M=I_n-H=I_g\otimes C_m\)
 (Definition~\ref{r1-def-ones}, Theorem~\ref{r13-thm-kron-rules}(b)).
 
-(b) In a \textbf{two-way layout} a response \(y_{ij}\) is observed once for each level \(i\) of a factor with \(a\) levels and
-each level \(j\) of a second factor with \(b\) levels; the model without interaction is
+(b) In a two-way layout with \(a\) and \(b\) levels, the model without interaction is
 \(y_{ij}=\mu+\alpha_i+\beta_j+\varepsilon_{ij}\). List the observations as \(y=(y_{11},\dots,y_{1b},y_{21},\dots,y_{ab})'\). The
 observation \((i,j)\) is entry \((i-1)b+j\), so the column of \(\alpha_i\) is \(e_i\otimes\one_b\) and that of \(\beta_j\) is
 \(\one_a\otimes e_j\) (Definition~\ref{r13-def-kronecker}), and
@@ -37542,12 +37668,14 @@ invertible (the proviso of Example~\ref{r13-exm-newton}), its gradient is \(0\) 
 \(\mathrm H\varphi(x_r)\) is PD, then the Hessian of \(q_r\) is PD at every \(y\), and its stationary point \(x_{r+1}\) is the
 strict global minimizer of \(q_r\) on \(\R^n\) (Theorem~\ref{r13-thm-extrema}(d); \(q_r\) is a polynomial, so \(C^2\)).
 
+For a \(C^1\) map \(h\) of an open \(U\subseteq\R^n\) into \(\R^n\) and \(x\in U\), the determinant \(\det\mathrm Dh(x)\) is the
+\textbf{Jacobian determinant} of \(h\) at \(x\).
+
 \needspace{16\baselineskip}
 \begin{theorem}[\citeat{searle-khuri}{\S9.5.5}, \citeat{abadir-magnus}{Exercises~13.37(a), 13.38(a)}]\label{r13-thm-jacobian}
 \begin{enumerate}
 \item If \(h\) is a one-to-one \(C^1\) map of an open \(U\subseteq\R^n\) onto an open \(W\) with a \(C^1\) inverse, then
-\(\mathrm D(h^{-1})(h(x))\,\mathrm Dh(x)=I_n\); so \(\lvert\det\mathrm D(h^{-1})(h(x))\rvert=1/\lvert\det\mathrm Dh(x)\rvert\). (The
-determinant \(\det\mathrm Dh(x)\) is the \textbf{Jacobian determinant} of \(h\) at \(x\).)
+\(\mathrm D(h^{-1})(h(x))\,\mathrm Dh(x)=I_n\); so \(\lvert\det\mathrm D(h^{-1})(h(x))\rvert=1/\lvert\det\mathrm Dh(x)\rvert\).
 \item Let \(A\in\R^{n\times n}\) be invertible and \(b\in\R^n\). If \(x\) has the density \(f_x\), then \(y=Ax+b\) has the density
 \[
 f_y(y)=\frac{f_x\bigl(A^{-1}(y-b)\bigr)}{\lvert\det A\rvert}
@@ -37831,7 +37959,7 @@ Three groups of two observations each give \(y=(5,7,\ 2,4,\ 6,6)'\). In the one-
 (a) By Theorem~\ref{r13-thm-kron-rules}(a),(e),(f), \(X_1'X_1=(I_3\otimes\one_2')(I_3\otimes\one_2)=I_3\otimes(\one_2'\one_2)=2I_3\), and \(X_1'y=(I_3\otimes\one_2')y\) holds the three group totals,
 \((12,6,12)'\). So \(\hat\beta=(X_1'X_1)^{-1}X_1'y=\frac12(12,6,12)'=(6,3,6)'\) (Theorem~\ref{r10-thm-least-squares}(c), as \(\rank X_1=\rank(X_1'X_1)=\rank(2I_3)=3\), Theorems~\ref{thm:r4-rank-ata}(b) and~\ref{thm:r4-rank-rules}(d)): the group means.
 
-(b) The hat matrix (Theorem~\ref{r10-thm-least-squares}) is, by (a) and Theorem~\ref{r13-thm-kron-rules}(a),(e),(f),
+(b) The hat matrix (Theorem~\ref{r10-thm-least-squares}(c)) is, by (a) and Theorem~\ref{r13-thm-kron-rules}(a),(e),(f),
 \(H=X_1(X_1'X_1)^{-1}X_1'=\frac12(I_3\otimes\one_2)(I_3\otimes\one_2')=I_3\otimes\frac12\one_2\one_2'=I_3\otimes\bar J_2\)
 (Definition~\ref{r1-def-ones}):
 \[
@@ -38175,7 +38303,7 @@ portfolio).
 \left(\begin{array}{cccc|c}1&-1&0&0&1\\0&-1&2&-1&1\\0&0&-1&1&1\\0&0&0&2&10\end{array}\right)
 \]
 so \(w_4=5\); \(-w_3+5=1\) gives \(w_3=4\); \(-w_2+8-5=1\) gives \(w_2=2\); and \(w_1-2=1\) gives \(w_1=3\):
-\(w=(3,2,4,5)'\). The echelon form has four nonzero rows, so \(\rank\Sigma=4\) (Definition~\ref{def:r4-rank}) and
+\(w=(3,2,4,5)'\). Scaling the rows of the coefficient part gives an echelon form of \(\Sigma\) with four nonzero rows, so \(\rank\Sigma=4\) (Definition~\ref{def:r4-rank}) and
 \(\Sigma\) is invertible (Theorem~\ref{thm:r4-rank-rules}(d)); \(\Sigma a=\lambda\one=\Sigma(\lambda w)\) then gives
 \(a=\lambda w\), with \(1=\one'a=14\lambda\), so \(\lambda=\frac1{14}\) and \(a=\frac1{14}(3,2,4,5)'\).
 Check: \(\Sigma w=(3-2,\ -3+8-4,\ -2+8-5,\ -4+5)'=\one\), so \(\Sigma a=\frac1{14}\one\).
@@ -38846,6 +38974,11 @@ For the binomial, the product and chain rules give \(b''(\theta)=me^\theta(1+e^\
 and \(\pi(1-\pi)=e^\theta(1+e^\theta)^{-2}\), as \(\pi=\operatorname{expit}\theta\) and \(1-\pi=1/(1+e^\theta)\).
 So in each family \(\expc y=b'(\theta)\) and \(\var y=\phi\,b''(\theta)>0\), by the facts in the first paragraph. In the three families \(b'(\theta)\) is \(m\operatorname{expit}\theta\), \(e^\theta\) and \(\theta\), whose inverses are \(\mu\mapsto\operatorname{logit}(\mu/m)\) (\(0<\mu<m\)), \(\mu\mapsto\log\mu\) (\(\mu>0\)) and \(\mu\mapsto\mu\), by the facts on \(\operatorname{expit}\) and \(\operatorname{logit}\) in the first paragraph: the canonical links of Definition~\ref{r12-def-glm}.
 
+The gradient \((\mathrm D\ell)'\) of a log-likelihood \(\ell\) (Definition~\ref{r14-def-likelihood}) is the
+\textbf{score}, and the equations that set the score to \(0\) are the \textbf{likelihood equations}. In a GLM
+(Definition~\ref{r12-def-glm}) with \(\phi\) fixed, an MLE of \(\beta\) for the given \(\phi\) is an MLE with \(\vartheta=\beta\)
+(Definition~\ref{r14-def-likelihood}): a \(\beta\in\R^p\) at which the likelihood, and so the log-likelihood, is largest.
+
 \needspace{14\baselineskip}
 \begin{theorem}[\citeat{tu-asm}{Proposition~8.37, Theorem~8.40}, \citeat{shao}{\S4.4.2}]\label{r12-thm-glm}
 In a GLM (Definition~\ref{r12-def-glm}), let \(\theta=o+X\beta\) with \(o=(o_1,\dots,o_n)'\), and let
@@ -38857,15 +38990,15 @@ both evaluated at \(\beta\). The log-likelihood, as a function of \(\beta\in\R^p
 \[
 \ell(\beta)=\frac1\phi\sum_{i=1}^n\bigl(y_i\theta_i-b_i(\theta_i)\bigr)+\sum_{i=1}^nc_i(y_i,\phi)
 \]
-Here an \textbf{MLE} of \(\beta\) (for the given \(\phi\)) is a maximizer of \(\ell\) on \(\R^p\); for the binomial and
-Poisson families \(\phi=1\), and for the normal family the maximizers do not depend on \(\phi\) and, if
+For the binomial and
+Poisson families \(\phi=1\), and for the normal family the MLEs of \(\beta\) do not depend on \(\phi\) and, if
 \(\mathrm{SSE}>0\), they are the first components \(\hat\beta\) of the MLEs \((\hat\beta,\mathrm{SSE}/n)\) of
 Theorem~\ref{r12-thm-sampling}(d).
 \begin{enumerate}
-\item \(\ell\) is \(C^2\) on \(\R^p\), \(\mathrm D\ell(\beta)=(y-\mu)'X/\phi\), so that the gradient, the \textbf{score}, is
+\item \(\ell\) is \(C^2\) on \(\R^p\), \(\mathrm D\ell(\beta)=(y-\mu)'X/\phi\), so that the score is
 \(X'(y-\mu)/\phi\), and \(\mathrm H\ell(\beta)=-X'WX/\phi\). The matrix \(X'WX\) is PSD for every \(\beta\), and PD if
 \(\rank X=p\).
-\item \(\hat\beta\) is an MLE if and only if it solves the \textbf{likelihood equations}
+\item \(\hat\beta\) is an MLE if and only if it solves the likelihood equations
 \[
 X'(y-\hat\mu)=0,\qquad\hat\mu_i=b_i'(o_i+x_i'\hat\beta)
 \]
@@ -38876,9 +39009,8 @@ which do not involve \(\phi\). If \(\rank X=p\), there is at most one MLE.
 \beta^{\mathrm{new}}=\beta-\mathrm H\ell(\beta)^{-1}\bigl(\mathrm D\ell(\beta)\bigr)'=(X'WX)^{-1}X'Wz,\qquad
 z=X\beta+W^{-1}(y-\mu)
 \]
-the weighted least-squares estimate (Proposition~\ref{r12-prop-wls}) for the \textbf{working response} \(z\) and the weight
-matrix \(W\); it is the unique maximizer of the second-order Taylor polynomial of \(\ell\) at \(\beta\). Repeating the step
-is \textbf{iteratively reweighted least squares} (IRLS).
+the weighted least-squares estimate (Proposition~\ref{r12-prop-wls}) for the response \(z\) and the weight
+matrix \(W\); it is the unique maximizer of the second-order Taylor polynomial of \(\ell\) at \(\beta\).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -38945,6 +39077,8 @@ and the PD Hessian \(X'WX/\phi\) at every \(b\). By Theorem~\ref{r13-thm-extrema
 global minimizer of \(-T\), that is, the unique maximizer of \(T\).\qedhere
 \end{itemize}
 \end{proof}
+The vector \(z=X\beta+W^{-1}(y-\mu)\) of Theorem~\ref{r12-thm-glm}(c) is the \textbf{working response}, and repeating the
+step of (c) is \textbf{iteratively reweighted least squares} (IRLS).
 
 The theorem does not assert that an MLE exists. For instance, in a logistic regression whose design has the column
 \(\one_n\) and whose responses are all \(0\), the likelihood equation \(\one_n'(y-\hat\mu)=0\) would require
@@ -39062,8 +39196,8 @@ group with the observations that have \(x_{ij}=0\) and the same other entries: i
 \needspace{16\baselineskip}
 \begin{proposition}[\citeat{tu-asm}{Corollaries~8.12, 7.16, 8.14}]\label{r12-prop-glm-groups}
 In a GLM (Definition~\ref{r12-def-glm}), let the \(n\) observations fall into \(g\) nonempty groups, and let
-\(d_l\in\R^n\) be the \textbf{indicator} of group \(l\), with entry \(1\) in the rows of group \(l\) and \(0\) elsewhere (as in
-Theorem~\ref{r11-thm-oneway}); \(\sum_{i\in l}\) is the sum over the observations \(i\) of group \(l\).
+\(d_l\in\R^n\) be the indicator of group \(l\), with entry \(1\) in the rows of group \(l\) and \(0\) elsewhere (the paragraph
+before Theorem~\ref{r11-thm-oneway}); \(\sum_{i\in l}\) is the sum over the observations \(i\) of group \(l\).
 \begin{enumerate}
 \item If \(\one_n\in\mathcal C(X)\), every MLE satisfies \(\sum_{i=1}^n(y_i-\hat\mu_i)=0\).
 \item If \(d_l\in\mathcal C(X)\), every MLE satisfies \(\sum_{i\in l}\hat\mu_i=\sum_{i\in l}y_i\).

@@ -159,8 +159,7 @@ for exactly one \(\hat w\) (\lec{6}, \lit{Theorem~5}(c): \(y=w+v\), \(w\in W\), 
 \begin{theorem}\label{h-thm-complement}
 Let \(W\) be a subspace of \(\R^n\), \(y\in\R^n\), and \(\hat w\) the orthogonal projection of \(y\) onto \(W\). Then
 \(\lVert y-w\rVert^2=\lVert y-\hat w\rVert^2+\lVert\hat w-w\rVert^2\) (\(w\in W\)). So \(\lVert y-w\rVert>\lVert
-y-\hat w\rVert\) for \(w\in W\), \(w\ne\hat w\): \(\hat w\) is the vector of \(W\) closest to \(y\), and
-\(\lVert y-\hat w\rVert\) is the \textbf{distance} from \(y\) to \(W\).
+y-\hat w\rVert\) for \(w\in W\), \(w\ne\hat w\): \(\hat w\) is the vector of \(W\) closest to \(y\).
 \end{theorem}
 \begin{proof}
 \begin{board}[For \(w\in W\): \(\hat w-w\in W\) and \(y-\hat w\perp W\), so \(y-\hat w\perp\hat w-w\):]
@@ -174,12 +173,14 @@ w\ne\hat w&\implies\lVert\hat w-w\rVert^2>0\implies\lVert y-w\rVert^2>\lVert y-\
 \end{board}
 \nopagebreak
 \end{proof}
+By Theorem~\ref{h-thm-complement}, \(\lVert y-\hat w\rVert=\min_{w\in W}\lVert y-w\rVert\); this number is the \textbf{distance}
+from \(y\) to \(W\).
 
 \begin{theorem}\label{h-thm-hat}
 Let \(A\in\R^{n\times p}\) with \(\rank A=p\). Then \(A'A\) is invertible. Let \(P=A(A'A)^{-1}A'\in\R^{n\times n}\).
 \begin{enumerate}
 \item For every \(y\in\R^n\), \(Py\) is the orthogonal projection of \(y\) onto \(\mathcal C(A)\).
-\item \(P'=P=P^2\) and \((I-P)'=I-P=(I-P)^2\): \(P\) and \(I-P\) are symmetric and \textbf{idempotent}.
+\item \(P'=P=P^2\) and \((I-P)'=I-P=(I-P)^2\): \(P\) and \(I-P\) are symmetric and idempotent (\lec{1}, \lit{Definition~14}).
 \item \(PA=A\) and \((I-P)A=0\).
 \end{enumerate}
 \end{theorem}
@@ -217,11 +218,13 @@ PA&=A(A'A)^{-1}A'A=A,\qquad(I-P)A=A-PA=0&&\text{(\lec{1}, \lit{Theorem~3}(a))}
 \nopagebreak
 \end{proof}
 
+For a subspace \(W\) of \(\R^n\), a matrix \(P\in\R^{n\times n}\) such that \(Py\) is the orthogonal projection of \(y\) onto
+\(W\) for every \(y\in\R^n\) is a \textbf{projection matrix} for \(W\).
+
 \begin{theorem}\label{h-thm-projection-matrix}
 Let \(W\) be a subspace of \(\R^n\).
 \begin{enumerate}
-\item There is exactly one \(P_W\in\R^{n\times n}\) such that \(P_Wy\) is the orthogonal projection of \(y\) onto \(W\)
-for every \(y\in\R^n\): the \textbf{projection matrix} for \(W\). \(P_{\{0\}}=0\). If \(W\ne\{0\}\):
+\item There is exactly one projection matrix \(P_W\) for \(W\). \(P_{\{0\}}=0\). If \(W\ne\{0\}\):
 \(P_W=A(A'A)^{-1}A'\) for every \(A\in\R^{n\times p}\) with \(\rank A=p\) and \(\mathcal C(A)=W\), and \(P_W=QQ'\) if
 the columns of \(Q\) form an orthonormal basis of \(W\).
 \item \(P_W'=P_W=P_W^2\); \(\mathcal C(P_W)=W\); \(\rank P_W=\tr P_W=\dim W\); \(\lVert P_Wy\rVert^2=y'P_Wy\)

@@ -289,10 +289,13 @@ Entry \((2,2)\) is \(0\) after the first arrow: Step 2 interchanges rows \(2\), 
 \end{board}
 Check: \(-2+3+1-2=0\), \(-2+3+2-3=0\), \(-4+3+5-4=0\).
 
+If row operations take \([A\mid b]\) (\(A\in\R^{m\times n}\)) to \([H\mid d]\) with \(H\) in echelon form (for instance in
+RREF), the unknown \(x_j\) is a \textbf{pivot unknown} if column \(j\) of \(H\) is a pivot column, and a
+\textbf{free unknown} otherwise.
+
 \begin{proposition}\label{b2.7}
 Let row operations take \([A\mid b]\) (\(A\in\R^{m\times n}\)) to \([R\mid z]\), \(R\) in RREF with nonzero rows
-\(1,\dots,r\) and pivot columns \(k_1<\dots<k_r\); \(x_{k_1},\dots,x_{k_r}\) are the \textbf{pivot unknowns}, the
-other \(n-r\) unknowns the \textbf{free unknowns}.
+\(1,\dots,r\) and pivot columns \(k_1<\dots<k_r\) (pivot unknowns \(x_{k_1},\dots,x_{k_r}\)).
 \begin{enumerate}
 \item \(Ax=b\) is consistent \(\iff\) \(z_i=0\) for every \(i>r\) (no row \((0\ \cdots\ 0\mid z_i)\), \(z_i\ne0\)).
 \item If so, all solutions: the free unknowns arbitrary, \(x_{k_i}=z_i-\sum_{j\text{ free}}R_{ij}x_j\)
@@ -673,15 +676,16 @@ A\xrightarrow[R_4\leftarrow R_4-2R_1]{R_2\leftarrow R_2-2R_1,\ R_3\leftarrow R_3
 
 \subsection*{5. Solving \(Ax=b\)}
 
+For \([H\mid d]\) in echelon form, solving the equations of its nonzero rows, from the last one up, for their pivot
+unknowns is \textbf{back substitution}. It is done in the same way, dividing by the first nonzero entry of each row, when these entries are not yet scaled to \(1\).
+
 \begin{theorem}\label{b2.26}
 Let \(A\in\R^{m\times n}\), \(b\in\R^m\), and let row operations take \([A\mid b]\) to \([H\mid d]\) in echelon form
 (\(H\in\R^{m\times n}\)). Then \(Ax=b\) is consistent \(\iff\) \([H\mid d]\) has no row \((0\ \cdots\ 0\mid c)\) with
 \(c\ne0\) \(\iff\) the last column of \([H\mid d]\) is not a pivot column. If row operations take \([A\mid b]\) to any
 matrix with a row \((0\ \cdots\ 0\mid c)\), \(c\ne0\), then \(Ax=b\) has no solution. If \([H\mid d]\) has no such row,
-let \(x_j\) be a \textbf{pivot unknown} if column \(j\) of \(H\) is a pivot column, a \textbf{free unknown} otherwise
-(as in Proposition~\ref{b2.7}, now for \(H\)):
-each choice of values of the free unknowns gives, by \textbf{back substitution} (solving the equations of the nonzero
-rows of \(H\), from the last one up, for their pivot unknowns), exactly one solution, and every solution arises so.
+each choice of values of the free unknowns gives, by back substitution, exactly one solution, and every solution
+arises so.
 \end{theorem}
 \begin{proof}
 \begin{itemize}
@@ -698,10 +702,12 @@ already found. So it determines \(x_{k_i}\), and \(x\) solves \(Hx=d\), hence \(
 \end{itemize}
 \end{proof}
 
+Any one solution \(x_p\) of \(Ax=b\) is a \textbf{particular solution} of \(Ax=b\).
+
 \begin{theorem}\label{b2.27}
 Let \(A\in\R^{m\times n}\) and \(b\in\R^m\).
 \begin{enumerate}
-\item If \(Ax_p=b\) (a \textbf{particular solution}), the solutions of \(Ax=b\) are exactly the \(x_p+z\) with
+\item If \(x_p\) is a particular solution of \(Ax=b\), the solutions of \(Ax=b\) are exactly the \(x_p+z\) with
 \(Az=0\).
 \item \(Ax=b\) has no solution, exactly one, or infinitely many. If it is consistent: exactly one \(\iff\) no free
 unknowns (every column of \(H\) in Theorem~\ref{b2.26} is a pivot column).

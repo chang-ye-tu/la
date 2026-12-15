@@ -536,18 +536,22 @@ independent vectors of \(\R^4\) form a basis (\lec{4}, \lit{Theorem~5}(d), \(\di
 So, for orthogonal \(Q\): \(\lVert Qx-Qy\rVert=\lVert Q(x-y)\rVert=\lVert x-y\rVert\) (Theorem~\ref{b6.13}(a)); \(Q\) keeps
 inner products, lengths and distances.
 
-\begin{example}\label{b6.20}
-Let \(n\geqslant2\) and \(\one_n=(1,\dots,1)'\in\R^n\) (\lec{1}, \lit{Definition~14}). For \(k=2,\dots,n\) let \(u_k=(1,\dots,1,-(k-1),0,\dots,0)'\in\R^n\): \(k-1\) entries \(1\), then
+For \(n\geqslant2\) and \(k=2,\dots,n\) let \(u_k=(1,\dots,1,-(k-1),0,\dots,0)'\in\R^n\): \(k-1\) entries \(1\), then
 \(-(k-1)\) in position \(k\), then zeros. The \textbf{Helmert matrix} \(K_n\in\R^{n\times n}\) has the rows
+\(p_1'=\frac1{\sqrt n}\,\one_n'\) (\(\one_n=(1,\dots,1)'\), \lec{1}, \lit{Definition~14}) and
+\(p_k'=\frac1{\sqrt{k(k-1)}}\,u_k'\) (\(k=2,\dots,n\)). A linear combination of \(y_1,\dots,y_n\) whose coefficients add
+up to \(0\) is a \textbf{contrast}.
+
+\begin{example}\label{b6.20}
+Let \(n\geqslant2\) and \(K_n\) the Helmert matrix, with the rows \(p_1',\dots,p_n'\); for instance
 \[
-p_1'=\frac1{\sqrt n}\,\one_n',\quad p_k'=\frac1{\sqrt{k(k-1)}}\,u_k'\ (k=2,\dots,n);\quad
 K_4=\begin{pmatrix}1/2&1/2&1/2&1/2\\1/\sqrt2&-1/\sqrt2&0&0\\1/\sqrt6&1/\sqrt6&-2/\sqrt6&0\\
 1/\sqrt{12}&1/\sqrt{12}&1/\sqrt{12}&-3/\sqrt{12}\end{pmatrix}
 \]
 \begin{enumerate}
 \item Show that \(K_n\) is orthogonal.
 \item For \(y\in\R^n\) and its mean \(\bar y=\frac1n\one'y\) (\lec{1}, \lit{Proposition~16}), \(p_1'y=\sqrt n\,\bar y\), and for \(k\geqslant2\),
-\(p_k'y=\bigl(y_1+\dots+y_{k-1}-(k-1)y_k\bigr)/\sqrt{k(k-1)}\) is a \textbf{contrast} (its coefficients add up to
+\(p_k'y=\bigl(y_1+\dots+y_{k-1}-(k-1)y_k\bigr)/\sqrt{k(k-1)}\) is a contrast (its coefficients add up to
 \(0\)). Show that \(\sum_{i=1}^n(y_i-\bar y)^2=\sum_{k=2}^n(p_k'y)^2\).
 \item Check (b) for \(n=4\), \(y=(5,3,1,7)'\).
 \end{enumerate}

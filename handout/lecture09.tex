@@ -437,11 +437,14 @@ r_{jl}\rvert\leqslant1\qquad\text{(\lec{6}, \lit{Theorem~3}: \(\lvert x'y\rvert\
 
 \subsection*{3. The Rayleigh quotient}
 
+For a symmetric \(A\in\R^{n\times n}\) and \(x\in\R^n\), \(x\ne0\), the number \(x'Ax/x'x\) is the \textbf{Rayleigh quotient}
+of \(x\).
+
 \begin{theorem}\label{h-thm-rayleigh}
 Let \(A\in\R^{n\times n}\) be symmetric, and let \(q_1,\dots,q_n\) be orthonormal (\lec{6}, \lit{Definition~8}) eigenvectors of \(A\),
 \(Aq_i=\lambda_iq_i\), numbered so that \(\lambda_1\geqslant\dots\geqslant\lambda_n\) (\lec{8}, \lit{Theorem~9}(a)); then
 \(Q=[q_1\ \cdots\ q_n]\) is orthogonal, \(Q'AQ=\diag(\lambda_1,\dots,\lambda_n)\), and the \(\lambda_i\) are the
-eigenvalues of \(A\) (\lec{8}, \lit{Theorem~9}(b)). For \(x\ne0\), \(x'Ax/x'x\) is the \textbf{Rayleigh quotient} of \(x\).
+eigenvalues of \(A\) (\lec{8}, \lit{Theorem~9}(b)).
 \begin{enumerate}
 \item \(\lambda_n\leqslant x'Ax/x'x\leqslant\lambda_1\) for every \(x\ne0\), with equality at \(x=q_n\) and \(x=q_1\):
 \(\max_{x\ne0}x'Ax/x'x=\lambda_1\) and \(\min_{x\ne0}x'Ax/x'x=\lambda_n\).
@@ -556,15 +559,19 @@ The score vectors have mean \(0\), so \(\frac1{n-1}z_m'z_l\) is their sample cov
 \nopagebreak
 \end{proof}
 
-\begin{proposition}\label{h-prop-pve}
-In Theorem~\ref{h-thm-pca}, the \textbf{total variance} is \(s_{11}+\dots+s_{pp}=\tr S=\lambda_1+\dots+\lambda_p\),
-and the \textbf{proportion of variance explained} by the \(m\)th principal component is
+In Theorem~\ref{h-thm-pca}, \(s_{11}+\dots+s_{pp}\) is the \textbf{total variance} of the data, and
 \[
-\mathrm{PVE}_m=\frac{\lVert z_m\rVert^2}{\lVert C_nX\rVert_F^2}=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}\qquad
-(m=1,\dots,p)
+\mathrm{PVE}_m=\frac{\lVert z_m\rVert^2}{\lVert C_nX\rVert_F^2}\qquad(m=1,\dots,p)
 \]
-where \(\lVert C_nX\rVert_F^2=\tr\bigl((C_nX)'(C_nX)\bigr)\) is the sum of the squared entries of \(C_nX\)
-(\lec{1}, \lit{Theorem~10}(c)). \(\mathrm{PVE}_m>0\) for \(m\leqslant r\), \(\mathrm{PVE}_m=0\) for \(m>r\),
+is the \textbf{proportion of variance explained} by the \(m\)th principal component (\(m\leqslant r\): by Theorem~\ref{h-thm-pca}(c), \(v_m\) is an \(m\)th loading vector when \(v_1,\dots,v_{m-1}\) are the first \(m-1\)), where
+\(\lVert C_nX\rVert_F^2=\tr\bigl((C_nX)'(C_nX)\bigr)\) is the sum of the squared entries of \(C_nX\) (\lec{1}, \lit{Theorem~10}(c)); it is positive, as \(C_nX\ne0\) (\(S\ne0\) and \(S=\frac1{n-1}(C_nX)'(C_nX)\), Proposition~\ref{h-prop-data}(a)).
+
+\begin{proposition}\label{h-prop-pve}
+In Theorem~\ref{h-thm-pca}, the total variance is \(s_{11}+\dots+s_{pp}=\tr S=\lambda_1+\dots+\lambda_p\), and
+\[
+\mathrm{PVE}_m=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}\qquad(m=1,\dots,p)
+\]
+\(\mathrm{PVE}_m>0\) for \(m\leqslant r\), \(\mathrm{PVE}_m=0\) for \(m>r\),
 \(\mathrm{PVE}_1\geqslant\mathrm{PVE}_2\geqslant\cdots\), and \(\mathrm{PVE}_1+\dots+\mathrm{PVE}_M\) increases with
 \(M\leqslant r\) and equals \(1\) for \(M\geqslant r\).
 \end{proposition}
@@ -758,6 +765,8 @@ component} is \(a_m'x\), where the unit vector \(a_m\) maximizes \(\var(a'x)\) o
 \(a\) for which \(a'x\) is uncorrelated with each of \(a_1'x,\dots,a_{m-1}'x\).
 \end{definition}
 
+For a random vector \(x=(x_1,\dots,x_p)'\), \(\var(x_1)+\dots+\var(x_p)\) is the \textbf{total variance} of \(x\).
+
 \begin{theorem}\label{h-thm-pop-pca}
 Let \(x\) and \(\Sigma\) be as in Definition~\ref{h-def-pop-pc}, and \(\Sigma=V\Lambda V'\) with
 \(V=[v_1\ \cdots\ v_p]\) orthogonal, \(\Lambda=\diag(\lambda_1,\dots,\lambda_p)\),
@@ -768,7 +777,7 @@ Let \(x\) and \(\Sigma\) be as in Definition~\ref{h-def-pop-pc}, and \(\Sigma=V\
 \item \(v_1'x\) is a first principal component, with variance \(\lambda_1\). Let \(m\geqslant2\) and \(\lambda_{m-1}>0\).
 If \(v_1'x,\dots,v_{m-1}'x\) are the first \(m-1\) principal components, then \(v_m'x\) is an \(m\)th principal
 component, with variance \(\lambda_m\).
-\item \(v_1'x,\dots,v_p'x\) are pairwise uncorrelated, and the \textbf{total variance}
+\item \(v_1'x,\dots,v_p'x\) are pairwise uncorrelated, and the total variance
 \(\var(x_1)+\dots+\var(x_p)=\tr\Sigma=\lambda_1+\dots+\lambda_p\) is positive. So \(v_1'x,\dots,v_M'x\) (by (b), the
 first \(M\) principal components if \(M=1\) or \(\lambda_{M-1}>0\)) account for the proportion
 \((\lambda_1+\dots+\lambda_M)/\tr\Sigma\) of the total variance.

@@ -167,12 +167,15 @@ dependent), with \(V=A\); \lec{2}, \lit{Definition~4}(a),(d):]
 \nopagebreak
 \end{proof}
 
+For an RREF \(R\) of \(A=[a_1\ \cdots\ a_n]\in\R^{m\times n}\) with pivot columns \(k_1<\dots<k_r\), the columns
+\(a_{k_1},\dots,a_{k_r}\) are the \textbf{pivot columns of \(A\)} (for this \(R\)).
+
 \begin{theorem}\label{b4.3}
 Let \(R\) be an RREF of \(A\in\R^{m\times n}\), with \(r\) nonzero rows, pivot columns \(k_1<\dots<k_r\) and entries
 \(R_{ij}\).
 \begin{enumerate}
 \item For \(x\in\R^n\): \(x_1a_1+\dots+x_na_n=0\iff x_1\col_1(R)+\dots+x_n\col_n(R)=0\).
-\item If \(r\geqslant1\), the \textbf{pivot columns} \(a_{k_1},\dots,a_{k_r}\) of \(A\) form a basis of
+\item If \(r\geqslant1\), the pivot columns \(a_{k_1},\dots,a_{k_r}\) of \(A\) form a basis of
 \(\Span\{a_1,\dots,a_n\}\), and
 \[
 a_j=R_{1j}a_{k_1}+R_{2j}a_{k_2}+\dots+R_{rj}a_{k_r}\qquad(j=1,\dots,n)
@@ -242,9 +245,12 @@ above, these are the pivot columns of \(A\), and \(H\) has \(r\) nonzero rows, a
 \end{itemize}
 \end{proof}
 
+If a subspace \(W\) of \(\R^n\) has a basis and all bases of \(W\) have the same number of elements, this number is the
+\textbf{dimension} \(\dim W\) of \(W\).
+
 \begin{theorem}\label{b4.4}
-Every subspace \(W\) of \(\R^n\) has a basis, and any two bases of \(W\) have the same number of elements, the
-\textbf{dimension} \(\dim W\) of \(W\). \(\dim\R^n=n\) (standard basis), \(\dim\{0\}=0\) (empty list), and \(\dim W=0\)
+Every subspace \(W\) of \(\R^n\) has a basis, and any two bases of \(W\) have the same number of elements.
+\(\dim\R^n=n\) (standard basis), \(\dim\{0\}=0\) (empty list), and \(\dim W=0\)
 only for \(W=\{0\}\). If \(W\) is spanned by \(m\) vectors, then any \(k>m\) vectors of \(W\) are linearly dependent.
 \end{theorem}
 \begin{proof}
@@ -420,7 +426,7 @@ its vectors:]
 \end{align*}
 \end{board}
 \begin{board}[(c) \(Ax=0\iff Rx=0\) (\lec{2}, \lit{Theorem~3}(b)); pivot unknowns from free ones (\lec{2},
-\lit{Proposition~7}(b)); \(\mathcal N(A)\) is closed under linear combinations (\lec{3}, \lit{Theorem~4}); \(t\in\mathcal N(A)\),
+\lit{Proposition~7}(b)); \(\mathcal N(A)\) is a subspace (\lec{3}, \lit{Proposition~5}(b)), so it contains the linear combinations of its vectors (\lec{3}, \lit{Theorem~7}); \(t\in\mathcal N(A)\),
 \(\tilde t=t_{f_1}s_1+\dots+t_{f_{n-r}}s_{n-r}\):]
 \boardtop
 \begin{align*}

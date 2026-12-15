@@ -520,9 +520,12 @@ C\one&=\one-\tfrac1n\one(\one'\one)=\one-\tfrac1n\,n\,\one=0&&\text{(Theorem~\re
 \nopagebreak
 \end{proof}
 
+For \(x=(x_1,\dots,x_n)'\in\R^n\), \(\bar x=\frac1n(x_1+\dots+x_n)=\frac1n\one'x\) is the \textbf{mean} of \(x\), and
+\(x_1-\bar x,\dots,x_n-\bar x\) are the \textbf{deviations} from the mean.
+
 \begin{proposition}\label{b1.16}
-Let \(x=(x_1,\dots,x_n)'\in\R^n\), \(\bar x=\frac1n\one'x\) (the \textbf{mean}) and \(C=C_n\). Then
-\(Cx=x-\bar x\one=(x_1-\bar x,\dots,x_n-\bar x)'\) (the \textbf{deviations} from the mean) and
+Let \(x=(x_1,\dots,x_n)'\in\R^n\) with mean \(\bar x=\frac1n\one'x\), and \(C=C_n\). Then
+\(Cx=x-\bar x\one=(x_1-\bar x,\dots,x_n-\bar x)'\), the vector of deviations from the mean, and
 \(\sum_{i=1}^n(x_i-\bar x)^2=x'x-n\bar x^2=x'Cx\).
 \end{proposition}
 \begin{proof}
@@ -546,14 +549,18 @@ x'Cx&=x'x-\tfrac1n(x'\one)(\one'x)=\textstyle\sum_ix_i^2-\tfrac1n(n\bar x)(n\bar
 \nopagebreak
 \end{proof}
 
+For a data matrix \(X_0=(x_{ij})\in\R^{n\times k}\) (\(x_{ij}\) is the value of variable \(j\) on unit \(i\)) and
+\(C=C_n\), the vector \(\bar x=(\bar x_1,\dots,\bar x_k)'\) of the column means \(\bar x_j=\frac1n\sum_ix_{ij}\) is the
+\textbf{mean vector}, \(CX_0\) is the \textbf{centered data matrix}, and \(X_0'CX_0\) is the matrix of
+\textbf{corrected sums of squares and products}.
+
 \begin{example}\label{b1.17}
 Four units (\(n=4\)) are measured on two variables (\(k=2\)):
 \[
 X_0=(x_{ij})=\begin{pmatrix}2&3\\0&3\\2&1\\0&1\end{pmatrix}\in\R^{4\times2}
 \]
-With \(C=C_4\), find the \textbf{mean vector} \(\bar x=(\bar x_1,\bar x_2)'\) of the column means
-\(\bar x_j=\frac1n\sum_ix_{ij}\), the \textbf{centered data matrix} \(CX_0\) and the matrix \(X_0'CX_0\) of
-\textbf{corrected sums of squares and products}.
+With \(C=C_4\), find the mean vector \(\bar x=(\bar x_1,\bar x_2)'\), the centered data matrix \(CX_0\) and the
+matrix \(X_0'CX_0\) of corrected sums of squares and products.
 \end{example}
 \textit{Solution.}
 \begin{board}[Mean vector and \(CX_0\): Theorem~\ref{b1.4}(a) and Proposition~\ref{b1.16} for the columns:]

@@ -559,9 +559,11 @@ Theorem~\ref{b5.14}(a) hold for columns, and a lower triangular \(A\) has \(\det
 
 \subsection*{4. The adjugate and Cramer's rule}
 
+For \(n\geqslant2\) and \(A\in\R^{n\times n}\) with cofactors \(c_{ij}\), the matrix \(\adj A=(c_{ij})'\), that is,
+\((\adj A)_{ij}=c_{ji}\), is the \textbf{adjugate} of \(A\).
+
 \begin{theorem}\label{b5.24}\label{b5.25}
-Let \(n\geqslant2\) and \(A\in\R^{n\times n}\) with cofactors \(c_{ij}\). The \textbf{adjugate} of \(A\) is
-\(\adj A=(c_{ij})'\), that is, \((\adj A)_{ij}=c_{ji}\). Then \(A\adj A=(\det A)I_n\); if \(\det A\ne0\), then
+Let \(n\geqslant2\) and \(A\in\R^{n\times n}\) with cofactors \(c_{ij}\) and adjugate \(\adj A=(c_{ij})'\). Then \(A\adj A=(\det A)I_n\); if \(\det A\ne0\), then
 \(A^{-1}=\frac1{\det A}\adj A\). If \(A\) is symmetric, then \(c_{ji}=c_{ij}\).
 \end{theorem}
 \begin{proof}

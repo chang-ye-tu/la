@@ -282,6 +282,9 @@ A_k)\) (all \(A_k\)); then so are the \(g_k(u_k)\).
 \(M_{(u_1',\dots,u_m')'}(t_1,\dots,t_m)=\prod_kM_{u_k}(t_k)\) near \(0\).
 \end{facts}
 
+Independent random variables \(z_1,\dots,z_n\) with a common distribution are a \textbf{random sample} from that
+distribution.
+
 \begin{theorem}\label{h-thm-indep}
 \begin{enumerate}
 \item Let \(z=(u',v')'\sim N_{p+q}(\mu,\Sigma)\), \(u\in\R^p\), \(v\in\R^q\), \(\mu=(\mu_u',\mu_v')'\),
@@ -290,7 +293,7 @@ A_k)\) (all \(A_k\)); then so are the \(g_k(u_k)\).
 \(\cov(u,v)=0\)).
 \item Let \(D=\diag(\sigma_1^2,\dots,\sigma_n^2)\). Then \(z\sim N_n(\mu,D)\) \(\iff\) \(z_1,\dots,z_n\) are independent
 and \(z_i\sim N(\mu_i,\sigma_i^2)\). In particular \(z\sim N_n(\mu_0\one,\sigma^2I_n)\) (\(\one=\one_n\)) \(\iff\) \(z_1,\dots,z_n\) are
-independent \(N(\mu_0,\sigma^2)\) variables (a \textbf{random sample} from \(N(\mu_0,\sigma^2)\)).
+independent \(N(\mu_0,\sigma^2)\) variables (a random sample from \(N(\mu_0,\sigma^2)\)).
 \item Let \(z\sim N_n(\mu,\Sigma)\), and \(A\in\R^{p\times n}\), \(B\in\R^{q\times n}\) constant. Then \(Az\), \(Bz\) are
 independent \(\iff\) \(A\Sigma B'=0\).
 \end{enumerate}
